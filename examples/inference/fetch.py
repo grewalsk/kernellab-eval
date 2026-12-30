@@ -26,10 +26,10 @@ def fetch(folder, name, entry, verify_only=False):
     path = (base / name).resolve()
     url = entry["url"]
     location = urlparse(url)
-    if not path.is_relative_to(base) or (location.scheme, location.netloc) != (
-        "https",
-        "huggingface.co",
-    ):
+    if not path.is_relative_to(base) or (location.scheme, location.netloc) not in {
+        ("https", "huggingface.co"),
+        ("https", "archive.ics.uci.edu"),
+    }:
         raise ValueError(f"Unexpected input location for {name}")
     if path.exists() or verify_only:
         check(path, entry["sha256"])
