@@ -2,17 +2,20 @@
 
 # KernelLab Eval
 
-### Stop a model or prompt evaluation as soon as a required test can no longer pass.
+### Stop a model or prompt evaluation when a required test can’t pass.
 
 [![Python 3.11+](figures/badges/python.svg)](pyproject.toml)
 [![Standard library runtime](figures/badges/runtime.svg)](kernellab_eval/core.py)
 [![DataDecide](figures/badges/data.svg)](kernellab_eval/data/README.md)
 
-[**Quickstart**](#quickstart) · [**Live evaluation**](#live-evaluation) · [**Saved scores**](#saved-scores) · [**Experiments**](#experiments) · [**Reproduce**](docs/reproduction.md)
+[**Quickstart**](#quickstart) · [**Explorer**](docs/usage.md#checkpoint-explorer) · [**Live evaluation**](#live-evaluation) · [**Saved scores**](#saved-scores) · [**Experiments**](#experiments) · [**Reproduce**](docs/reproduction.md)
 
 <br/>
 
-<img src="figures/checkpoint-replay.png" alt="On BoolQ, the best reachable score drops from 1,973 to 1,963 against a minimum of 1,968. Across 1,008 runs, ordering by prior scores skips 43.5% of questions with all checkpoints and 4.9% with just the final pair." width="100%"/>
+<picture>
+  <source media="(max-width: 640px)" srcset="figures/checkpoint-replay-mobile.png"/>
+  <img src="figures/checkpoint-replay.png" alt="On BoolQ, the best reachable score drops from 1,973 to 1,963 against a minimum of 1,968. Across 1,008 runs, ordering by prior scores skips 43.5% of questions with all checkpoints and 4.9% with just the final pair." width="100%"/>
+</picture>
 
 </div>
 
@@ -34,6 +37,8 @@ The previous checkpoint got 2,033 of 3,270 BoolQ questions right. Allowing a dro
 | 2,800 | 1,493 | 470 | 1,963 | Reject |
 
 Even a perfect finish would leave the candidate five answers short. The evaluator can stop here and skip the remaining 470 questions plus four other tasks. **Every approval still runs the full suite.**
+
+To step through the batches yourself, open [§docs/explorer.html§](docs/explorer.html) in a browser after cloning. Move back one batch or change the test order. The [explorer](docs/usage.md#checkpoint-explorer) runs offline.
 
 ## Live evaluation
 
@@ -72,7 +77,7 @@ python3 -m kernellab_eval replay examples/reports.jsonl --profile examples/profi
 |:---|:---|:---|
 | [Training checkpoints](docs/experiments.md#training-checkpoints) | Questions needed to reproduce 18,576 decisions on saved scores | Ordering by prior scores skipped 43.53%. Starting with BoolQ skipped 43.44%. |
 | [Late checkpoints](docs/experiments.md#checkpoint-selection) | Each run starts again with a full baseline | The prior-score order skipped 21.73% in the last quarter and 4.92% on the final pair. |
-| [Prompt edits](docs/experiments.md#prompt-edits) | Combined CPU time for two edits, averaged over three processes | Both failed the first alphabetical task. Checking all tasks took 75.17 s. Stopping at that task took 10.56 s. |
+| [Prompt edits](docs/experiments.md#prompt-edits) | Combined CPU time for two edits in two local runs | Both edits failed the first alphabetical task. The full suite took 75.17 s and 43.97 s. Early stopping took 10.56 s and 5.91 s. |
 
 The checkpoint policy is hypothetical. The prompt timings come from a small local experiment. Neither measures production serving latency or cost per request. Run the full evaluation when you need a breakdown of every failure.
 

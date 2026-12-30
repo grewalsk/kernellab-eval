@@ -39,7 +39,7 @@ Shares divide total skipped questions by total full evaluation questions over th
 
 ## Stopping inside a task
 
-A separate [item-level study](../studies/checkpoints/replication/protocol.md) uses DCLM-Baseline 150M seeds 15 and 2. Seed 14 supplies the same test order. The 60 decisions include 25 approvals. Each batch contains up to 16 fixed examples. This is where the [quickstart](../README.md#quickstart) comes from.
+A separate [item-level study](../studies/checkpoints/replication/protocol.md) uses DCLM-Baseline 150M seeds 15 and 2. Seed 14 supplies the same test order. The 60 decisions include 25 approvals. Each batch contains up to 16 fixed examples. Use the [offline explorer](usage.md#checkpoint-explorer) to inspect these decisions by batch.
 
 | Stopping condition | Questions scored | Share skipped |
 |---|---:|---:|
@@ -56,19 +56,22 @@ The [prompt experiment](../studies/prompts/prompt_ci/protocol.md) ran Qwen2.5-0.
 
 Both edits scored 7/16 on high school geography, down from 8/16. One extra error here is 6.25 percentage points. Geography was first alphabetically, so this order happened to catch both failures immediately. Each edit scored 50/96 overall against 51/96 for the baseline. Both would pass a two-point rule on aggregate accuracy. The per-subject rule matters.
 
-![Mean CPU time to a decision for the two rejected edits and an unchanged prompt. Points show the three runs.](../figures/prompt-timing.png)
+<picture>
+  <source media="(max-width: 640px)" srcset="../figures/prompt-timing-mobile.png"/>
+  <img src="../figures/prompt-timing.png" alt="Mean CPU time to a decision for the two rejected edits and an unchanged prompt. Points show the three runs." width="100%"/>
+</picture>
 
-Bars and labels show means. Dots show individual processes. The left panel sums the two edited prompts. The right panel shows the unchanged prompt evaluated once per process.
+Bars and labels show means in seconds. Circles show the three original processes and diamonds show three new processes run after packaging. The left panel sums the two edited prompts. The right panel shows the unchanged prompt evaluated once per process.
 
-| Evaluation order | Questions for both edits | Mean for both edits | Questions for unchanged prompt |
+| Evaluation order | Questions for both edits | Original mean | Repeat mean |
 |---|---:|---:|---:|
-| Full suite | 192 | 75.17 s | 96 |
-| Stop on first alphabetical failure | 32 | 10.56 s | 96 |
-| Start with the cheapest prior task | 64 | 16.69 s | 96 |
+| Full suite | 192 | 75.17 s | 43.97 s |
+| Stop on first alphabetical failure | 32 | 10.56 s | 5.91 s |
+| Start with the cheapest prior task | 64 | 16.69 s | 10.25 s |
 
-Three fresh processes rotated candidate and order. The timer includes planning, native stop setup, task construction, generation, scoring and in-memory checks. It excludes shared model and dataset loading, the earlier baseline, warm-up, logging and independent verification. The unchanged prompt passed all six tasks every time. Its timing spread illustrates how much wall time can vary for equal work.
+In each run three fresh processes rotated candidate and order. The timer includes planning, native stop setup, task construction, generation, scoring and in-memory checks. It excludes shared model and dataset loading, the earlier baseline, warm-up, logging and independent verification. The unchanged prompt passed all six tasks every time. Its timing spread illustrates how much wall time can vary for equal work.
 
-The [recorded logs](../studies/prompts/prompt_ci/raw) contain 27 decisions across the three prompts, three orders and three processes. The [scorer replay](../studies/prompts/prompt_ci/verify.py) checked 1,728 item evaluations, including repeats. No scored items or decisions disagreed with the reference. [Raw timing summaries](../studies/prompts/prompt_ci/numbers.json) include every process.
+The [original run](../studies/prompts/prompt_ci/numbers.json) and the [repeat](../studies/prompts/replication/numbers.json) each contain 27 decisions across three prompts, three orders and three processes. The [scorer replay](../studies/prompts/prompt_ci/verify.py) checked 1,728 item evaluations per run, including repeated questions. Generated tokens, scored items and decisions agreed. Both sets of logs are retained because absolute timing varied considerably on this machine.
 
 This small panel does not estimate how often a new prompt fails. No results here establish a change in online generation speed, production latency or dollars per request.
 

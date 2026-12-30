@@ -21,9 +21,13 @@ def load(path):
     return json.loads((ROOT / path).read_bytes())
 
 
-def frame():
-    fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.38))
-    fig.subplots_adjust(top=0.754, bottom=0.177, left=0.078, right=0.98, wspace=0.26)
+def frame(stacked):
+    if stacked:
+        fig, (left, right) = plt.subplots(2, 1, figsize=(5.9, 8.15))
+        fig.subplots_adjust(top=0.874, bottom=0.097, left=0.16, right=0.967, hspace=0.81)
+    else:
+        fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.38))
+        fig.subplots_adjust(top=0.754, bottom=0.177, left=0.078, right=0.98, wspace=0.26)
     for ax in (left, right):
         ax.set_axisbelow(True)
         ax.tick_params(length=0, pad=6, labelsize=10, colors=LABEL)
@@ -31,9 +35,10 @@ def frame():
         ax.spines["bottom"].set_visible(True)
         ax.spines["bottom"].set_color("#9aacbc")
         ax.grid(axis="y", linewidth=0.7, color=GRID)
-    fig.add_artist(
-        Line2D([0.536, 0.536], [0.105, 0.92], transform=fig.transFigure, color=GRID, lw=1)
-    )
+    if not stacked:
+        fig.add_artist(
+            Line2D([0.536, 0.536], [0.105, 0.92], transform=fig.transFigure, color=GRID, lw=1)
+        )
     return fig, left, right
 
 
@@ -49,7 +54,7 @@ def finish(fig, name):
     plt.close(fig)
 
 
-def overview():
+def overview(stacked):
     row = load("kernellab_eval/data/batches.json")["15"]["boolq"]
     total = row["size"]
     floor = sum(row["steps"]["1250"]) - 2 * total // 100
@@ -62,14 +67,14 @@ def overview():
         if y[-1] < floor:
             break
     x, y = x[-8:], y[-8:]
-    fig, a, b = frame()
+    fig, a, b = frame(stacked)
     header(
         a,
         "A    /    ONE CANDIDATE",
         "When a task can no longer pass",
         "BoolQ   ·   Checkpoint 1,250 to 2,500   ·   16 per batch",
     )
-    a.set_xlim(x[0] - 3, x[-1] + 6)
+    a.set_xlim(x[0] - 3, x[-1] + 7)
     a.set_ylim(floor - 17, max(y) + 8)
     a.set_yticks([1960, 1980, 2000, 2020])
     a.set_xticks(x[::2] + [x[-1]])
@@ -92,7 +97,7 @@ def overview():
     a.annotate(
         f"Stop at {y[-1]:,}",
         xy=(x[-1], y[-1]),
-        xytext=(-9, -8),
+        xytext=(-9, -10),
         ha="right",
         textcoords="offset points",
         fontsize=10.5,
@@ -150,12 +155,15 @@ def overview():
         edgecolor="white",
     )
     b.set_xlabel("Checkpoints included in each run", labelpad=10)
-    finish(fig, "checkpoint-replay.png")
+    finish(fig, "checkpoint-replay-mobile.png" if stacked else "checkpoint-replay.png")
 
 
-def times():
-    data = load("studies/prompts/prompt_ci/numbers.json")["statistics"]
-    fig, a, b = frame()
+def times(stacked):
+    studies = [
+        ("Original", "prompt_ci", BLUE, "o", -0.18),
+        ("Repeat", "replication", TEAL, "D", 0.18),
+    ]
+    fig, a, b = frame(stacked)
     for ax, name, title, subtitle in [
         (
             a,
@@ -163,45 +171,55 @@ def times():
             "Two rejected prompt edits",
             "Combined time for both edits in each process",
         ),
-        (
-            b,
-            "unchanged",
-            "Unchanged prompt",
-            "One approval in each process, all 96 questions scored",
-        ),
+        (b, "unchanged", "Unchanged prompt", "One approval per process, 96 questions scored"),
     ]:
         header(ax, ("A" if ax is a else "B") + "    /    CPU TIMING", title, subtitle)
-        ax.set_xlim(-0.45, 2.45)
-        ax.set_ylim(0, 108 if ax is a else 54)
+        ax.set_xlim(-0.5, 2.5)
+        ax.set_ylim(0, 128 if ax is a else 64)
         ax.set_xticks([0, 1, 2], ["Full suite", "Alphabetical", "Cheapest first"])
         ax.set_ylabel("Time to decision (seconds)", labelpad=9)
         ax.set_xlabel("Evaluation order", labelpad=10)
-        costs = data[name]["costs"]
-        for i, key in enumerate(("all", "alphabetical", "cheapest")):
-            row = costs[key]
-            color = [LABEL, TEAL, BLUE][i]
-            ax.bar(i, row["mean_s"], 0.54, color=color, alpha=0.15)
-            ax.hlines(row["mean_s"], i - 0.27, i + 0.27, colors=color, lw=2)
-            ax.scatter(
-                [i - 0.13, i, i + 0.13],
-                row["observed_s"],
-                s=54,
-                color=color,
-                edgecolor="white",
-                lw=1.1,
-                zorder=4,
-            )
-            ax.annotate(
-                f"{row['mean_s']:.2f} s",
-                (i, max(row["observed_s"])),
-                xytext=(0, 10),
-                textcoords="offset points",
-                ha="center",
-                fontsize=10.4,
-                weight="bold",
-                color=color,
-            )
-    finish(fig, "prompt-timing.png")
+        for label, study, color, marker, shift in studies:
+            costs = load(f"studies/prompts/{study}/numbers.json")["statistics"][name]["costs"]
+            for i, key in enumerate(("all", "alphabetical", "cheapest")):
+                row, x = costs[key], i + shift
+                ax.bar(x, row["mean_s"], 0.32, color=color, alpha=0.14)
+                ax.hlines(row["mean_s"], x - 0.16, x + 0.16, colors=color, lw=2)
+                ax.scatter(
+                    [x - 0.09, x, x + 0.09],
+                    row["observed_s"],
+                    label=label if i == 0 else None,
+                    marker=marker,
+                    s=38,
+                    color=color,
+                    edgecolor="white",
+                    lw=0.9,
+                    zorder=4,
+                )
+                ax.annotate(
+                    f"{row['mean_s']:.2f}",
+                    (x, max(row["observed_s"])),
+                    xytext=(0, 9),
+                    textcoords="offset points",
+                    ha="center",
+                    fontsize=9.5,
+                    weight="bold",
+                    color=color,
+                )
+        ax.legend(
+            loc="upper right",
+            ncol=2,
+            fontsize=9.5,
+            borderaxespad=0,
+            handlelength=1,
+            handletextpad=0.5,
+            columnspacing=1.3,
+            facecolor="white",
+            framealpha=1,
+            edgecolor="white",
+            labelcolor=INK,
+        )
+    finish(fig, "prompt-timing-mobile.png" if stacked else "prompt-timing.png")
 
 
 if __name__ == "__main__":
@@ -213,5 +231,6 @@ if __name__ == "__main__":
             "hatch.linewidth": 0.55,
         }
     ):
-        overview()
-        times()
+        for stacked in (False, True):
+            overview(stacked)
+            times(stacked)

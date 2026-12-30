@@ -19,3 +19,4 @@ dist/
 /scratch/
 *.log
 .mypy_cache/
+.inductor/

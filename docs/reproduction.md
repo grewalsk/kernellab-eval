@@ -13,7 +13,7 @@ python3 -m scripts.verify
 
 The unit tests compare the stopping rule to exact rational arithmetic on 9,216 small cases. They also cover invalid inputs, ties, final partial batches, errors from the scorer, baseline changes and command exit codes.
 
-The verification script checks the current package against the original analyses in [studies](../studies). It reads the saved prompt logs, checks the recorded scorer output, recomputes decisions for the two batch histories, and compares the larger checkpoint runs by digest. Each digest covers the baseline, candidate and complete list of failures at each step. A mismatch raises an error. To rerun the independent token scorer, use the optional prompt instructions below.
+The verification script checks the current package against the original analyses in [studies](../studies). It reads the saved prompt logs, checks the recorded scorer output, recomputes decisions for the two batch histories, compares the larger checkpoint runs by digest and regenerates the offline explorer in memory. Each digest covers the baseline, candidate and complete list of failures at each step. A mismatch raises an error. To rerun the independent token scorer, use the optional prompt instructions below.
 
 | Result | Contents |
 |---|---|
@@ -21,7 +21,7 @@ The verification script checks the current package against the original analyses
 | [trajectories.json](../results/trajectories.json) | One decision digest and work totals per training run |
 | [windows.json](../results/windows.json) | Fresh baselines, later checkpoints and alternative scoring fields |
 | [batches.json](../results/batches.json) · [batch-decisions.json](../results/batch-decisions.json) | Task orders, work, failure bounds and complete references |
-| [Prompt log summary](../studies/prompts/prompt_ci/numbers.json) | Timings and checks for the two edited prompts and the control |
+| [Prompt logs](../studies/prompts/prompt_ci/numbers.json) · [Repeat](../studies/prompts/replication/numbers.json) | Timings and checks for two edited prompts and the control |
 
 ## Rebuild the checkpoint data
 
@@ -63,6 +63,8 @@ KL_MODEL=qwen NTHREADS=2 /bin/sh local.sh -B prompt_ci/verify.py \
 "$PY" prompt_ci/report.py prompt_ci/raw "$RUN/saved-oracle.json" > "$RUN/saved.json"
 cmp "$RUN/saved.json" prompt_ci/numbers.json
 ```
+
+The same commands also work with §replication/raw§ as the input directory and §replication/numbers.json§ as the reference. Choose new names for the two generated files.
 
 The [independent scorer](../studies/prompts/harness/reference.py) decodes the saved token IDs and applies the original pinned filter methods. This checks every scored item without regenerating its text.
 

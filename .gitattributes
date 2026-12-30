@@ -5,3 +5,4 @@ kernellab_eval/data/*.json linguist-generated=true
 studies/prompts/** linguist-vendored=true
 results/*.json linguist-generated=true
 studies/gate/** linguist-vendored=true
+docs/explorer.html linguist-generated=true

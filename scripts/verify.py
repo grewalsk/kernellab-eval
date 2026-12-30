@@ -8,6 +8,7 @@ from pathlib import Path
 
 from kernellab_eval import evaluate_release
 from kernellab_eval.benchmark import batch_benchmark, checkpoint_benchmark
+from scripts.explorer import DEST, render
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -122,6 +123,38 @@ def verify_prompts() -> None:
         data = json.loads(subprocess.check_output([sys.executable, "-B", str(path / script)]))
         check(data, load(path / "numbers.json"), f"{directory} raw log summary")
 
+    repeat = PROMPTS / "replication"
+    checked = json.loads(
+        subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                str(PROMPTS / "prompt_ci/report.py"),
+                str(repeat / "raw"),
+                str(repeat / "oracle.json"),
+            ]
+        )
+    )
+    check(checked, load(repeat / "numbers.json"), "repeat prompt summary")
+    check(checked["facts"], data["facts"], "repeat route and score agreement")
+    items = 0
+    for process in range(3):
+        path = Path("raw") / f"p{process}.jsonl"
+        first, again = [
+            [json.loads(line) for line in (directory / path).read_text().splitlines()][1:-1]
+            for directory in (PROMPTS / "prompt_ci", repeat)
+        ]
+        for original, rerun in zip(first, again, strict=True):
+            for key in ("variant", "route", "result"):
+                check(original[key], rerun[key], f"prompt repeat {key}")
+            for (task, a), (other, b) in zip(original["visits"], rerun["visits"], strict=True):
+                check(task, other, "repeat task order")
+                a.pop("elapsed_ns")
+                b.pop("elapsed_ns")
+                check(a, b, f"generated outputs for {task}")
+                items += len(a["ids"])
+    check(items, checked["verified_items"], "repeated item count")
+
     # The historical scripts use their recorded revision of evaluate_release.
     # Replay each live early exit once more using the current implementation.
     summary = load(PROMPTS / "prompt_ci/numbers.json")
@@ -142,7 +175,7 @@ def verify_prompts() -> None:
             failed = decision["reason"]
             check(failed and failed["task"], route["first_failure"], variant)
     print(
-        f"OK  Prompt records, {summary['decisions']} decisions and {summary['verified_items']:,} scored items",
+        f"OK  Two prompt runs, {summary['decisions']} decisions and {summary['verified_items']:,} scored items each",
         flush=True,
     )
 
@@ -151,3 +184,5 @@ if __name__ == "__main__":
     verify_prompts()
     verify_batches()
     verify_checkpoints()
+    check(DEST.read_text(encoding="utf-8"), render(), "offline explorer")
+    print("OK  Offline explorer matches the packaged scores")

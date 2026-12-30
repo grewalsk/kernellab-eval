@@ -6,6 +6,19 @@ Use the **Python callback** to avoid sending unnecessary inference requests. Use
 
 All three apply the same rule. Each task has a fixed set of questions and one binary result per question. A candidate passes when its accuracy on **every** task stays within the allowed drop from the baseline. A gain on one task cannot compensate for a loss on another.
 
+## Checkpoint explorer
+
+Open [§docs/explorer.html§](explorer.html) from your local clone in a browser. The file includes all of its data. It makes no network requests and needs no server. From the repository root on macOS you can run §open docs/explorer.html§.
+
+![Offline checkpoint explorer with the stopping bound and question counts by task](../figures/explorer.png)
+
+1. The default example is step 2,500 from seed 15. Press **−** once under the equation to see why step 2,500 could still pass after 2,784 questions.
+2. Press **+** to reveal the batch that takes the best possible score below 1,968.
+3. Switch **Test order** to **Smallest first**. The same candidate fails on BoolQ after a total of 7,615 questions across four tasks.
+4. Change the allowed drop or move through the other checkpoints. The last approved baseline can change with the threshold.
+
+The slider only covers observed batches of the last task. The summary above it always shows the final decision. Use §python3 -m scripts.explorer§ to rebuild the self-contained file from the packaged data.
+
 ## Python callback
 
 The package runs directly from a clone. To import it from another project, install it in that project's environment with `python3 -m pip install /path/to/kernellab-eval`. This also installs the `kernellab-eval` command.
