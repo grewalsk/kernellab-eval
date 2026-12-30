@@ -267,7 +267,11 @@ def main(argv=None):
                 count = args.clients
                 if varying:
                     count = 1 if target == roots[0] else args.varying_clients
-                    log(f"Preparing for {count} concurrent caller(s)")
+                    log(
+                        "Preparing for one caller"
+                        if count == 1
+                        else f"Preparing for {count} concurrent callers"
+                    )
                 entry = [
                     "kernellab_traffic",
                     "--clients",

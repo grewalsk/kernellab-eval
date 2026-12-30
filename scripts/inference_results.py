@@ -905,6 +905,47 @@ def mixed_http(folder, single, group):
     return stats
 
 
+def varying_http(directory, busy):
+    """Bind raw changing-load timings and live shadow checks to both client releases."""
+    from scripts.varying_results import verify
+
+    folder = directory / "varying"
+    doc = load(folder / "requests.json")
+    result = verify(folder)
+    solo = load(directory / "one/selection.json")
+    for role, selected in (("single", solo), ("burst", busy)):
+        require(doc["fingerprint"] == selected["fingerprint"], folder)
+        require(doc["releases"][role] == selected["id"], folder)
+        require(doc["plans"][role] == selected["plan"], folder)
+    replay = load(folder / "paired.json")
+    health = replay["health"]
+    pair = health["profiles"]
+    require(
+        health["status"] == "ready" and health["shadow"] and not health["quarantined"], folder
+    )
+    require(health["release"] == busy["id"] and health["plan"] == busy["name"], folder)
+    require(
+        pair["clients"] == [1, 8] and pair["window_ms"] == 5 and not pair["wait_when_alone"],
+        folder,
+    )
+    require(
+        pair["single"] == solo["id"] and pair["burst"] == busy["id"] and pair["batch"] == 4,
+        folder,
+    )
+    require(0 < pair["canary_peak_bytes"] <= doc["peak_limit"], folder)
+    require(replay["chat_matched"] and replay["concurrent_match"], folder)
+    require(
+        len(replay["concurrent_widths"]) == 8 and set(replay["concurrent_widths"]) <= {1, 4},
+        folder,
+    )
+    for sample, n in zip(replay["checked_requests"], (1, 2, 3, 4, 5, 1), strict=True):
+        require(sample["count"] == n and sample["route"] == (1 if n < 4 else 4), folder)
+        require(sample["matched"] and 0 < sample["peak_bytes"] <= doc["peak_limit"], folder)
+    result["setup_ns"] = busy["tune_ns"] + solo["tune_ns"]
+    require(result["setup_ns"] > 0, folder)
+    return result
+
+
 def render():
     reports = []
     for folder in LABELS:
@@ -921,6 +962,7 @@ def render():
 
             verify_labels(directory)
             verify_load_change(directory, data)
+            data["study"]["varying"] = varying_http(directory, data)
             require(data["study"]["clients"] and data["service"]["audit"], directory)
         else:
             require(data["study"]["replays"], directory)

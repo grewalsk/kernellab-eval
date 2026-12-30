@@ -1,0 +1,13 @@
+{
+  "release": "3b3562c0610c4613859e8fa4981e5d7f",
+  "workload": "0c1a362dd84ef4ff136c66b035bc942d8e82e0cde8fd32fcc50280c503635bc4",
+  "reference": "mlx_lm.stream_generate",
+  "prompts": 256,
+  "tokens": 512,
+  "calls": 256,
+  "different": [],
+  "checks": 256,
+  "reference_passed": 218,
+  "candidate_passed": 218,
+  "matched": true
+}

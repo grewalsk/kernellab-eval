@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prepare requests · KernelLab</title>
+<style>
+:root{color-scheme:light;--paper:#f6f7f2;--ink:#1d312c;--muted:#50645d;--line:#d5dfd8;--pine:#095b47;--mint:#e7f4ea;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1100px,92vw);margin:auto}
+nav,.row,.tools,.bar,.total,.count{display:flex;align-items:center;gap:12px}
+nav,.row,.total{justify-content:space-between;flex-wrap:wrap}
+nav{min-height:70px;padding:13px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:22px;letter-spacing:-.05em}
+.brand svg{width:33px}
+.tag,.kicker,.step,code,.measure,.mono{font:12px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.tag{display:flex;gap:7px;align-items:center;color:var(--pine);background:var(--mint);border-radius:5px;padding:5px 9px}
+.tag:before,.count:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+h1,h2,p{margin:0}
+h1,.value{font:400 clamp(38px,5vw,57px)/1.07 Georgia,serif;letter-spacing:-.045em;color:#163e34}
+h1{margin:9px 0 11px}
+p,small,.muted{color:var(--muted)}
+small{font-size:13px;line-height:1.45;display:block}
+.kicker,.measure,.step{text-transform:uppercase;font-weight:600;font-size:11px;letter-spacing:.085em;color:var(--pine)}
+.intro{margin:36px 0 26px;max-width:740px}
+.intro p{font-size:16px}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:22px;align-items:start}
+section,aside{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.2vw,27px)}
+h2{font-size:19px;font-weight:600;letter-spacing:-.03em}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input[type=checkbox],summary{cursor:pointer}
+button{background:#fff;border:1px solid #a9bcb4;color:var(--pine);border-radius:8px;padding:9px 13px;font-weight:550;font-size:14px}
+button:hover{background:var(--mint)}
+button[disabled]{background:#e9ede8;color:#5c6862;border-color:transparent;cursor:default}
+button.primary:enabled{background:var(--pine);color:white;border-color:var(--pine)}
+button.primary:enabled:hover{background:#053f31}
+:focus-visible{outline:3px solid #cf7a2a;outline-offset:3px}
+label,summary{font-size:14px;font-weight:550}
+input,textarea,select{min-width:0;background:#fff;border:1px solid #bfcfc5;border-radius:8px;width:100%;padding:9px 11px}
+textarea{display:block;resize:vertical;min-height:175px;height:231px;padding:14px;font:14px/1.65 var(--mono);color:#18342d;background:#fbfcf9;tab-size:4}
+textarea.over{outline:3px dashed var(--pine)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px;margin:18px 0 12px}
+.grid label{display:flex;gap:6px;flex-direction:column}
+.grid input,.grid select{font-size:15px;font-weight:400;min-height:43px}
+.options{display:flex;gap:9px;align-items:flex-start;margin:14px 0}
+.options input{width:16px;height:16px;flex-shrink:0;accent-color:var(--pine);margin:3px 0}
+#hint{margin:14px 0 9px}
+.notes{margin-top:12px}
+.tools{flex-wrap:wrap;gap:8px}
+.tools button{font-size:13px;padding:7px 10px}
+.total{margin:18px 0 15px;gap:8px;align-items:end}
+.value{display:block;font-size:41px;margin-bottom:4px}
+.rule{border-top:1px solid var(--line);margin:20px 0}
+.bar{height:11px;border-radius:3px;overflow:hidden;gap:0;background:#ecf0eb}
+#tune,.count.tune:before{background:#075a46}
+#verify,.count.verify:before{background:#6aa88a}
+#audit,.count.audit:before{background:#d7a04c}
+.bar span{display:block;height:100%;width:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;font-size:14px;border-bottom:1px solid #e5ebe6}
+.count{gap:8px}
+.line .mono{font-size:14px}
+#remark{margin:14px 0 0}
+#message{border-radius:9px;background:#f2f5ef;margin:18px 0 14px;padding:13px;font-size:14px;overflow-wrap:anywhere}
+#message.error{color:#824515;background:#fff3dc}
+#message.good{color:#064d3b;background:#e5f4ea}
+#save{width:100%;min-height:46px;font-size:15px}
+#saved{margin:8px 0 0}
+#saved:empty{display:none}
+details{margin:18px 0 0}
+summary{color:var(--pine)}
+pre{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#26443a;max-height:240px;overflow:auto;background:#f8faf6;padding:14px;border-radius:8px}
+footer{padding:24px 0 36px}
+code{font-size:13px;color:var(--pine);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:830px){main{grid-template-columns:1fr;gap:16px}.intro{margin:25px 0 20px}textarea{height:200px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:10px}.grid label:first-child{grid-column:1/-1}.intro p{font-size:15px}nav{min-height:60px}button{min-height:39px}.brand{font-size:20px}.tag{font-size:11px}.row{gap:9px}label{font-size:13px}.tools button{padding:6px 9px}.tools{gap:6px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="KernelLab">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>KernelLab</div><span class="tag">Offline tool</span>
+</nav></header>
+<div class="wrap">
+<div class="intro">
+<div class="kicker">Inference · Workload</div>
+<h1>Prepare a request file</h1>
+<p>Paste a sample of the prompts your model receives. KernelLab will use some to tune inference and the rest to check the result.</p>
+</div>
+<main>
+<section>
+<div class="row">
+<h2><label for="source" style="font:inherit">Your prompts</label></h2>
+<div class="tools">
+<button id="example" type="button">Try sample</button>
+<button id="import" type="button">Open file</button>
+<input type="file" id="file" hidden accept=".txt,.tsv,text/plain,text/tab-separated-values">
+<button type="button" id="clear">Clear</button>
+</div>
+</div>
+<p id="hint">Use one prompt per line, or drop a UTF-8 text file into this box.</p>
+<textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint" placeholder="Which city is the capital of France?&#10;What causes the seasons?&#10;Why do leaves change color?"></textarea>
+<div class="grid">
+<label>Answer checks
+<select id="mode">
+<option value="">No labels</option>
+<option value="contains">Contains</option>
+<option value="exact">Exact match</option>
+</select>
+</label>
+<label for="width">Prompts per call<input id="width" type="number" min="1" max="32" value="1"></label>
+<label for="limit">Max tokens<input id="limit" type="number" min="1" max="4096" value="32"></label>
+</div>
+<small id="label-note">Without labels, the optimizer checks agreement with the model. It cannot judge answer quality.</small>
+<label class="options"><input type="checkbox" id="hold"><span>Reserve a final audit split<small>Check the selected configuration on a third set of requests before activation.</small></span></label>
+<small class="notes">Rows stay in order. Blank lines are ignored. Use one prompt per call for independent callers, or a larger value for requests that arrive together.</small>
+</section>
+<aside aria-label="Workload summary">
+<div class="row"><h2>Workload</h2><span class="step">JSONL</span></div>
+<div class="total">
+<div><strong class="value" id="prompts">0</strong><span class="measure">Prompts</span></div>
+<div><strong class="value" id="calls">0</strong><span class="measure">Calls</span></div>
+<div><strong class="value" id="checks">0</strong><span class="measure">Checks</span></div>
+</div>
+<div class="bar" aria-hidden="true"><span id="tune"></span><span id="verify"></span><span id="audit"></span></div>
+<div class="line"><span class="count tune">Tuning</span><span id="tune-count" class="mono">0</span></div>
+<div class="line"><span class="count verify">Verification</span><span id="verify-count" class="mono">0</span></div>
+<div class="line"><span class="count audit">Final audit</span><span id="audit-count" class="mono">0</span></div>
+<small id="remark">Each split needs its own prompts.</small>
+<div id="message" role="status">Start with at least two distinct prompts or try the sample.</div>
+<button class="primary" type="button" id="save" disabled>Save workload.jsonl</button>
+<small id="saved" role="status"></small>
+<details><summary>Preview the request file</summary>
+<pre id="preview" tabindex="0">Your first calls will appear here.</pre></details>
+</aside>
+</main>
+<footer><small>This page works offline. It keeps the current inputs in this tab. The saved file includes your prompts and any labels. Open the guided launcher, select a model, then drag <code>workload.jsonl</code> into the request file prompt.</small></footer>
+</div>
+<noscript>Enable JavaScript to prepare the file locally.</noscript>
+<script>
+"use strict";
+const sample=[
+  [
+    "Answer in one complete sentence. In which country is the Eiffel Tower?",
+    "France"
+  ],
+  [
+    "Answer in one complete sentence. What gas do plants take in for photosynthesis?",
+    "carbon dioxide"
+  ],
+  [
+    "Answer in one complete sentence. What is the capital city of Japan?",
+    "Tokyo"
+  ],
+  [
+    "Answer in one complete sentence. Which planet is commonly called the Red Planet?",
+    "Mars"
+  ],
+  [
+    "Answer in one complete sentence. What is the capital of Italy?",
+    "Rome"
+  ],
+  [
+    "Answer in one complete sentence. What do bees produce from flower nectar?",
+    "honey"
+  ],
+  [
+    "Answer in one complete sentence. Which ocean lies between the eastern United States and Europe?",
+    "Atlantic"
+  ],
+  [
+    "Answer in one complete sentence. Which instrument has black and white keys and pedals?",
+    "piano"
+  ],
+  [
+    "Answer in one complete sentence. Which city is the capital of France?",
+    "Paris"
+  ],
+  [
+    "Answer in one complete sentence. What is frozen water called?",
+    "ice"
+  ],
+  [
+    "Answer in one complete sentence. What is the largest planet in our solar system?",
+    "Jupiter"
+  ],
+  [
+    "Answer in one complete sentence. What color is a clear sky during the day?",
+    "blue"
+  ],
+  [
+    "Answer in one complete sentence. What city is the capital of Germany?",
+    "Berlin"
+  ],
+  [
+    "Answer in one complete sentence. Which gas do humans need to breathe to survive?",
+    "oxygen"
+  ],
+  [
+    "Answer in one complete sentence. Which natural satellite orbits the Earth?",
+    "moon"
+  ],
+  [
+    "Answer in one complete sentence. What is the fastest land animal?",
+    "cheetah"
+  ]
+];
+const el=id=>document.getElementById(id);
+const text=(id,value)=>{el(id).textContent=value};
+const labels={tune:"tuning",verify:"verification",audit:"final audit"};
+const counted=(n,word)=>n.toLocaleString("en-US")+" "+word+(n===1?"":"s");
+let output="", version=0;
+function number(id,name,high){
+  const n=el(id).valueAsNumber;
+  if(!Number.isInteger(n)||n<1||n>high)throw Error(name+" must be a whole number from 1 to "+high+".");
+  return n;
+}
+function totals(keys,n){
+  for(const key of Object.keys(labels)){
+    const count=keys[key]||0;
+    text(key+"-count",counted(count,"call"));
+    el(key).style.width=(n?count/n*100:0)+"%";
+  }
+}
+function message(note,kind=""){
+  el("message").className=kind;
+  text("message",note);
+}
+function readLines(raw,kind){
+  const rows=[];
+  raw.split(/\r\n?|\n/).forEach((line,i)=>{
+    if(!line.trim())return;
+    const parts=line.split("\t");
+    const prompt=parts[0],value=parts[1];
+    if(parts.length>2)throw Error("Line "+(i+1)+" has more than two columns. Use one prompt and an optional answer.");
+    if(!prompt.trim())throw Error("Line "+(i+1)+" is missing a prompt.");
+    if(!kind&&value!==undefined)throw Error("Line "+(i+1)+" has a second column. Choose Contains or Exact match to use those answers.");
+    if(kind&&!value?.trim())throw Error("Line "+(i+1)+" needs a tab and an expected answer after the prompt.");
+    rows.push({prompt, value, line:i+1});
+  });
+  return rows;
+}
+function build(){
+  version++;
+  output="";
+  el("save").disabled=true;
+  text("saved","");
+  text("preview","Your first calls will appear here.");
+  text("remark","Each split needs its own prompts.");
+  totals({},0);
+  const raw=el("source").value;
+  const kind=el("mode").value;
+  const withAudit=el("hold").checked;
+  text("hint",kind?"Paste two tab-separated columns with no header. Put the prompt first and the expected answer second.":"Use one prompt per line, or drop a UTF-8 text file into this box.");
+  text("label-note",kind==="exact"?"Exact match checks capitalization and ignores surrounding whitespace.":kind==="contains"?"Contains looks for a phrase anywhere in the reply and ignores capitalization.":"Without labels, the optimizer checks agreement with the model. It cannot judge answer quality.");
+  const n=raw.split(/\r\n?|\n/).filter(l=>l.trim()).length;
+  text("prompts",n.toLocaleString("en-US"));
+  text("calls","0");
+  text("checks","0");
+  if(!n){
+    message("Start with at least "+(withAudit?"three":"two")+" distinct prompts or try the sample.");
+    return;
+  }
+  try{
+    const width=number("width","Prompts per call",32);
+    const max_tokens=number("limit","Max tokens",4096);
+    const rows=readLines(raw,kind);
+    if(n%width)throw Error("The last group is short by "+counted(width-n%width,"prompt")+". Add rows or adjust prompts per call.");
+    const count=n/width;
+    text("calls",count.toLocaleString("en-US"));
+    text("checks",kind?n.toLocaleString("en-US"):"0");
+    const minimum=withAudit?3:2;
+    if(count<minimum)throw Error("Use at least "+counted(width*minimum,"prompt")+" to create "+minimum+" separate calls.");
+    const audit=withAudit?Math.max(1,Math.floor(count/5)):0;
+    const tune=Math.ceil((count-audit)/2);
+    const verify=count-audit-tune;
+    totals({tune,verify,audit},count);
+    const seen=new Map(),lines=[];
+    for(let i=0;i<count;i++){
+      const split=i<tune?"tune":i<tune+verify?"verify":"audit";
+      const group=rows.slice(i*width,(i+1)*width);
+      let chars=0;
+      for(const row of group){
+        const key=row.prompt.trim(), prior=seen.get(key);
+        if(prior&&prior.split!==split)throw Error("Lines "+prior.line+" and "+row.line+" repeat a prompt across "+labels[prior.split]+" and "+labels[split]+". Use separate prompts.");
+        seen.set(key,{split,line:row.line});
+        chars+=Array.from(row.prompt).length;
+      }
+      if(chars>1000000)throw Error("Call "+(i+1)+" exceeds the one-million-character limit.");
+      const prompts=group.map(r=>r.prompt);
+      const call={split,prompts,max_tokens};
+      if(kind)call.checks=group.map(r=>({[kind]:r.value}));
+      lines.push(JSON.stringify(call));
+    }
+    const smallest=Math.min(tune,verify,audit||Infinity)*width;
+    const clients=Math.min(32,smallest);
+    text("remark",width>1?"Each call sends "+width+" simultaneous prompts. Choose file in the Mac launcher to keep these groups.":"Keep individual calls with file in the Mac launcher. "+(clients>=2?"For concurrent traffic, enter up to "+clients+" callers or a range such as 1-"+clients+".":"Add rows to each split to tune for concurrent traffic."));
+    output=lines.join("\n")+"\n";
+    text("preview",output.length<=5000?output:output.slice(0,5000)+"\n… Preview shortened. The download contains every line.");
+    message(kind?"Ready to save. Each prompt has an answer check.":"Ready to save. This file tests agreement only.","good");
+    el("save").disabled=false;
+  }catch(error){
+    message(error.message,"error");
+  }
+}
+function replaceOK(){
+  return !el("source").value.trim()||window.confirm("Replace the current prompts in this tab?");
+}
+async function openText(file){
+  if(!file||!replaceOK())return;
+  const before=version;
+  try{
+    if(/\.jsonl$/i.test(file.name))throw Error("A JSONL file can go directly into the guided launcher. Use a .txt or .tsv file here.");
+    const data=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+    if(version!==before)return;
+    if(data.includes("\u0000"))throw Error("Choose a UTF-8 text file.");
+    el("source").value=data;
+    build();
+  }catch(e){
+    if(version===before)text("saved",e instanceof TypeError?"Use a UTF-8 text file.":e.message);
+  }
+}
+for(const id of ["source","width","limit","mode","hold"])el(id).addEventListener("input",build);
+el("import").onclick=()=>el("file").click();
+el("file").onchange=()=>{
+  openText(el("file").files[0]);
+  el("file").value="";
+};
+el("source").ondragover=e=>{
+  if(e.dataTransfer.types.includes("Files")){e.preventDefault();el("source").classList.add("over")}
+};
+el("source").ondragleave=()=>el("source").classList.remove("over");
+el("source").ondrop=e=>{
+  el("source").classList.remove("over");
+  if(!e.dataTransfer.files.length)return;
+  e.preventDefault();
+  if(e.dataTransfer.files.length!==1){text("saved","Choose a single file.");return}
+  openText(e.dataTransfer.files[0]);
+};
+el("source").onkeydown=e=>{
+  if(el("mode").value&&e.key==="Tab"&&e.altKey){
+    e.preventDefault();
+    el("source").setRangeText("\t",el("source").selectionStart,el("source").selectionEnd,"end");
+    build();
+  }
+};
+function reset(){
+  el("source").value="";
+  el("width").value=1;
+  el("limit").value=32;
+  el("mode").value="";
+  el("hold").checked=false;
+}
+el("clear").onclick=()=>{
+  if(!replaceOK())return;
+  reset();build();el("source").focus();
+};
+el("example").onclick=()=>{
+  if(!replaceOK())return;
+  reset();
+  el("source").value=sample.map(pair=>pair.join("\t")).join("\n");
+  el("mode").value="contains";
+  el("width").value=4;
+  build();
+};
+el("save").onclick=()=>{
+  build();
+  if(!output)return;
+  const url=URL.createObjectURL(new Blob([output],{type:"application/x-ndjson;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url;a.download="workload.jsonl";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  text("saved","Download requested. Keep the file private if it contains sensitive data.");
+};
+build();
+</script>
+</body>
+</html>

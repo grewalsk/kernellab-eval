@@ -81,7 +81,14 @@ section{margin:0 0 34px}
 #clients-note,#clients-proof{margin-top:7px}
 #clients .split{gap:22px 38px;align-items:start;margin-top:20px}
 #clients .micro{margin-bottom:12px}
-#clients-bars{display:grid;gap:12px}
+#clients-bars,#vary-bars{display:grid;gap:12px}
+#varying .split{gap:22px 38px;align-items:start;margin-top:18px}
+#varying .split .micro{margin-bottom:11px}
+#varying>.hint{margin-top:10px}
+#varying .bar .line{gap:4px}
+#vary-detail{margin-top:6px}
+#vary-verdict{color:var(--ink);line-height:1.55}
+#varying [aria-live]{margin-bottom:16px}
 #clients-stats{margin:2px 0}
 #clients-rate{color:var(--dark);font-size:15px}
 #deadline .detail{gap:9px 15px}
@@ -213,7 +220,7 @@ td,th{padding:12px}
 <a class="brand" href="#top" aria-label="KernelLab home">
 <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>
 KernelLab</a>
-<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a hidden id="mix-link" href="#mixed">HTTP routing</a><a hidden id="clients-link" href="#clients">Client load</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
+<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a hidden id="mix-link" href="#mixed">HTTP routing</a><a hidden id="clients-link" href="#clients">Client load</a><a hidden id="vary-link" href="#varying">Changing traffic</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
 <span class="tag dot" id="badge">Offline report</span></div></header>
 <main class="wrap">
 <div id="top"><div class="line">
@@ -306,6 +313,27 @@ KernelLab</a>
 </div>
 <p class="hint" id="clients-proof"></p>
 <a class="hint" id="clients-switch" hidden></a>
+</section>
+<section id="varying" class="panel" hidden>
+<div class="line">
+<div><div class="micro">Separate test · 256 additional reviews</div><h3>When the number of callers changes</h3></div>
+<div class="tabs" role="group" aria-label="Filter by active callers">
+<button type="button" id="vary-all" aria-pressed="true">Whole run</button>
+<button type="button" id="vary-1" aria-pressed="false">1 caller</button>
+<button type="button" id="vary-8" aria-pressed="false">8 callers</button>
+</div>
+</div>
+<p class="hint">Traffic switched every 64 replies between one and eight callers. The server could see the queue, with no advance notice of the next change.</p>
+<div aria-live="polite" aria-atomic="true">
+<div class="split">
+<div><div class="micro">Total time for the same requests</div><div id="vary-bars"></div></div>
+<div><div class="micro">Request p95 · correct within 500 ms</div><div id="vary-stats" class="detail"></div></div>
+</div>
+<p class="border" id="vary-notes"></p>
+<p class="hint" id="vary-detail"></p>
+</div>
+<p class="note" id="vary-verdict"></p>
+<p class="hint" id="vary-proof"></p>
 </section>
 <section id="deadline" class="panel cost-grid" hidden>
 <div>
@@ -706,6 +734,42 @@ if(D.study?.mixed){
   showMix(null);
   put("mix-proof",fmt(mix.prompts)+" held-out questions · "+fmt(mix.tokens)+" token IDs and "+fmt(mix.score_values)+" vocabulary values matched per plan. One local client sent one call at a time, with a "+fmt(mix.window_ms)+" ms batch window. Startup, tuning and verification are excluded."+(mix.start_to_health_ns?" A separate launch took "+seconds(mix.start_to_health_ns)+" to answer the first health check.":""));
 }
+if(D.study?.varying){
+  const v=D.study.varying;
+  by("varying").hidden=by("vary-link").hidden=false;
+  const tabs=["all","1","8"];
+  const display=id=>{
+    const rows=v.results[id];
+    const routed=rows.varying;
+    const max=Math.max(...Object.values(rows).map(r=>r.wall_ns));
+    for(const key of tabs)by("vary-"+key).setAttribute("aria-pressed",String(key===id));
+    const bars=by("vary-bars");
+    bars.replaceChildren();
+    by("vary-stats").replaceChildren();
+    for(const [label,r] of [["Fixed single",rows.single],["Fixed batch plan",rows.burst],["Automatic",routed]]){
+      const b=add(bars,"div",null,"bar");
+      const row=add(b,"div",null,"line");
+      add(row,"span",label);
+      add(row,"span",fmt(r.wall_ns/1e9,2)+" s","num");
+      const fill=add(add(b,"div",null,"track"),"div",null,"fill");
+      fill.style.width=(100*r.wall_ns/max)+"%";
+      if(r!==routed)fill.style.background="#8ca39a";
+      detail("vary-stats",label+" · p95",ms(r.p95_ms));
+      detail("vary-stats","Correct in time",fmt(r.on_time)+" / "+fmt(r.requests));
+    }
+    const count=routed.dispatches;
+    put("vary-notes",fmt(routed.requests)+" HTTP replies per policy, including "+fmt(routed.requests-routed.correct)+" incorrect replies. Automatic routing used "+fmt(count["1"]||0)+" single calls and "+fmt(count["4"]||0)+" groups of four.");
+    const compare=arm=>{
+      const delta=100*(routed.wall_ns/arm.wall_ns-1);
+      return fmt(Math.abs(delta),1)+"% "+(delta<0?"less":"more")+" time";
+    };
+    put("vary-detail","Automatic routing used "+compare(rows.single)+" than fixed single and "+compare(rows.burst)+" than the fixed batch plan. The three automatic passes took "+routed.passes_ns.map(t=>fmt(t/1e9,2)+" s").join(" / ")+".");
+  };
+  for(const key of tabs)by("vary-"+key).onclick=()=>display(key);
+  display("all");
+  put("vary-verdict","Over the full run, switching "+(v.qualified?"met":"missed")+" the target of saving at least 3% with no higher p95 against both fixed plans. Other work shared the Mac during this test. The warm times exclude "+seconds(v.setup_ns)+" for the two searches.");
+  put("vary-proof",fmt(v.passed)+" of 256 reviews correct on every plan · "+fmt(v.by_class.negative)+"/128 negative · "+fmt(v.by_class.positive)+"/128 positive. All timed answers matched. "+fmt(v.groups_verified)+" distinct groups and routes were checked across "+fmt(v.values_checked)+" vocabulary values.");
+}
 if(D.study?.clients){
   const root=D.study.clients;
   const limit=by("request-ms");
@@ -984,7 +1048,10 @@ if(D.live){
     const n=profiles.burst.plan.batch;
     put("badge",D.shadow?"Auto · shadow":"Auto · local");
     put("route","Calls with "+n+" or more prompts use the batch plan. Smaller calls use the single-request plan. "+(D.shadow?"Shadow checks compare each answer with the reference.":"The server chooses automatically."));
-    put("measure",(selectedProfile==="burst"?"Batch-"+n:"Single-request")+" plan · verification calls");
+    if(service){
+      put("route",(n===1?"Both searches retained a single-request plan.":"Calls with "+n+" or more prompts use the batch plan. A lone request starts immediately. Separate callers join only in a full group.")+(D.shadow?" Shadow checks compare every answer with the reference.":""));
+    }
+    put("measure",(selectedProfile==="burst"?"Batch-"+n:"Single-request")+" plan · "+(service?(service.audit?"queue audit":"queue verification"):"verification calls"));
   }
   if(!by("warning").hidden)warning(by("warning").textContent);
   if(D.quarantined)warning("This process is serving the serial reference after a mismatch. The report below describes the selected release.");

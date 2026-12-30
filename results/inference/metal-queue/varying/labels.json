@@ -1,0 +1,25 @@
+{
+  "confusion": {
+    "negative": {
+      "negative": 126,
+      "other": 0,
+      "positive": 2
+    },
+    "positive": {
+      "negative": 36,
+      "other": 0,
+      "positive": 92
+    }
+  },
+  "correct": 218,
+  "correct_sha256": "6203c8c9684c7c357f6ca2954b35a9047b61c56fa94a7645c468a352bd57c4dd",
+  "positive_sha256": "cdf841cb0382064f952d6ff8b0f45c5740b4c64c386d38e096c4d18c9f4035aa",
+  "prompts": 256,
+  "sources": {
+    "independent_reviews.py": "6183d7ba86dcba7823ee303604fb0212a372344e3bd7edfe7e9e558c1195c745",
+    "varying_labels.py": "44305faa1fdf7bb5e9a081c53222f5d68e5ed57b9eae378c06104774671c733a"
+  },
+  "token_counts_sha256": "f5c22e35d04167e37913e7963ce033b1f3d17a924a4e6fe5fc95af1224051921",
+  "tokens": 512,
+  "workload": "0c1a362dd84ef4ff136c66b035bc942d8e82e0cde8fd32fcc50280c503635bc4"
+}

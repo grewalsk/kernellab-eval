@@ -106,6 +106,8 @@ Only the second deployment could group independent arrivals. Total wall time ros
 
 A [follow-up with automated client selection](queued.md) used **256 additional reviews**. The `--clients 8` search tried each eligible batch width in the request queue before choosing a configuration. Compared with serial MLX-LM, it used 18.6% less wall time and request p95 went from 612.5 to 448.4 ms. Versus the original array plan, it used 24.9% less wall time. All three configurations passed 201 labels. At one client the plan used 19.3% more time than serial.
 
+On [256 more reviews with alternating traffic](varying.md), automatic switching took 10.3% less time than fixed single-request serving and 0.4% less than the fixed batch plan. It missed the preset 3% threshold against the fixed batch plan. Other GPU work shared the Mac during this comparison.
+
 ## What the search selected
 
 | | Apple M1 Pro | NVIDIA Tesla T4 |

@@ -40,7 +40,7 @@ The [launcher](../../examples/inference/interactive.py) detects the GPU. Add `--
 1. Paste the path to a trusted model folder, or drag it into the terminal. Keep a model symlink in the path if you want to switch checkpoints while serving.
 2. Choose a representative JSONL workload. The default contains four calls with four questions each. A [paired directory](#automatic-routing-on-apple-silicon) is also supported on Apple silicon.
 3. Choose the precision. On Apple silicon the Qwen example defaults to Q4. Other folders default to the checkpoint format. On NVIDIA the default is FP16.
-4. On Apple silicon, use `file` to preserve the calls as recorded. For [independent requests](#selecting-for-a-client-load), enter a client count. The choice applies to this search and the saved deployment.
+4. On Apple silicon, use `file` to preserve the calls as recorded. For [independent requests](#selecting-for-a-client-load), enter a client count. For [changing traffic](#changing-client-load), enter a range such as `1-8`. The choice applies to this search and the saved deployment.
 5. For fully labeled data, set the minimum percentage correct per split. The two bundled question files suggest 75%. Other files default to 100%. With partial labels, every supplied rule must pass. With no labels, the launcher reports that only model agreement can be checked.
 
 Press Return to use a displayed default. The command prints the state directory and opens the dashboard after validation. Add `--shadow` to check each optimized response against stock, or `--no-open` to print the URL without opening a browser. Press Ctrl-C to stop.
@@ -66,6 +66,10 @@ python examples/inference/fetch.py smol
 - Every timing and equality comparison uses the **same precision on both sides**. Selecting Q4 or FP16 is a separate modeling decision. Check your quality criteria at that precision.
 
 ## Workloads
+
+For plain text or spreadsheet columns, open [workload.html](../../examples/inference/workload.html) in a browser from your checkout. Paste a prompt per line or use a UTF-8 text file. For labeled data, paste two tab-separated columns without a header and choose an exact answer or a phrase to look for. Select the number of prompts in each call and the output limit. The tool runs in the browser without sending data to a server.
+
+The builder preserves input order, ignores blank lines and keeps whole calls together. A final audit reserves the last fifth of calls rounded down, with a minimum of one call. Tuning gets half of the remaining calls rounded up, and verification gets the rest. Reorder your data if the first or last rows are unrepresentative. Save the file locally and pass its path as `--workload`. For multiline prompts, mixed output limits or explicit splits, use the JSONL format directly.
 
 One UTF-8 JSON object per line. A call contains a single `prompt` or an ordered `prompts` array. Prompts in one array arrive together and share one output limit. A trace of independent single requests should use separate lines. A four-item array measures a four-request burst.
 
@@ -243,9 +247,31 @@ The [client tuner](../../kernellab_traffic.py) first tests representative groups
 
 Choose `--max-p95-ms` to limit both grouped completion p95 and the queue’s per-request p95. `--max-first-token-ms` includes time in the queue during the client comparison. The API sends the complete response at once. Among plans that meet these constraints, KernelLab selects the one that finishes the same requests in the least time. It rechecks the observed dispatch groups. An optional final audit repeats both the grouped and queue checks without reranking.
 
-Stop with Ctrl-C and reopen with `kernellab-start --state local/arrivals/server`. It keeps the client count and window and repeats client selection on input changes. Repeat the complete command to change the target load or window. The setting calibrates the plan for one traffic pattern. It does not cap the number of actual connections or switch between plans as load changes.
+Stop with Ctrl-C and reopen with `kernellab-start --state local/arrivals/server`. It keeps the client count and window and repeats client selection on input changes. Repeat the complete command to change the target load or window. This option calibrates one fixed plan. It leaves the number of actual connections unrestricted by that choice. The changing-load option below pairs two client searches.
 
 The inner `traffic/` directory contains a standard release for inspection with `kernellab status` or `kernellab check`. Use the parent directory and `kernellab-start` for serving or refreshing this deployment. The ordinary optimizer and `ensure` do not perform client selection. Keep a separate state directory for [paired profiles](#automatic-routing-on-apple-silicon).
+
+### Changing client load
+
+Use this option when the same service alternates between isolated requests and several independent callers. Start with a representative JSONL file and a new state directory. The launcher runs the client search once for one caller and again for the requested number. It uses the same file, precision, quality, memory and latency requirements for both. On Apple silicon, this example targets one and eight callers.
+
+```sh
+python examples/inference/reviews.py --batch 1 --out local/reviews-in
+kernellab-start --varying-clients 8 --state local/variable \
+  --model assets/Qwen2.5-0.5B-Instruct --gpu metal --precision q4 \
+  --workload local/reviews-in/selection.jsonl --max-batch 4 \
+  --batch-window-ms 5 --min-quality 0.75 --max-p95-ratio 1 \
+  --max-peak-mib 1024 --verify-all
+```
+
+The [router](../../kernellab_varying.py) uses the requests waiting in the queue. It never needs the caller to identify the load. A request that finds no other request waiting starts immediately. With other compatible requests already queued, the server can wait for a full group up to the configured window, measured from the oldest arrival. A partial group at expiry sends only the oldest request. The others keep their positions. Incompatible token limits, explicit arrays and dashboard requests form boundaries. An explicit array with at least the batch width uses the batch plan.
+
+- The two validated client configurations live in `single/traffic` and `burst/traffic`. The one-client search can retain the framework reference. The server loads the model once and checks both plans again with both layouts in memory. It enforces the allocator limit during generation.
+- For isolated requests the `/generate` response identifies the single plan. When both searches select the same width-one plan the service uses that plan for all requests. If two different width-one configurations qualify, there is no batch plan to pair and the service declines to start. Each valid state can still run separately.
+- `/health` reports both release IDs and the batch size. `--shadow` compares live replies with serial inference and quarantines both routes on a mismatch. The dashboard displays each plan’s own selection data. The [changing-load HTTP test](varying.md) measures switch behavior separately.
+- Reopen with `kernellab-start --state local/variable`. Changing the source workload, model or device triggers both searches before serving resumes. To change the high client count or window, repeat the original command with the new value. Failed pairing blocks service. To open an individual configuration use `--state local/variable/single` or `--state local/variable/burst`.
+
+These are two independent searches under fixed loads. Selection cannot guarantee a speedup for every mixture, arrival rate or partial group size. One extra search and keeping both layouts resident have real costs.
 
 ### Automatic routing on Apple silicon
 

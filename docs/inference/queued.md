@@ -27,6 +27,8 @@ At eight clients, the selected plan formed 192 groups of 4 in the timed passes. 
 
 ### Changing the client count
 
+The [changing-load test](varying.md) uses the two client releases below on a single endpoint and switches between them as the queue fills.
+
 The one-client row keeps the **eight-client release** fixed. To check what the tuner would deploy for a different load, a [separate integration test](../../results/inference/metal-queue/one/) started with a copy of that release and changed only `--clients 8` to `--clients 1`. The model, device, request file, window, thresholds and answer rules were unchanged. This follow-up used the same machine with other work running. The timings below explain the decision. They are separate from the controlled HTTP comparison.
 
 Four of five candidates missed the 3% minimum improvement during verification. A compiled batch-one plan took 4.0% less time on the initial calls, then **5.0% more time** when tested in the queue. Its p95 rose from 88.3 to 105.2 ms. KernelLab rejected the plan and activated **serial MLX-LM** after the final checks. This release has a batch size of one, so the queue never waits to form a batch.

@@ -53,9 +53,10 @@ Keep the terminal open while you generate. Stop with Ctrl-C and run `kernellab-s
 
 To enter your own paths interactively, run `python -m examples.inference.interactive` from the checkout after installing a backend. The [guided launcher](docs/inference/guide.md#guided-launcher) saves each setup separately under `local/launches/`.
 
-Apple silicon has two additional options for workloads that vary in how requests arrive.
+On Apple silicon, choose how requests arrive.
 
 - [`--clients 8`](docs/inference/guide.md#selecting-for-a-client-load) selects a plan using eight independent callers and the serving queue.
+- [`--varying-clients 8`](docs/inference/guide.md#changing-client-load) tunes at one and eight callers and switches plans as the queue fills.
 - A [workload folder](docs/inference/guide.md#automatic-routing-on-apple-silicon) with `single.jsonl` and `burst.jsonl` tunes two plans and routes calls by group size.
 
 For a headless workflow, use `kernellab optimize` with the same tuning options. Then run any of these commands.
@@ -114,6 +115,8 @@ The T4 plan used 63.5% less time than `torch.compile(backend="cudagraphs")`. Ind
 On [128 labeled reviews](docs/inference/reviews.md), both plans classified 103 correctly. With four reviews per call, time per correct label fell from 78.3 to 61.0 ms. The same plan ran [slower with separate HTTP clients](docs/inference/clients.md).
 
 For [eight independent clients](docs/inference/queued.md), the plan selected through the serving queue used **18.6% less wall time** than serial inference on 256 additional reviews. Request p95 went from 612.5 to 448.4 ms. Both classified 127/128 negative and 74/128 positive reviews correctly. With one client, this plan used 19.3% more time. A [separate search for one client](docs/inference/queued.md#changing-the-client-count) kept serial inference.
+
+When [traffic alternated between one and eight clients](docs/inference/varying.md), switching plans took 10.3% less time than fixed single-request serving and 0.4% less than the fixed batch plan. This shared-Mac run missed the 3% requirement against the batch plan.
 
 <!-- measured:end -->
 
