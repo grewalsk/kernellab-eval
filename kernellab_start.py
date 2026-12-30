@@ -118,6 +118,11 @@ def main(argv=None):
         action="store_true",
         help="Reuse one saved policy on this machine. Optionally supply --model, --workload and --gpu.",
     )
+    cli.add_argument(
+        "--clients",
+        type=int,
+        help="Select for 1–32 concurrent single-prompt clients on Apple silicon",
+    )
     cli.add_argument("--state", type=Path, default=Path(".kernellab"))
     cli.add_argument(
         "--workload",
@@ -146,8 +151,29 @@ def main(argv=None):
     if paired and args.single_state is not None:
         cli.error("A workload directory chooses both deployments. Omit --single-state.")
     root = args.state.expanduser()
+    client_mode = args.clients is not None
+    saved_clients = (root / "traffic" / "active.json").is_file()
+    if (
+        saved_clients
+        and not client_mode
+        and (args.retarget or folder is not None or tune or args.single_state is not None)
+    ):
+        cli.error("Use --clients to update this client deployment")
+    if client_mode or saved_clients:
+        if args.retarget or paired or args.single_state is not None:
+            cli.error("Use a single JSONL trace and a dedicated --state for client tuning")
+        if (root / "active.json").is_file() or any(
+            (root / role / "active.json").is_file() for role in ("single", "burst")
+        ):
+            cli.error("Choose a separate --state for client tuning")
+        if client_mode and (not 1 <= args.clients <= 32 or folder is None):
+            cli.error("Choose 1 to 32 clients and supply --model and --workload on this search")
+        args.state = root / "traffic"
+        if client_mode and args.batch_window_ms is None:
+            args.batch_window_ms = 5.0
     if (
         folder is None
+        and not (client_mode or saved_clients)
         and not args.retarget
         and not tune
         and args.single_state is None
@@ -202,11 +228,19 @@ def main(argv=None):
                 log(f"Preparing {target.name} requests · {target}")
             # Exit the tuning process before loading the selected plan. This releases
             # any memory held by the compiler or discarded runner configurations.
+            entry = ["kernellab", "optimize"]
+            if client_mode:
+                entry = [
+                    "kernellab_traffic",
+                    "--clients",
+                    str(args.clients),
+                    "--batch-window-ms",
+                    str(args.batch_window_ms),
+                ]
             command = [
                 sys.executable,
                 "-m",
-                "kernellab",
-                "optimize",
+                *entry,
                 *options,
                 "--state",
                 str(target),
@@ -220,7 +254,11 @@ def main(argv=None):
             batch_window_ms=args.batch_window_ms,
             log=log,
         )
-        if args.single_state is not None:
+        if client_mode or saved_clients:
+            from kernellab_traffic import serve_clients
+
+            serve_clients(args.state, **opts)
+        elif args.single_state is not None:
             from kernellab_profiles import serve_profiles
 
             serve_profiles(args.state, args.single_state, **opts)
