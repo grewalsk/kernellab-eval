@@ -16,6 +16,7 @@ RESULTS = ROOT / "results" / "inference"
 OUTPUT = ROOT / "docs" / "inference" / "explorer.html"
 CONTROLS = {
     "serial": "Serial generation",
+    "release": "Other deployment",
     "no-kernels": "Same engine without generated kernels",
     "no-packing": "Same engine without weight packing",
     "compile": "torch.compile · Inductor",
@@ -95,17 +96,29 @@ def summarize_group(group):
             emitted_tokens=stats["tokens"] * sum(d["rounds"] for d in group),
         )
     stats["title"] = CONTROLS[stats["control"]]
+    if stats["control"] == "release":
+        stats["title"] += " · " + stats["control_release"][:10]
+        stats["other_plan"] = Plan.read(group[0]["control_plan"]).name
     stats["confirmation"] = group[0]["candidate_confirmation"]
     if stats["control"] == "cudagraphs":
         stats["compiler"] = [d["compiler"] for d in group]
     return stats
 
 
-def verify_control(doc, plan, path):
+def verify_control(doc, plan, path, other=None):
     """The configuration must agree with the control named by the comparison."""
     against = doc["against"]
     control = Plan.read(doc["control_plan"])
+    if against == "release":
+        if not other:
+            raise ValueError(
+                "Supply --control-state for a comparison against another deployment"
+            )
+        require(doc["control_release"] == other["id"], path)
+        require(doc["control_fingerprint"] == other["fingerprint"], path)
+        require(doc["workload"] != other["identity"]["workload"], path)
     expected = {
+        "release": Plan.read(other["plan"]) if other else None,
         "serial": Plan(),
         "no-kernels": replace(plan, kernels=()),
         "no-packing": replace(plan, pack="none"),
@@ -119,6 +132,8 @@ def verify_control(doc, plan, path):
     trial = doc["comparison"]
     if plan.kernels:
         require(trial["candidate"]["kernel_dispatches"] > 0, path)
+    if against == "release" and control.kernels:
+        require(trial["stock"]["kernel_dispatches"] > 0, path)
     if against == "no-kernels":
         require(trial["stock"]["kernel_dispatches"] == 0, path)
     if against == "cudagraphs":
@@ -179,7 +194,7 @@ def verify_http(doc, plan, path):
     require(doc["relative_time"] == doc["queued"]["total_ns"] / doc["single"]["total_ns"], path)
 
 
-def collect_replays(data, paths, selection_digest):
+def collect_replays(data, paths, selection_digest, other=None):
     """Combine checks for one frozen release and one independent workload."""
     groups = defaultdict(list)
     failures = []
@@ -187,6 +202,7 @@ def collect_replays(data, paths, selection_digest):
     plan = Plan.read(data["plan"])
     directory = "replays for release " + data["id"]
     workload = None
+    compared_release = False
     for path in sorted(paths):
         doc = load(path)
         require(doc["release"] == data["id"], path)
@@ -232,12 +248,16 @@ def collect_replays(data, paths, selection_digest):
         if doc.get("failure") == "reference_quality":
             raise ValueError(f"Reference failed the answer requirements in {path}")
         require(doc["comparison"]["plan"] == data["plan"], path)
-        verify_control(doc, plan, path)
+        verify_control(doc, plan, path, other)
+        if doc["against"] == "release":
+            compared_release = True
         if doc["accepted"]:
             require(doc["equivalence"] == "scores", path)
             groups[doc["against"], doc["workload"]].append(doc)
         else:
             failures.append(CONTROLS[doc["against"]] + " · " + rejected(doc))
+    if other and not compared_release:
+        raise ValueError("No paired replay was supplied for the control deployment")
     study["replays"] = [
         summarize_group(g)
         for _, g in sorted(groups.items(), key=lambda row: row[0][0] != "serial")
@@ -400,7 +420,7 @@ def checked_report(directory):
             runtime,
         )
         require(test.count("Active · ") == 3 and "0 of 1 answer checks passed" in test, runtime)
-    for kind, expected in (("routing", 160), ("followup", 64)):
+    for kind, expected in (("routing", 160), ("followup", 64), ("extractive", 96)):
         routing = directory / kind
         if not routing.is_dir():
             continue
@@ -413,7 +433,22 @@ def checked_report(directory):
             routing,
         )
         verify_direct(independent, data, routing)
+        if kind == "extractive":
+            require(
+                independent["calls"] == 24 and result["seed"] == 73 and result["rounds"] == 2,
+                routing,
+            )
+            require(
+                result["workload"]
+                == "1c9908e5bebef69667aeadd184a8147b229e2d30abdd7c3821715f9c95da8a88",
+                routing,
+            )
         quality = result["reference"]["quality"]
+        require(
+            quality["prompts"] == expected and quality["score"] == quality["passed"] / expected,
+            routing,
+        )
+        require(len(quality["failed_items"]) == expected - quality["passed"], routing)
         require(
             quality["checked"] == independent["checks"] == independent["prompts"] == expected,
             routing,
@@ -444,6 +479,128 @@ def checked_report(directory):
     return data
 
 
+def compare_workloads(folder, single, group):
+    """Bind each direct check and raw pair to one of two named, frozen releases."""
+    records = {1: single, 4: group}
+    for key in ("model", "device", "runtime"):
+        require(single["identity"][key] == group["identity"][key], folder)
+    require(single["policy"]["precision"] == group["policy"]["precision"], folder)
+    results = {}
+    for width, name in ((1, "individual"), (4, "audit")):
+        candidate, control = records[width], records[5 - width]
+        docs = []
+        for seed in (73, 110, 147):
+            path = folder / f"{name}-{seed}.json"
+            doc = load(path)
+            require(doc["against"] == "release" and doc["seed"] == seed, path)
+            require(doc["widths"] == [width] * (48 // width) and doc["rounds"] == 2, path)
+            require(doc["comparison"]["plan"] == candidate["plan"], path)
+            for prefix, record in (("", candidate), ("control_", control)):
+                require(doc[prefix + "release"] == record["id"], path)
+                require(doc[prefix + "fingerprint"] == record["fingerprint"], path)
+                require(doc["workload"] != record["identity"]["workload"], path)
+                require(record["policy"]["equivalence"] == "scores", path)
+                require(record["plan"]["batch"] == (width if not prefix else 5 - width), path)
+            require(doc["control_plan"] == control["plan"], path)
+            if doc["accepted"]:
+                for role, record in (("candidate", candidate), ("stock", control)):
+                    trial = doc["comparison"]
+                    metrics = trial[role]
+                    require(metrics["kernel_dispatches"] > 0 and metrics["steps"] > 0, path)
+                    total_in_batches = 96 if width == 4 and record["plan"]["batch"] == 4 else 0
+                    require(metrics["batched_prompts"] == total_in_batches, path)
+                    require(metrics["peak_mib"] <= candidate["policy"]["max_peak_mib"], path)
+                    times = [p[role]["first_token_ns"] for p in trial["pairs"]]
+                    require(
+                        all(
+                            0 < t <= p[role]["ns"]
+                            for t, p in zip(times, trial["pairs"], strict=True)
+                        ),
+                        path,
+                    )
+                    require(
+                        sum(p[role]["kernel_dispatches"] for p in trial["pairs"])
+                        == metrics["kernel_dispatches"],
+                        path,
+                    )
+                    require(
+                        sum(p[role]["batched_prompts"] for p in trial["pairs"])
+                        == metrics["batched_prompts"],
+                        path,
+                    )
+            docs.append(doc)
+        for size, record in records.items():
+            check_path = folder / f"{name}-direct-b{size}.json"
+            direct = load(check_path)
+            verify_direct(direct, record, check_path)
+            require(direct["matched"] and direct["calls"] == 48 // width, check_path)
+            require(direct["prompts"] == 48 and direct["checks"] == 0, check_path)
+            for doc in docs:
+                quality = doc["reference"]["quality"]
+                require(doc["workload"] == direct["workload"], check_path)
+                require(quality["emitted_tokens"] == direct["tokens"], check_path)
+                require(quality["prompts"] == direct["prompts"], check_path)
+        if not all(doc["accepted"] for doc in docs):
+            raise ValueError(
+                f"One or more {name} release comparisons failed. No pooled timing."
+            )
+        results[width] = summarize(docs)
+    require(results[1]["workload"] != results[4]["workload"], folder)
+    for k in ("ordered_requests", "tokens", "prompts", "score_values"):
+        require(results[1][k] == results[4][k], folder)
+    return {"individual": results[1], "grouped": results[4]}
+
+
+def mixed_http(folder, single, group):
+    """Cross-check the loopback experiment with the two frozen Apple releases."""
+    from scripts.summarize_mixed import verified
+
+    path = folder / "http.json"
+    doc = load(path)
+    require(doc["seed"] == 731 and doc["window_ms"] == 5, path)
+    require(
+        doc["workload"] == "e07fb3801aa85b6b166f8564e05b09509e215a8c480b977b570cb89c410346b3",
+        path,
+    )
+    expected_widths = [4 if j == i % 5 else 1 for i in range(12) for j in range(5)]
+    require([c["width"] for c in doc["calls"]] == expected_widths, path)
+    require([c["case"] for c in doc["calls"]] == list(range(1, 61)), path)
+    require(all(c["tokens"] <= 48 * c["width"] for c in doc["calls"]), path)
+    require(doc["reference"]["checked"] == 0, path)
+    direct = {}
+    limits = []
+    for role, size, row in (("single", 1, single), ("burst", 4, group)):
+        require(doc["releases"][role] == row["id"], path)
+        require(doc["fingerprints"][role] == row["fingerprint"], path)
+        require(doc["workload"] != row["identity"]["workload"], path)
+        require(row["policy"]["equivalence"] == "scores" and row["plan"]["batch"] == size, path)
+        require(row["plan"]["kernels"] and row["plan"]["cache"] == "fresh", path)
+        limits.append(row["policy"]["max_peak_mib"] * 2**20)
+        check_path = folder / f"direct-b{size}.json"
+        direct[role] = load(check_path)
+        verify_direct(direct[role], row, check_path)
+    limit = min(limits)
+    stats = verified(doc, direct, require_kernels=(1, 4), limit=limit)
+    vocab = single["profile"]["model"]["projections"]["head"][-1]
+    require(stats["tokens"] * vocab == stats["score_values"], path)
+    require(group["profile"]["model"]["projections"]["head"][-1] == vocab, path)
+    live = load(folder / "profiles-live.json")
+    health = live["health"]
+    plans = health["profiles"]
+    require(
+        health["status"] == "ready" and health["shadow"] and not health["quarantined"], folder
+    )
+    require(health["release"] == group["id"] and health["plan"] == group["name"], folder)
+    require(plans["batch"] == 4 and 0 < plans["canary_peak_bytes"] <= limit, folder)
+    require(all(plans[k] == v for k, v in doc["releases"].items()), folder)
+    require(live["chat_matched"] and live["concurrent_match"], folder)
+    require(live["concurrent_widths"] == [4] * 4, folder)
+    for probe, n in zip(live["checked_requests"], (1, 2, 3, 4, 5, 1), strict=True):
+        require(probe["count"] == n and probe["route"] == (1 if n < 4 else 4), folder)
+        require(probe["matched"] and 0 < probe["peak_bytes"] <= limit, folder)
+    return stats
+
+
 def render():
     reports = []
     for folder in LABELS:
@@ -458,6 +615,19 @@ def render():
         require(data["study"]["replays"], directory)
         reports.append(data)
     require(reports, RESULTS)
+    paired = RESULTS / "metal-cross"
+    if paired.is_dir():
+        lookup = {row["study"]["key"]: row for row in reports}
+        single, group = lookup["metal-single"], lookup["metal"]
+        comparison = compare_workloads(paired, single, group)
+        for row in (single, group):
+            row["study"]["comparison"] = comparison
+    mixed = RESULTS / "metal-mixed"
+    if mixed.is_dir():
+        require(paired.is_dir(), mixed)
+        stats = mixed_http(mixed, single, group)
+        for row in (single, group):
+            row["study"]["mixed"] = stats
     return render_library(reports)
 
 

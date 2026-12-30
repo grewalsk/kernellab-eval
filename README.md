@@ -104,6 +104,8 @@ The separate `torch.compile(backend='cudagraphs')` control passed. The selected 
 
 On a different [single-request Mac workload](docs/inference/benchmarks.md#single-requests-on-the-m1-pro), the selected configuration used 8.8% less time. First-token p95 fell from 50.5 to 34.5 ms.
 
+On Apple silicon the [local server](docs/inference/guide.md#automatic-routing-on-apple-silicon) can choose a plan based on request size. On a [mixed HTTP replay](docs/inference/benchmarks.md#mixed-http-requests-on-the-m1-pro) with 96 new questions, automatic routing used **17.0% less time** than the fixed single-request plan and **20.0% less time** than the fixed batch-four plan. Both plans stayed loaded.
+
 See [method, controls and failures](docs/inference/benchmarks.md) for the time spent tuning, first-token latency, quality checks and reproduction commands.
 
 ## Scope

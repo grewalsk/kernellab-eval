@@ -49,6 +49,37 @@ def summarize(docs, *, seed=20261230, resamples=10000):
             "control_plan",
         ):
             _require(doc[k] == base[k], f"Mixed {k}")
+        if base["against"] == "release":
+            for k in (
+                "control_release",
+                "control_fingerprint",
+                "ordered_requests",
+                "widths",
+                "min_quality",
+            ):
+                _require(doc[k] == base[k], f"Mixed {k}")
+            _require(doc["equivalence"] == "scores", "Cross-release comparison needs scores")
+            _require(
+                doc["release"] != doc["control_release"],
+                "Identical deployments",
+            )
+            _require(
+                doc["comparison"]["plan"] == doc["selected_plan"] != doc["control_plan"],
+                "Inconsistent plans",
+            )
+            _require(
+                sum(doc["widths"]) == ref["prompts"]
+                and len(doc["widths"]) == len(doc["reference"]["rows"]),
+                "Request widths disagree",
+            )
+            _require(
+                all(type(k) is int and 1 <= k <= 32 for k in doc["widths"]), "Invalid width"
+            )
+            _require(
+                doc["changed_score_frames"] == {"control": 0, "candidate": 0},
+                "Score proof missing",
+            )
+            _require(not doc.get("failure"), "Failed comparison")
         _require(doc["reference"]["quality"] == ref, "Inconsistent reference checks")
         trial = doc["comparison"]
         _require(not trial["rejected"], "Ineligible trial")
@@ -144,6 +175,15 @@ def summarize(docs, *, seed=20261230, resamples=10000):
         faster_calls=sum(c > x for c, x in clusters),
         faster_pairs=sum(r["candidate"]["ns"] < r["stock"]["ns"] for r in rows),
     )
+    if base["against"] == "release":
+        result.update(
+            control_release=base["control_release"],
+            stock_role="Other deployment",
+            ordered_requests=base["ordered_requests"],
+            control_budget_violations=sorted(
+                {k for d in docs for k in d["control_budget_violations"]}
+            ),
+        )
     repeats = sum(d["rounds"] for d in docs)
     for role in ROLES:
         ns = sorted(row[role]["ns"] for row in rows)

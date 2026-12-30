@@ -1,0 +1,7172 @@
+{
+  "releases": {
+    "single": "0e9f0dfaf3c5479483a65debaf764e38",
+    "burst": "000951829c6740ccab799656a5184500"
+  },
+  "fingerprints": {
+    "single": "0c7bb050437a67ac4b5ed346bdd477e0d8f2bd47a0e08991017fd7e421c0877e",
+    "burst": "a0416f5c52446531f3abfe46be1bf2787eb075fc3ef0691c7e505029d235c5f8"
+  },
+  "router": "6bc9f1bd3e03397608d0205ddeacdfb104f28bb8cad08730fdace47333f9a53a",
+  "harness": "c06225617051001943b4b84cddccae75080569356f3c88f6830a50c6186b32ed",
+  "canary_peak_bytes": 984737804,
+  "seed": 731,
+  "window_ms": 5.0,
+  "workload": "e07fb3801aa85b6b166f8564e05b09509e215a8c480b977b570cb89c410346b3",
+  "calls": [
+    {
+      "case": 1,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 2,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 3,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 4,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 5,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 6,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 7,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 8,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 9,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 10,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 11,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 12,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 13,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 14,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 15,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 16,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 17,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 18,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 19,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 20,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 21,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 22,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 23,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 24,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 25,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 26,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 27,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 28,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 29,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 30,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 31,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 32,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 33,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 34,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 35,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 36,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 37,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 38,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 39,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 40,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 41,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 42,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 43,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 44,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 45,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 46,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 47,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 48,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 49,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 50,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 51,
+      "width": 4,
+      "tokens": 153
+    },
+    {
+      "case": 52,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 53,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 54,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 55,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 56,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 57,
+      "width": 4,
+      "tokens": 192
+    },
+    {
+      "case": 58,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 59,
+      "width": 1,
+      "tokens": 48
+    },
+    {
+      "case": 60,
+      "width": 1,
+      "tokens": 48
+    }
+  ],
+  "reference": {
+    "prompts": 96,
+    "emitted_tokens": 4569,
+    "checked": 0,
+    "passed": 0,
+    "score": null,
+    "failed_items": [],
+    "accepted": true
+  },
+  "warmups": [
+    {
+      "case": 1,
+      "auto": {
+        "client_ns": 538627750,
+        "generation_ns": 533285000,
+        "first_token_ns": 120979250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946510860
+      },
+      "single": {
+        "client_ns": 839353458,
+        "generation_ns": 836650875,
+        "first_token_ns": 32748458,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227980
+      },
+      "burst": {
+        "client_ns": 529853708,
+        "generation_ns": 527247208,
+        "first_token_ns": 117851417,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946733836
+      }
+    },
+    {
+      "case": 2,
+      "auto": {
+        "client_ns": 215055166,
+        "generation_ns": 205780208,
+        "first_token_ns": 32185250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 926021876
+      },
+      "single": {
+        "client_ns": 214797333,
+        "generation_ns": 205223208,
+        "first_token_ns": 31937667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930196236
+      },
+      "burst": {
+        "client_ns": 307018042,
+        "generation_ns": 297418667,
+        "first_token_ns": 38800250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930196236
+      }
+    }
+  ],
+  "trials": [
+    {
+      "pass": 0,
+      "case": 1,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 531095167,
+        "generation_ns": 528667125,
+        "first_token_ns": 116450000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946733838
+      },
+      "auto": {
+        "client_ns": 534451792,
+        "generation_ns": 531805583,
+        "first_token_ns": 118852500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946733838
+      },
+      "single": {
+        "client_ns": 830560125,
+        "generation_ns": 827157458,
+        "first_token_ns": 34455334,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 56,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 215567208,
+        "generation_ns": 205947041,
+        "first_token_ns": 32816875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 929607714
+      },
+      "burst": {
+        "client_ns": 304351791,
+        "generation_ns": 294908917,
+        "first_token_ns": 35528875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943982670
+      },
+      "auto": {
+        "client_ns": 216996708,
+        "generation_ns": 207578791,
+        "first_token_ns": 32341500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943982670
+      }
+    },
+    {
+      "pass": 0,
+      "case": 4,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304407542,
+        "generation_ns": 295828958,
+        "first_token_ns": 35192708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932948750
+      },
+      "single": {
+        "client_ns": 216082417,
+        "generation_ns": 206517709,
+        "first_token_ns": 32074042,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932948750
+      },
+      "auto": {
+        "client_ns": 216461500,
+        "generation_ns": 208016209,
+        "first_token_ns": 32585333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932948750
+      }
+    },
+    {
+      "pass": 0,
+      "case": 34,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 215310333,
+        "generation_ns": 205958250,
+        "first_token_ns": 32010875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 303494792,
+        "generation_ns": 293933250,
+        "first_token_ns": 35485916,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 215584250,
+        "generation_ns": 205694125,
+        "first_token_ns": 32145375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 0,
+      "case": 10,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 215675334,
+        "generation_ns": 206317167,
+        "first_token_ns": 32054916,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 214767333,
+        "generation_ns": 205263041,
+        "first_token_ns": 31696709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 301789000,
+        "generation_ns": 293930500,
+        "first_token_ns": 34664292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 15,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304844458,
+        "generation_ns": 294899250,
+        "first_token_ns": 35541208,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943982670
+      },
+      "single": {
+        "client_ns": 216177708,
+        "generation_ns": 206626375,
+        "first_token_ns": 32318583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943982670
+      },
+      "auto": {
+        "client_ns": 215849417,
+        "generation_ns": 206416666,
+        "first_token_ns": 32271708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943982670
+      }
+    },
+    {
+      "pass": 0,
+      "case": 16,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 214651166,
+        "generation_ns": 206759834,
+        "first_token_ns": 33859417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 933162530
+      },
+      "burst": {
+        "client_ns": 303829916,
+        "generation_ns": 294156875,
+        "first_token_ns": 35404834,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948131406
+      },
+      "auto": {
+        "client_ns": 217133625,
+        "generation_ns": 207423750,
+        "first_token_ns": 33557542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948131406
+      }
+    },
+    {
+      "pass": 0,
+      "case": 6,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 220058709,
+        "generation_ns": 210266750,
+        "first_token_ns": 36922542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943296802
+      },
+      "auto": {
+        "client_ns": 215708083,
+        "generation_ns": 205991750,
+        "first_token_ns": 32506417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960105038
+      },
+      "burst": {
+        "client_ns": 304326208,
+        "generation_ns": 294703834,
+        "first_token_ns": 35791917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960105038
+      }
+    },
+    {
+      "pass": 0,
+      "case": 5,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 217681916,
+        "generation_ns": 207932333,
+        "first_token_ns": 33393500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 964700706
+      },
+      "single": {
+        "client_ns": 216266208,
+        "generation_ns": 206870042,
+        "first_token_ns": 32754083,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 983986766
+      },
+      "burst": {
+        "client_ns": 305607458,
+        "generation_ns": 295995750,
+        "first_token_ns": 35691000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 983986766
+      }
+    },
+    {
+      "pass": 0,
+      "case": 8,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217227541,
+        "generation_ns": 207820167,
+        "first_token_ns": 32308042,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 220354084,
+        "generation_ns": 210422416,
+        "first_token_ns": 35151500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 305664458,
+        "generation_ns": 295632500,
+        "first_token_ns": 35963750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 0,
+      "case": 27,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304514541,
+        "generation_ns": 295065041,
+        "first_token_ns": 35085750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 215407709,
+        "generation_ns": 205999041,
+        "first_token_ns": 32410458,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 216156833,
+        "generation_ns": 206572250,
+        "first_token_ns": 31727542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 22,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 215789959,
+        "generation_ns": 206213958,
+        "first_token_ns": 32470041,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 215609416,
+        "generation_ns": 205990458,
+        "first_token_ns": 32563250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 303384250,
+        "generation_ns": 295550208,
+        "first_token_ns": 35606500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 0,
+      "case": 30,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 217743500,
+        "generation_ns": 208226583,
+        "first_token_ns": 32925416,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938420194
+      },
+      "burst": {
+        "client_ns": 304349250,
+        "generation_ns": 296683375,
+        "first_token_ns": 35951958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      },
+      "auto": {
+        "client_ns": 217608458,
+        "generation_ns": 207697750,
+        "first_token_ns": 32746042,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 0,
+      "case": 13,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 535556125,
+        "generation_ns": 531340167,
+        "first_token_ns": 118538042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946406158
+      },
+      "single": {
+        "client_ns": 830324667,
+        "generation_ns": 827135834,
+        "first_token_ns": 35940667,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958070798
+      },
+      "burst": {
+        "client_ns": 533490167,
+        "generation_ns": 530368334,
+        "first_token_ns": 117001708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      }
+    },
+    {
+      "pass": 0,
+      "case": 21,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 306106875,
+        "generation_ns": 296457708,
+        "first_token_ns": 35805584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      },
+      "single": {
+        "client_ns": 216762584,
+        "generation_ns": 207022417,
+        "first_token_ns": 32231500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 216773917,
+        "generation_ns": 207353209,
+        "first_token_ns": 32346375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 0,
+      "case": 9,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 217770750,
+        "generation_ns": 208389708,
+        "first_token_ns": 32665708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "burst": {
+        "client_ns": 305907333,
+        "generation_ns": 296491750,
+        "first_token_ns": 35867583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960102414
+      },
+      "auto": {
+        "client_ns": 216055667,
+        "generation_ns": 207986917,
+        "first_token_ns": 32840709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      }
+    },
+    {
+      "pass": 0,
+      "case": 54,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 218169458,
+        "generation_ns": 208380250,
+        "first_token_ns": 33874250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 303263084,
+        "generation_ns": 296141167,
+        "first_token_ns": 35372542,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 214382208,
+        "generation_ns": 206860833,
+        "first_token_ns": 32142291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 0,
+      "case": 57,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 832148875,
+        "generation_ns": 829730333,
+        "first_token_ns": 32769500,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 533869416,
+        "generation_ns": 531384959,
+        "first_token_ns": 118724208,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945695502
+      },
+      "burst": {
+        "client_ns": 533259000,
+        "generation_ns": 530975375,
+        "first_token_ns": 119169583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946285326
+      }
+    },
+    {
+      "pass": 0,
+      "case": 60,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 302430959,
+        "generation_ns": 295030500,
+        "first_token_ns": 35115417,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 217814750,
+        "generation_ns": 208053167,
+        "first_token_ns": 32594959,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 216992292,
+        "generation_ns": 207651542,
+        "first_token_ns": 32207958,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 37,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305835084,
+        "generation_ns": 296524500,
+        "first_token_ns": 35851667,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950230262
+      },
+      "single": {
+        "client_ns": 216226792,
+        "generation_ns": 207898583,
+        "first_token_ns": 32743709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      },
+      "auto": {
+        "client_ns": 217238125,
+        "generation_ns": 209263083,
+        "first_token_ns": 32513459,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      }
+    },
+    {
+      "pass": 0,
+      "case": 47,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306818584,
+        "generation_ns": 297117959,
+        "first_token_ns": 36113542,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 216236375,
+        "generation_ns": 206611792,
+        "first_token_ns": 32174875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216768750,
+        "generation_ns": 207217000,
+        "first_token_ns": 32415250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 28,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304857916,
+        "generation_ns": 296822375,
+        "first_token_ns": 35777291,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 216400459,
+        "generation_ns": 207446792,
+        "first_token_ns": 32583583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 217098334,
+        "generation_ns": 207321167,
+        "first_token_ns": 32621291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 0,
+      "case": 55,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305984291,
+        "generation_ns": 296440500,
+        "first_token_ns": 35853000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 214933083,
+        "generation_ns": 206610375,
+        "first_token_ns": 32601959,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 217870625,
+        "generation_ns": 208410958,
+        "first_token_ns": 33204666,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 0,
+      "case": 58,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216985584,
+        "generation_ns": 207456083,
+        "first_token_ns": 31959542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 307244083,
+        "generation_ns": 297695708,
+        "first_token_ns": 36290958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 216352042,
+        "generation_ns": 207082250,
+        "first_token_ns": 32258667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 7,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 832982417,
+        "generation_ns": 830579292,
+        "first_token_ns": 32798291,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 533917625,
+        "generation_ns": 531266042,
+        "first_token_ns": 118816458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      },
+      "auto": {
+        "client_ns": 536499125,
+        "generation_ns": 533920083,
+        "first_token_ns": 120597833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      }
+    },
+    {
+      "pass": 0,
+      "case": 24,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 308828417,
+        "generation_ns": 299018417,
+        "first_token_ns": 37679958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 218218000,
+        "generation_ns": 208706000,
+        "first_token_ns": 33188542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 217152250,
+        "generation_ns": 207801875,
+        "first_token_ns": 33017416,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 0,
+      "case": 25,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 547713917,
+        "generation_ns": 544904709,
+        "first_token_ns": 119205833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 834337750,
+        "generation_ns": 831449333,
+        "first_token_ns": 33841125,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 536954042,
+        "generation_ns": 534356917,
+        "first_token_ns": 119219042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      }
+    },
+    {
+      "pass": 0,
+      "case": 2,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 214998500,
+        "generation_ns": 207153875,
+        "first_token_ns": 32455292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927705870
+      },
+      "single": {
+        "client_ns": 217195458,
+        "generation_ns": 207712333,
+        "first_token_ns": 32081167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927705870
+      },
+      "burst": {
+        "client_ns": 309205375,
+        "generation_ns": 299554541,
+        "first_token_ns": 35356541,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 927705870
+      }
+    },
+    {
+      "pass": 0,
+      "case": 49,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216441334,
+        "generation_ns": 208596833,
+        "first_token_ns": 32819208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "burst": {
+        "client_ns": 306776583,
+        "generation_ns": 297332625,
+        "first_token_ns": 35932666,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      },
+      "auto": {
+        "client_ns": 220827125,
+        "generation_ns": 211516083,
+        "first_token_ns": 33116000,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 0,
+      "case": 38,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 537867500,
+        "generation_ns": 534141250,
+        "first_token_ns": 118797666,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 841382167,
+        "generation_ns": 837808833,
+        "first_token_ns": 39188084,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 534506709,
+        "generation_ns": 532022292,
+        "first_token_ns": 119521333,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      }
+    },
+    {
+      "pass": 0,
+      "case": 35,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217344667,
+        "generation_ns": 207513917,
+        "first_token_ns": 33628791,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 218952333,
+        "generation_ns": 209433333,
+        "first_token_ns": 32664084,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 307309375,
+        "generation_ns": 297720458,
+        "first_token_ns": 35168500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 31,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 219362709,
+        "generation_ns": 209918209,
+        "first_token_ns": 32346584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930540302
+      },
+      "burst": {
+        "client_ns": 304585584,
+        "generation_ns": 294988500,
+        "first_token_ns": 35998583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 218161083,
+        "generation_ns": 208635208,
+        "first_token_ns": 32571959,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930540302
+      }
+    },
+    {
+      "pass": 0,
+      "case": 42,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 217226792,
+        "generation_ns": 207535458,
+        "first_token_ns": 33341333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 926703074
+      },
+      "burst": {
+        "client_ns": 303058583,
+        "generation_ns": 293537459,
+        "first_token_ns": 35251834,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 940668942
+      },
+      "auto": {
+        "client_ns": 215801542,
+        "generation_ns": 207321166,
+        "first_token_ns": 32621208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 940668942
+      }
+    },
+    {
+      "pass": 0,
+      "case": 40,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 214966084,
+        "generation_ns": 207051000,
+        "first_token_ns": 32149000,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 216690125,
+        "generation_ns": 207117625,
+        "first_token_ns": 32258750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 305907917,
+        "generation_ns": 296349875,
+        "first_token_ns": 35247833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 29,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 311121333,
+        "generation_ns": 301586875,
+        "first_token_ns": 36317334,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 937539878
+      },
+      "auto": {
+        "client_ns": 217219709,
+        "generation_ns": 207442333,
+        "first_token_ns": 32805083,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 214956416,
+        "generation_ns": 206763083,
+        "first_token_ns": 32553833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 50,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 530304625,
+        "generation_ns": 527784958,
+        "first_token_ns": 117111833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      },
+      "single": {
+        "client_ns": 835550750,
+        "generation_ns": 832679708,
+        "first_token_ns": 32841583,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 532977750,
+        "generation_ns": 530460083,
+        "first_token_ns": 118198458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      }
+    },
+    {
+      "pass": 0,
+      "case": 52,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305492750,
+        "generation_ns": 296127375,
+        "first_token_ns": 35761458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 218278000,
+        "generation_ns": 208618875,
+        "first_token_ns": 33266167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930540302
+      },
+      "auto": {
+        "client_ns": 217181417,
+        "generation_ns": 207778083,
+        "first_token_ns": 32484625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 0,
+      "case": 48,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305032500,
+        "generation_ns": 297434792,
+        "first_token_ns": 35512125,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 218866916,
+        "generation_ns": 209153458,
+        "first_token_ns": 32329333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 224509334,
+        "generation_ns": 214732542,
+        "first_token_ns": 32840916,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 12,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 261470042,
+        "generation_ns": 250983125,
+        "first_token_ns": 42440834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 931253750
+      },
+      "burst": {
+        "client_ns": 314786625,
+        "generation_ns": 303006042,
+        "first_token_ns": 38515042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      },
+      "single": {
+        "client_ns": 221197250,
+        "generation_ns": 211045917,
+        "first_token_ns": 33763500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 0,
+      "case": 59,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 220410125,
+        "generation_ns": 210415791,
+        "first_token_ns": 33761542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 220939708,
+        "generation_ns": 211005250,
+        "first_token_ns": 33657875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 308436375,
+        "generation_ns": 299212208,
+        "first_token_ns": 36904833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 0,
+      "case": 46,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217085000,
+        "generation_ns": 207661750,
+        "first_token_ns": 32467291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 218699917,
+        "generation_ns": 209243209,
+        "first_token_ns": 32399750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 306890667,
+        "generation_ns": 297283791,
+        "first_token_ns": 35254083,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 0,
+      "case": 44,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 541766250,
+        "generation_ns": 538304583,
+        "first_token_ns": 122603667,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      },
+      "burst": {
+        "client_ns": 541208667,
+        "generation_ns": 536120000,
+        "first_token_ns": 122161000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958054414
+      },
+      "single": {
+        "client_ns": 842038875,
+        "generation_ns": 839510875,
+        "first_token_ns": 40047083,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958054414
+      }
+    },
+    {
+      "pass": 0,
+      "case": 33,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217897917,
+        "generation_ns": 208713958,
+        "first_token_ns": 32515333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 217574250,
+        "generation_ns": 208108542,
+        "first_token_ns": 32434708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 305859708,
+        "generation_ns": 296293500,
+        "first_token_ns": 35692500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 45,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 215435166,
+        "generation_ns": 207747333,
+        "first_token_ns": 32243833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 305805208,
+        "generation_ns": 296168416,
+        "first_token_ns": 35442958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 217786125,
+        "generation_ns": 208490167,
+        "first_token_ns": 32472417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 36,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216900875,
+        "generation_ns": 207471166,
+        "first_token_ns": 32340834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "burst": {
+        "client_ns": 311192375,
+        "generation_ns": 302364916,
+        "first_token_ns": 39895750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 219306417,
+        "generation_ns": 209177833,
+        "first_token_ns": 34341708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 0,
+      "case": 53,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216679250,
+        "generation_ns": 207200250,
+        "first_token_ns": 32305917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 305717041,
+        "generation_ns": 296343125,
+        "first_token_ns": 35292959,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 216552875,
+        "generation_ns": 207148708,
+        "first_token_ns": 31873250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930376462
+      }
+    },
+    {
+      "pass": 0,
+      "case": 32,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 533812916,
+        "generation_ns": 531442958,
+        "first_token_ns": 118129875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954678286
+      },
+      "burst": {
+        "client_ns": 538680958,
+        "generation_ns": 536306292,
+        "first_token_ns": 121929083,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954661902
+      },
+      "single": {
+        "client_ns": 837133375,
+        "generation_ns": 834509542,
+        "first_token_ns": 32625000,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 0,
+      "case": 3,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 221143833,
+        "generation_ns": 207061666,
+        "first_token_ns": 32072667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 217976916,
+        "generation_ns": 208087750,
+        "first_token_ns": 33210750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 306554583,
+        "generation_ns": 297032083,
+        "first_token_ns": 36150666,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 26,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 830708750,
+        "generation_ns": 828266916,
+        "first_token_ns": 34112000,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 539460000,
+        "generation_ns": 537004291,
+        "first_token_ns": 119039708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 545521584,
+        "generation_ns": 543237375,
+        "first_token_ns": 130753584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 952872182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 23,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304699375,
+        "generation_ns": 295930625,
+        "first_token_ns": 35613666,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 214697375,
+        "generation_ns": 205362084,
+        "first_token_ns": 32154375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930540302
+      },
+      "auto": {
+        "client_ns": 215480042,
+        "generation_ns": 206083458,
+        "first_token_ns": 33016375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 0,
+      "case": 51,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 530770500,
+        "generation_ns": 528307041,
+        "first_token_ns": 118404333,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 969643042
+      },
+      "single": {
+        "client_ns": 691578625,
+        "generation_ns": 688523625,
+        "first_token_ns": 33609042,
+        "width": 1,
+        "kernel_dispatches": 15092,
+        "peak_bytes": 987753550
+      },
+      "auto": {
+        "client_ns": 533232459,
+        "generation_ns": 529410166,
+        "first_token_ns": 119147708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 990899278
+      }
+    },
+    {
+      "pass": 0,
+      "case": 18,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 307677334,
+        "generation_ns": 297258208,
+        "first_token_ns": 36524750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 220273041,
+        "generation_ns": 210567292,
+        "first_token_ns": 34565250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 217531833,
+        "generation_ns": 208519917,
+        "first_token_ns": 33586500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 0,
+      "case": 17,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306689500,
+        "generation_ns": 298447959,
+        "first_token_ns": 35494042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 217888584,
+        "generation_ns": 208403709,
+        "first_token_ns": 33232875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216496167,
+        "generation_ns": 207069416,
+        "first_token_ns": 32784417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 11,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 214563250,
+        "generation_ns": 205988375,
+        "first_token_ns": 31983334,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 304745750,
+        "generation_ns": 295960417,
+        "first_token_ns": 35722583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 216707042,
+        "generation_ns": 207248708,
+        "first_token_ns": 32483542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 0,
+      "case": 39,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 306000584,
+        "generation_ns": 296528125,
+        "first_token_ns": 35579000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 220017041,
+        "generation_ns": 210256167,
+        "first_token_ns": 32645583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 222471542,
+        "generation_ns": 212699083,
+        "first_token_ns": 35171417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 0,
+      "case": 14,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305635459,
+        "generation_ns": 296067083,
+        "first_token_ns": 35740708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 218309708,
+        "generation_ns": 208800125,
+        "first_token_ns": 32470625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 218515000,
+        "generation_ns": 208694000,
+        "first_token_ns": 32674125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 0,
+      "case": 19,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 530361209,
+        "generation_ns": 527845042,
+        "first_token_ns": 119235750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946105102
+      },
+      "single": {
+        "client_ns": 834451125,
+        "generation_ns": 831501333,
+        "first_token_ns": 32091166,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 535085750,
+        "generation_ns": 532074625,
+        "first_token_ns": 117895417,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946023182
+      }
+    },
+    {
+      "pass": 0,
+      "case": 20,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 223079917,
+        "generation_ns": 213132458,
+        "first_token_ns": 34105333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 931253750
+      },
+      "auto": {
+        "client_ns": 217487416,
+        "generation_ns": 207730333,
+        "first_token_ns": 32960833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 305965917,
+        "generation_ns": 296216292,
+        "first_token_ns": 35778292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 0,
+      "case": 43,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 220425916,
+        "generation_ns": 207611791,
+        "first_token_ns": 32619084,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 311733709,
+        "generation_ns": 301998291,
+        "first_token_ns": 35768542,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 219952417,
+        "generation_ns": 210884834,
+        "first_token_ns": 32598500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 0,
+      "case": 41,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216884209,
+        "generation_ns": 207208209,
+        "first_token_ns": 32518958,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 219205375,
+        "generation_ns": 209261417,
+        "first_token_ns": 32188167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 305996792,
+        "generation_ns": 296549917,
+        "first_token_ns": 35423708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 1,
+      "case": 9,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 307842500,
+        "generation_ns": 298699917,
+        "first_token_ns": 36238042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960102414
+      },
+      "auto": {
+        "client_ns": 218250042,
+        "generation_ns": 208623958,
+        "first_token_ns": 32951750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "single": {
+        "client_ns": 271053750,
+        "generation_ns": 261291750,
+        "first_token_ns": 63000583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      }
+    },
+    {
+      "pass": 1,
+      "case": 17,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 220456834,
+        "generation_ns": 210312792,
+        "first_token_ns": 34494291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216408583,
+        "generation_ns": 207033208,
+        "first_token_ns": 32375334,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 305428166,
+        "generation_ns": 295995208,
+        "first_token_ns": 35347708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 38,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 839579208,
+        "generation_ns": 836529250,
+        "first_token_ns": 32672625,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 538574125,
+        "generation_ns": 534780709,
+        "first_token_ns": 120591250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 537814291,
+        "generation_ns": 534002750,
+        "first_token_ns": 120090292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      }
+    },
+    {
+      "pass": 1,
+      "case": 24,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 220994250,
+        "generation_ns": 211018084,
+        "first_token_ns": 37525917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 217691209,
+        "generation_ns": 208288125,
+        "first_token_ns": 34435542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 306347292,
+        "generation_ns": 297105042,
+        "first_token_ns": 36038000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 7,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 536443459,
+        "generation_ns": 533947542,
+        "first_token_ns": 118793250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      },
+      "auto": {
+        "client_ns": 533756500,
+        "generation_ns": 530506667,
+        "first_token_ns": 120804916,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      },
+      "single": {
+        "client_ns": 835675750,
+        "generation_ns": 832929792,
+        "first_token_ns": 32432833,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 41,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216591500,
+        "generation_ns": 207055125,
+        "first_token_ns": 32367833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 304581791,
+        "generation_ns": 296206208,
+        "first_token_ns": 35588834,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 216072042,
+        "generation_ns": 208039541,
+        "first_token_ns": 32630417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 1,
+      "case": 13,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 836180458,
+        "generation_ns": 833645000,
+        "first_token_ns": 33550583,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958070798
+      },
+      "burst": {
+        "client_ns": 534216750,
+        "generation_ns": 531456208,
+        "first_token_ns": 118567875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      },
+      "auto": {
+        "client_ns": 534601084,
+        "generation_ns": 531962834,
+        "first_token_ns": 118761000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      }
+    },
+    {
+      "pass": 1,
+      "case": 2,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 218991334,
+        "generation_ns": 209302375,
+        "first_token_ns": 32915167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927623950
+      },
+      "burst": {
+        "client_ns": 309917250,
+        "generation_ns": 300388583,
+        "first_token_ns": 35560042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 927705870
+      },
+      "auto": {
+        "client_ns": 215625083,
+        "generation_ns": 207191083,
+        "first_token_ns": 32590458,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927705870
+      }
+    },
+    {
+      "pass": 1,
+      "case": 26,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 539646500,
+        "generation_ns": 536518291,
+        "first_token_ns": 117855334,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 546537125,
+        "generation_ns": 544232166,
+        "first_token_ns": 129115416,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 836114584,
+        "generation_ns": 833138542,
+        "first_token_ns": 36511042,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 1,
+      "case": 4,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 216873417,
+        "generation_ns": 206918291,
+        "first_token_ns": 32327584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 218279791,
+        "generation_ns": 208768750,
+        "first_token_ns": 32127292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 306734709,
+        "generation_ns": 297283917,
+        "first_token_ns": 35705917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 1,
+      "case": 18,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 225899291,
+        "generation_ns": 216733208,
+        "first_token_ns": 32602292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 216536125,
+        "generation_ns": 207157750,
+        "first_token_ns": 32601541,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 307463083,
+        "generation_ns": 297715542,
+        "first_token_ns": 36158833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 54,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 306962917,
+        "generation_ns": 297585291,
+        "first_token_ns": 35978958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 216424416,
+        "generation_ns": 207010125,
+        "first_token_ns": 32329041,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 216822583,
+        "generation_ns": 206985375,
+        "first_token_ns": 32835208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 1,
+      "case": 49,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306573459,
+        "generation_ns": 297098958,
+        "first_token_ns": 36368333,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      },
+      "auto": {
+        "client_ns": 217497000,
+        "generation_ns": 207997708,
+        "first_token_ns": 32895625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "single": {
+        "client_ns": 217955917,
+        "generation_ns": 208283958,
+        "first_token_ns": 33392333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 1,
+      "case": 1,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 533304083,
+        "generation_ns": 530634916,
+        "first_token_ns": 118167042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945472270
+      },
+      "single": {
+        "client_ns": 832866791,
+        "generation_ns": 830512667,
+        "first_token_ns": 32516250,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 535046667,
+        "generation_ns": 532590625,
+        "first_token_ns": 118169500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945472270
+      }
+    },
+    {
+      "pass": 1,
+      "case": 10,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 224366834,
+        "generation_ns": 213314625,
+        "first_token_ns": 37118792,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 308254334,
+        "generation_ns": 298702083,
+        "first_token_ns": 35780584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 221639541,
+        "generation_ns": 212029000,
+        "first_token_ns": 32337833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 16,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306596916,
+        "generation_ns": 298990417,
+        "first_token_ns": 36559875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 217192416,
+        "generation_ns": 208589458,
+        "first_token_ns": 33115625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 219176459,
+        "generation_ns": 210449750,
+        "first_token_ns": 35474458,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 1,
+      "case": 56,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 307411625,
+        "generation_ns": 297703750,
+        "first_token_ns": 35944583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 217877916,
+        "generation_ns": 208417292,
+        "first_token_ns": 32447875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 217426292,
+        "generation_ns": 207858042,
+        "first_token_ns": 32796250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 42,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306469041,
+        "generation_ns": 296890875,
+        "first_token_ns": 35646042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 940668942
+      },
+      "auto": {
+        "client_ns": 217071458,
+        "generation_ns": 208487250,
+        "first_token_ns": 32708375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 940668942
+      },
+      "single": {
+        "client_ns": 217275625,
+        "generation_ns": 207815917,
+        "first_token_ns": 32536833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 940668942
+      }
+    },
+    {
+      "pass": 1,
+      "case": 36,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305538959,
+        "generation_ns": 296031834,
+        "first_token_ns": 35696250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 215930417,
+        "generation_ns": 207100333,
+        "first_token_ns": 32340833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 216964083,
+        "generation_ns": 207611916,
+        "first_token_ns": 32650209,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 1,
+      "case": 27,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 216968542,
+        "generation_ns": 207670708,
+        "first_token_ns": 32639167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 218459625,
+        "generation_ns": 208944916,
+        "first_token_ns": 35103583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 306011542,
+        "generation_ns": 296528375,
+        "first_token_ns": 35703292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 34,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305575166,
+        "generation_ns": 297043000,
+        "first_token_ns": 35382750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 218866791,
+        "generation_ns": 209207708,
+        "first_token_ns": 32346834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 223076042,
+        "generation_ns": 207023500,
+        "first_token_ns": 32497375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 1,
+      "case": 21,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 218986458,
+        "generation_ns": 207881500,
+        "first_token_ns": 33819917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 218954250,
+        "generation_ns": 209628167,
+        "first_token_ns": 32897750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 308900500,
+        "generation_ns": 300611459,
+        "first_token_ns": 35986792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 1,
+      "case": 48,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216995584,
+        "generation_ns": 207473125,
+        "first_token_ns": 32485166,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216197041,
+        "generation_ns": 206724625,
+        "first_token_ns": 32555083,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 307712834,
+        "generation_ns": 298206333,
+        "first_token_ns": 37523875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 60,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 245102042,
+        "generation_ns": 236149291,
+        "first_token_ns": 45499625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 916498658
+      },
+      "auto": {
+        "client_ns": 217270042,
+        "generation_ns": 208442167,
+        "first_token_ns": 33431750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 306020167,
+        "generation_ns": 296372708,
+        "first_token_ns": 35819083,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 58,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306782208,
+        "generation_ns": 297081375,
+        "first_token_ns": 35971542,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 220581667,
+        "generation_ns": 211148917,
+        "first_token_ns": 32698084,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 220371958,
+        "generation_ns": 211391291,
+        "first_token_ns": 32494750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 23,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 215704875,
+        "generation_ns": 207761500,
+        "first_token_ns": 32321417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 221868459,
+        "generation_ns": 212350583,
+        "first_token_ns": 32605208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 306925208,
+        "generation_ns": 297861375,
+        "first_token_ns": 35470875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 1,
+      "case": 46,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 217680625,
+        "generation_ns": 208019667,
+        "first_token_ns": 32969583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 369657042,
+        "generation_ns": 356251041,
+        "first_token_ns": 35139791,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 248073875,
+        "generation_ns": 237460583,
+        "first_token_ns": 44529333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 919820032
+      }
+    },
+    {
+      "pass": 1,
+      "case": 43,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 306343958,
+        "generation_ns": 297963042,
+        "first_token_ns": 36058584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 224330875,
+        "generation_ns": 214633334,
+        "first_token_ns": 32459250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 222105417,
+        "generation_ns": 211587708,
+        "first_token_ns": 32882917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 1,
+      "case": 33,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 216684125,
+        "generation_ns": 207176500,
+        "first_token_ns": 32861167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 304274541,
+        "generation_ns": 295693750,
+        "first_token_ns": 36150959,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 218202000,
+        "generation_ns": 208840625,
+        "first_token_ns": 32842459,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 20,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 215219583,
+        "generation_ns": 206694375,
+        "first_token_ns": 32346917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 307915917,
+        "generation_ns": 297972042,
+        "first_token_ns": 35969334,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 219178958,
+        "generation_ns": 209267042,
+        "first_token_ns": 33521375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 1,
+      "case": 40,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 216693625,
+        "generation_ns": 207675042,
+        "first_token_ns": 32748375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 306723875,
+        "generation_ns": 297047750,
+        "first_token_ns": 36196292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 220552292,
+        "generation_ns": 212423542,
+        "first_token_ns": 32499250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 15,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 218415333,
+        "generation_ns": 209006208,
+        "first_token_ns": 32682209,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 215787708,
+        "generation_ns": 207340833,
+        "first_token_ns": 32540292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 308233500,
+        "generation_ns": 298481375,
+        "first_token_ns": 36077459,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 12,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 307807417,
+        "generation_ns": 297868500,
+        "first_token_ns": 36815833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      },
+      "single": {
+        "client_ns": 216655958,
+        "generation_ns": 207677292,
+        "first_token_ns": 32723833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 217178083,
+        "generation_ns": 207456375,
+        "first_token_ns": 32440917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 1,
+      "case": 22,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 265120541,
+        "generation_ns": 255452541,
+        "first_token_ns": 34175166,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 308885375,
+        "generation_ns": 299162083,
+        "first_token_ns": 39438500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 213303083,
+        "generation_ns": 205589584,
+        "first_token_ns": 32095792,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 1,
+      "case": 5,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 217129166,
+        "generation_ns": 207492584,
+        "first_token_ns": 33293167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 983985166
+      },
+      "burst": {
+        "client_ns": 306924875,
+        "generation_ns": 296317666,
+        "first_token_ns": 36300875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 983985166
+      },
+      "auto": {
+        "client_ns": 218082084,
+        "generation_ns": 208037125,
+        "first_token_ns": 33321958,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 983985166
+      }
+    },
+    {
+      "pass": 1,
+      "case": 30,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305085208,
+        "generation_ns": 295572916,
+        "first_token_ns": 36068459,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      },
+      "auto": {
+        "client_ns": 214392209,
+        "generation_ns": 206016583,
+        "first_token_ns": 32694875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "single": {
+        "client_ns": 216879375,
+        "generation_ns": 207066792,
+        "first_token_ns": 32638334,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 1,
+      "case": 6,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 222281542,
+        "generation_ns": 212682625,
+        "first_token_ns": 34689875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "burst": {
+        "client_ns": 307948209,
+        "generation_ns": 298431916,
+        "first_token_ns": 36554375,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960102414
+      },
+      "single": {
+        "client_ns": 215363542,
+        "generation_ns": 207686166,
+        "first_token_ns": 32899125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      }
+    },
+    {
+      "pass": 1,
+      "case": 44,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 531827375,
+        "generation_ns": 529375000,
+        "first_token_ns": 118045875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      },
+      "single": {
+        "client_ns": 836042625,
+        "generation_ns": 833365375,
+        "first_token_ns": 33013709,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958070798
+      },
+      "auto": {
+        "client_ns": 535703208,
+        "generation_ns": 533099792,
+        "first_token_ns": 118593458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      }
+    },
+    {
+      "pass": 1,
+      "case": 47,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 217584458,
+        "generation_ns": 207562833,
+        "first_token_ns": 34570583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 219842416,
+        "generation_ns": 210409875,
+        "first_token_ns": 32674125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 308600167,
+        "generation_ns": 299122708,
+        "first_token_ns": 35479583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 3,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 215748750,
+        "generation_ns": 206286542,
+        "first_token_ns": 32668709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 305625375,
+        "generation_ns": 296182625,
+        "first_token_ns": 35401375,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 219560542,
+        "generation_ns": 209861500,
+        "first_token_ns": 32447708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 28,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 218212709,
+        "generation_ns": 208716875,
+        "first_token_ns": 33372542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 218001792,
+        "generation_ns": 208257292,
+        "first_token_ns": 33434917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "burst": {
+        "client_ns": 307131750,
+        "generation_ns": 297185250,
+        "first_token_ns": 36208417,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 1,
+      "case": 19,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 854077917,
+        "generation_ns": 851193917,
+        "first_token_ns": 32609833,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 935707406
+      },
+      "burst": {
+        "client_ns": 531124708,
+        "generation_ns": 528354084,
+        "first_token_ns": 119032250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946023182
+      },
+      "auto": {
+        "client_ns": 529094625,
+        "generation_ns": 526300042,
+        "first_token_ns": 117628166,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945941262
+      }
+    },
+    {
+      "pass": 1,
+      "case": 29,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216377417,
+        "generation_ns": 206720416,
+        "first_token_ns": 32691292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 215929416,
+        "generation_ns": 206315375,
+        "first_token_ns": 32415292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 303629042,
+        "generation_ns": 294287333,
+        "first_token_ns": 35499334,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 45,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304193542,
+        "generation_ns": 294778958,
+        "first_token_ns": 35242750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 221521500,
+        "generation_ns": 211762291,
+        "first_token_ns": 32138958,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 216526750,
+        "generation_ns": 206723958,
+        "first_token_ns": 32306709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 59,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 218244292,
+        "generation_ns": 208575916,
+        "first_token_ns": 32718667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 305432875,
+        "generation_ns": 295962250,
+        "first_token_ns": 35331916,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 215066708,
+        "generation_ns": 205486500,
+        "first_token_ns": 32002250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 1,
+      "case": 11,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 304355625,
+        "generation_ns": 295199709,
+        "first_token_ns": 35387000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 222477833,
+        "generation_ns": 213117209,
+        "first_token_ns": 31960167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 214121458,
+        "generation_ns": 206968750,
+        "first_token_ns": 33498875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 1,
+      "case": 31,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 307880875,
+        "generation_ns": 297347708,
+        "first_token_ns": 35233667,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 223686292,
+        "generation_ns": 213674500,
+        "first_token_ns": 36900375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 215207125,
+        "generation_ns": 205687334,
+        "first_token_ns": 31876333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 1,
+      "case": 39,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 214013083,
+        "generation_ns": 205773500,
+        "first_token_ns": 32027625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 215213583,
+        "generation_ns": 205796833,
+        "first_token_ns": 32407542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 304925416,
+        "generation_ns": 295478042,
+        "first_token_ns": 35591625,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 1,
+      "case": 51,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 690514042,
+        "generation_ns": 687313500,
+        "first_token_ns": 33459250,
+        "width": 1,
+        "kernel_dispatches": 15092,
+        "peak_bytes": 987753550
+      },
+      "auto": {
+        "client_ns": 532992291,
+        "generation_ns": 530450416,
+        "first_token_ns": 120762833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 990768206
+      },
+      "burst": {
+        "client_ns": 529657750,
+        "generation_ns": 527254875,
+        "first_token_ns": 117974625,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 991013966
+      }
+    },
+    {
+      "pass": 1,
+      "case": 55,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 218091167,
+        "generation_ns": 208580542,
+        "first_token_ns": 35252125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 215989542,
+        "generation_ns": 206580750,
+        "first_token_ns": 32643625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "burst": {
+        "client_ns": 306025917,
+        "generation_ns": 296462916,
+        "first_token_ns": 35588333,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947489318
+      }
+    },
+    {
+      "pass": 1,
+      "case": 35,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 216627583,
+        "generation_ns": 208062958,
+        "first_token_ns": 32260334,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 306476333,
+        "generation_ns": 296686125,
+        "first_token_ns": 36323042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216122250,
+        "generation_ns": 206415541,
+        "first_token_ns": 32478791,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 1,
+      "case": 14,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216091250,
+        "generation_ns": 206429667,
+        "first_token_ns": 32452333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 216629250,
+        "generation_ns": 206980750,
+        "first_token_ns": 32798875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 305236792,
+        "generation_ns": 295462542,
+        "first_token_ns": 35931084,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 32,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 529745500,
+        "generation_ns": 527034833,
+        "first_token_ns": 118104500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954645518
+      },
+      "single": {
+        "client_ns": 825080458,
+        "generation_ns": 822202125,
+        "first_token_ns": 32134667,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 529842042,
+        "generation_ns": 527138458,
+        "first_token_ns": 117221958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954678286
+      }
+    },
+    {
+      "pass": 1,
+      "case": 52,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 215667500,
+        "generation_ns": 206202417,
+        "first_token_ns": 32057917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 217145833,
+        "generation_ns": 207067208,
+        "first_token_ns": 32339042,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 305436833,
+        "generation_ns": 295485583,
+        "first_token_ns": 35560708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 1,
+      "case": 53,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 306407458,
+        "generation_ns": 296601500,
+        "first_token_ns": 36049250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 219785583,
+        "generation_ns": 210041375,
+        "first_token_ns": 33334667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 214635209,
+        "generation_ns": 206965125,
+        "first_token_ns": 32665500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 1,
+      "case": 37,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 216704417,
+        "generation_ns": 206959625,
+        "first_token_ns": 33937417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      },
+      "auto": {
+        "client_ns": 217794000,
+        "generation_ns": 208077625,
+        "first_token_ns": 33114833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      },
+      "burst": {
+        "client_ns": 302223666,
+        "generation_ns": 294670333,
+        "first_token_ns": 35589792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 955629582
+      }
+    },
+    {
+      "pass": 1,
+      "case": 57,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 528097209,
+        "generation_ns": 525437875,
+        "first_token_ns": 116854958,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946187022
+      },
+      "burst": {
+        "client_ns": 528481167,
+        "generation_ns": 525866208,
+        "first_token_ns": 116882250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946187022
+      },
+      "single": {
+        "client_ns": 826159000,
+        "generation_ns": 823284667,
+        "first_token_ns": 32000917,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 1,
+      "case": 8,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 216777833,
+        "generation_ns": 207291208,
+        "first_token_ns": 32003833,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "burst": {
+        "client_ns": 304737250,
+        "generation_ns": 295138542,
+        "first_token_ns": 35700250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 214996416,
+        "generation_ns": 206298708,
+        "first_token_ns": 34001667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 1,
+      "case": 50,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 839194500,
+        "generation_ns": 836462625,
+        "first_token_ns": 32396583,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 529288083,
+        "generation_ns": 526727750,
+        "first_token_ns": 117351583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      },
+      "auto": {
+        "client_ns": 530065458,
+        "generation_ns": 527699916,
+        "first_token_ns": 118136208,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      }
+    },
+    {
+      "pass": 1,
+      "case": 25,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 829354625,
+        "generation_ns": 826528416,
+        "first_token_ns": 33033250,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 535836250,
+        "generation_ns": 532734417,
+        "first_token_ns": 120229583,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 535350709,
+        "generation_ns": 532602333,
+        "first_token_ns": 119234459,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      }
+    },
+    {
+      "pass": 2,
+      "case": 18,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 217214875,
+        "generation_ns": 207636500,
+        "first_token_ns": 32867250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 306428875,
+        "generation_ns": 296986667,
+        "first_token_ns": 35809500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 217780333,
+        "generation_ns": 208345459,
+        "first_token_ns": 32588584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 57,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 532564750,
+        "generation_ns": 530135500,
+        "first_token_ns": 118764458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946187022
+      },
+      "single": {
+        "client_ns": 837629959,
+        "generation_ns": 835041666,
+        "first_token_ns": 32608917,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 559197250,
+        "generation_ns": 551812541,
+        "first_token_ns": 118146875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946268942
+      }
+    },
+    {
+      "pass": 2,
+      "case": 7,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 537569125,
+        "generation_ns": 534164084,
+        "first_token_ns": 119003042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      },
+      "single": {
+        "client_ns": 841574375,
+        "generation_ns": 837788416,
+        "first_token_ns": 34887250,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 534201416,
+        "generation_ns": 531728625,
+        "first_token_ns": 118001416,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 950269966
+      }
+    },
+    {
+      "pass": 2,
+      "case": 48,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 217227417,
+        "generation_ns": 207536584,
+        "first_token_ns": 33080458,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 307481875,
+        "generation_ns": 297766625,
+        "first_token_ns": 36175917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 215880416,
+        "generation_ns": 207102459,
+        "first_token_ns": 32967666,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 45,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217971458,
+        "generation_ns": 208156333,
+        "first_token_ns": 33498667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 217534584,
+        "generation_ns": 208047209,
+        "first_token_ns": 32447875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 305713542,
+        "generation_ns": 296353083,
+        "first_token_ns": 35435000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 31,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 217683208,
+        "generation_ns": 208119375,
+        "first_token_ns": 32646917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 216774583,
+        "generation_ns": 207374667,
+        "first_token_ns": 32167667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 306239333,
+        "generation_ns": 296871959,
+        "first_token_ns": 35739458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 2,
+      "case": 41,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305581708,
+        "generation_ns": 296150958,
+        "first_token_ns": 35635875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 216805750,
+        "generation_ns": 208346750,
+        "first_token_ns": 33429667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 218054000,
+        "generation_ns": 208335666,
+        "first_token_ns": 32808500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 59,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305509625,
+        "generation_ns": 296101083,
+        "first_token_ns": 35633917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 216429416,
+        "generation_ns": 206823375,
+        "first_token_ns": 32294959,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 217013291,
+        "generation_ns": 207473125,
+        "first_token_ns": 32375625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 56,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216115917,
+        "generation_ns": 208796875,
+        "first_token_ns": 32568917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 219296041,
+        "generation_ns": 210493000,
+        "first_token_ns": 33437584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 305503333,
+        "generation_ns": 297417833,
+        "first_token_ns": 36350584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 53,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216507250,
+        "generation_ns": 207002083,
+        "first_token_ns": 31877167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930540302
+      },
+      "single": {
+        "client_ns": 217575959,
+        "generation_ns": 208139542,
+        "first_token_ns": 32241000,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 304891375,
+        "generation_ns": 295579208,
+        "first_token_ns": 35152041,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930540302
+      }
+    },
+    {
+      "pass": 2,
+      "case": 60,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 217601125,
+        "generation_ns": 208026334,
+        "first_token_ns": 32849375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 306297625,
+        "generation_ns": 296748500,
+        "first_token_ns": 35570625,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 220095833,
+        "generation_ns": 210325042,
+        "first_token_ns": 34773083,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 35,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 306086583,
+        "generation_ns": 296764916,
+        "first_token_ns": 35647500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 216462959,
+        "generation_ns": 207047541,
+        "first_token_ns": 32265916,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 217017333,
+        "generation_ns": 207499875,
+        "first_token_ns": 32524292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 25,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 541307917,
+        "generation_ns": 538950459,
+        "first_token_ns": 119455000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 539184834,
+        "generation_ns": 536682334,
+        "first_token_ns": 123818708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 846284416,
+        "generation_ns": 843382084,
+        "first_token_ns": 32681125,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 2,
+      "case": 11,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 218353500,
+        "generation_ns": 208477125,
+        "first_token_ns": 35396291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 215991542,
+        "generation_ns": 206666250,
+        "first_token_ns": 32539375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 305298000,
+        "generation_ns": 295998459,
+        "first_token_ns": 38778291,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 23,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 216484292,
+        "generation_ns": 207004291,
+        "first_token_ns": 31893542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 305962500,
+        "generation_ns": 296364209,
+        "first_token_ns": 35676250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 217280458,
+        "generation_ns": 207299500,
+        "first_token_ns": 32894208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930376462
+      }
+    },
+    {
+      "pass": 2,
+      "case": 46,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305245958,
+        "generation_ns": 295619792,
+        "first_token_ns": 35373000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 217541333,
+        "generation_ns": 207926375,
+        "first_token_ns": 32713417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "auto": {
+        "client_ns": 217038709,
+        "generation_ns": 207435792,
+        "first_token_ns": 32474084,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 2,
+      "case": 54,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 214481041,
+        "generation_ns": 207161042,
+        "first_token_ns": 32129834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 221528042,
+        "generation_ns": 212028125,
+        "first_token_ns": 32351291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 305893333,
+        "generation_ns": 296428834,
+        "first_token_ns": 34747250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 2,
+      "case": 22,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 376421208,
+        "generation_ns": 351592541,
+        "first_token_ns": 35778500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 382339583,
+        "generation_ns": 359511417,
+        "first_token_ns": 62455583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927426318
+      },
+      "single": {
+        "client_ns": 217723417,
+        "generation_ns": 210115167,
+        "first_token_ns": 34350500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 2,
+      "case": 21,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 215727667,
+        "generation_ns": 208112583,
+        "first_token_ns": 34073625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 304604791,
+        "generation_ns": 296595458,
+        "first_token_ns": 35620917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935707406
+      },
+      "single": {
+        "client_ns": 217274583,
+        "generation_ns": 207837958,
+        "first_token_ns": 32511625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 19,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 536901917,
+        "generation_ns": 534457875,
+        "first_token_ns": 120619208,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 946023182
+      },
+      "auto": {
+        "client_ns": 550216917,
+        "generation_ns": 547324541,
+        "first_token_ns": 130387166,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 941701366
+      },
+      "single": {
+        "client_ns": 839546583,
+        "generation_ns": 836125042,
+        "first_token_ns": 33157833,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 935707406
+      }
+    },
+    {
+      "pass": 2,
+      "case": 50,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 536201042,
+        "generation_ns": 533553083,
+        "first_token_ns": 121720042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      },
+      "auto": {
+        "client_ns": 531060875,
+        "generation_ns": 528541708,
+        "first_token_ns": 118490458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 947124238
+      },
+      "single": {
+        "client_ns": 913360792,
+        "generation_ns": 910469500,
+        "first_token_ns": 32457208,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 1,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 856123292,
+        "generation_ns": 852865958,
+        "first_token_ns": 34323209,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 538347291,
+        "generation_ns": 534957000,
+        "first_token_ns": 121070458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945472270
+      },
+      "auto": {
+        "client_ns": 536215542,
+        "generation_ns": 533391375,
+        "first_token_ns": 119771792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 945472270
+      }
+    },
+    {
+      "pass": 2,
+      "case": 27,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 218371792,
+        "generation_ns": 208894125,
+        "first_token_ns": 32981333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 305538625,
+        "generation_ns": 297788458,
+        "first_token_ns": 35961292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 217171916,
+        "generation_ns": 208504125,
+        "first_token_ns": 32872250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 17,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216327250,
+        "generation_ns": 208178291,
+        "first_token_ns": 34286292,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 308931209,
+        "generation_ns": 299248042,
+        "first_token_ns": 35480375,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 221798292,
+        "generation_ns": 207025667,
+        "first_token_ns": 33347458,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 13,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 534142583,
+        "generation_ns": 531583292,
+        "first_token_ns": 119859292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958054414
+      },
+      "auto": {
+        "client_ns": 536435708,
+        "generation_ns": 533751292,
+        "first_token_ns": 120006375,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958054414
+      },
+      "single": {
+        "client_ns": 834916834,
+        "generation_ns": 832372042,
+        "first_token_ns": 33151292,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958070798
+      }
+    },
+    {
+      "pass": 2,
+      "case": 3,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 441847542,
+        "generation_ns": 432156791,
+        "first_token_ns": 36503292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 216864292,
+        "generation_ns": 209481459,
+        "first_token_ns": 32325625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 249300084,
+        "generation_ns": 218414042,
+        "first_token_ns": 32580208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 38,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 537208875,
+        "generation_ns": 530639667,
+        "first_token_ns": 121028292,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "burst": {
+        "client_ns": 533830292,
+        "generation_ns": 531103083,
+        "first_token_ns": 119223458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 838216000,
+        "generation_ns": 835496208,
+        "first_token_ns": 32861000,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 2,
+      "case": 42,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 215902792,
+        "generation_ns": 207889917,
+        "first_token_ns": 32638791,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 940668942
+      },
+      "single": {
+        "client_ns": 222624541,
+        "generation_ns": 213126875,
+        "first_token_ns": 32625416,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 940668942
+      },
+      "burst": {
+        "client_ns": 306840125,
+        "generation_ns": 297296375,
+        "first_token_ns": 35823166,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 940668942
+      }
+    },
+    {
+      "pass": 2,
+      "case": 20,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 307101958,
+        "generation_ns": 298110416,
+        "first_token_ns": 35816167,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 219711542,
+        "generation_ns": 210148625,
+        "first_token_ns": 32625917,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 217020417,
+        "generation_ns": 207972166,
+        "first_token_ns": 32704250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 9,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 219579334,
+        "generation_ns": 210065708,
+        "first_token_ns": 32993625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "single": {
+        "client_ns": 218003166,
+        "generation_ns": 208969750,
+        "first_token_ns": 32823333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "burst": {
+        "client_ns": 306970667,
+        "generation_ns": 297301750,
+        "first_token_ns": 36443833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960102414
+      }
+    },
+    {
+      "pass": 2,
+      "case": 44,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 883948458,
+        "generation_ns": 880863166,
+        "first_token_ns": 34700250,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 958070798
+      },
+      "auto": {
+        "client_ns": 532469792,
+        "generation_ns": 529651708,
+        "first_token_ns": 119012458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958054414
+      },
+      "burst": {
+        "client_ns": 529051291,
+        "generation_ns": 526599583,
+        "first_token_ns": 118001709,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 958070798
+      }
+    },
+    {
+      "pass": 2,
+      "case": 30,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 219225417,
+        "generation_ns": 209181958,
+        "first_token_ns": 35156625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "single": {
+        "client_ns": 221159584,
+        "generation_ns": 211450625,
+        "first_token_ns": 33082709,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "burst": {
+        "client_ns": 306136542,
+        "generation_ns": 296178916,
+        "first_token_ns": 35609709,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 2,
+      "case": 33,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 307056125,
+        "generation_ns": 297290375,
+        "first_token_ns": 35851875,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 220590958,
+        "generation_ns": 210851542,
+        "first_token_ns": 32421333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 215710959,
+        "generation_ns": 208508292,
+        "first_token_ns": 32718667,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 34,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 216352583,
+        "generation_ns": 206824041,
+        "first_token_ns": 32546167,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 216500208,
+        "generation_ns": 207218083,
+        "first_token_ns": 32169584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 305880208,
+        "generation_ns": 297531250,
+        "first_token_ns": 35532458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 2,
+      "case": 12,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 217611166,
+        "generation_ns": 208105208,
+        "first_token_ns": 32596333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "auto": {
+        "client_ns": 219133709,
+        "generation_ns": 211279500,
+        "first_token_ns": 32064666,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "burst": {
+        "client_ns": 310109417,
+        "generation_ns": 300684625,
+        "first_token_ns": 35757459,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 16,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 218029125,
+        "generation_ns": 208353583,
+        "first_token_ns": 34650541,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 221265542,
+        "generation_ns": 211297167,
+        "first_token_ns": 34331500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "burst": {
+        "client_ns": 304694041,
+        "generation_ns": 296036416,
+        "first_token_ns": 35862708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 2,
+      "case": 32,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 836756000,
+        "generation_ns": 834152125,
+        "first_token_ns": 33277833,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 535081375,
+        "generation_ns": 532589917,
+        "first_token_ns": 118922500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954678286
+      },
+      "burst": {
+        "client_ns": 532707500,
+        "generation_ns": 530270292,
+        "first_token_ns": 119755792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954645518
+      }
+    },
+    {
+      "pass": 2,
+      "case": 49,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 214963667,
+        "generation_ns": 206491333,
+        "first_token_ns": 33094500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "single": {
+        "client_ns": 217659500,
+        "generation_ns": 208270625,
+        "first_token_ns": 32906333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 954269710
+      },
+      "burst": {
+        "client_ns": 304920583,
+        "generation_ns": 295333125,
+        "first_token_ns": 35536334,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 954269710
+      }
+    },
+    {
+      "pass": 2,
+      "case": 52,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 218355459,
+        "generation_ns": 208888667,
+        "first_token_ns": 32386125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 303988334,
+        "generation_ns": 294315625,
+        "first_token_ns": 35234084,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 224053000,
+        "generation_ns": 214171833,
+        "first_token_ns": 32984333,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 2,
+      "case": 14,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 218642375,
+        "generation_ns": 209531708,
+        "first_token_ns": 32789208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 302972542,
+        "generation_ns": 294457792,
+        "first_token_ns": 35325916,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 215630542,
+        "generation_ns": 206130833,
+        "first_token_ns": 32088459,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 55,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 215395000,
+        "generation_ns": 206580209,
+        "first_token_ns": 32127500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "burst": {
+        "client_ns": 305002292,
+        "generation_ns": 295498334,
+        "first_token_ns": 35777833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 216149500,
+        "generation_ns": 206555166,
+        "first_token_ns": 32808625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 2,
+      "case": 39,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 215762375,
+        "generation_ns": 206081250,
+        "first_token_ns": 32437708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 303775875,
+        "generation_ns": 296035250,
+        "first_token_ns": 34984750,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      },
+      "single": {
+        "client_ns": 215878416,
+        "generation_ns": 207125459,
+        "first_token_ns": 32676416,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      }
+    },
+    {
+      "pass": 2,
+      "case": 8,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 305731708,
+        "generation_ns": 295809166,
+        "first_token_ns": 35854250,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      },
+      "single": {
+        "client_ns": 216668042,
+        "generation_ns": 206898750,
+        "first_token_ns": 33019000,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "auto": {
+        "client_ns": 215760875,
+        "generation_ns": 206015917,
+        "first_token_ns": 33486209,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 51,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 530469125,
+        "generation_ns": 527960417,
+        "first_token_ns": 118686500,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 990882894
+      },
+      "burst": {
+        "client_ns": 542332834,
+        "generation_ns": 539857833,
+        "first_token_ns": 117726167,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 990882894
+      },
+      "single": {
+        "client_ns": 695919292,
+        "generation_ns": 692138208,
+        "first_token_ns": 33941417,
+        "width": 1,
+        "kernel_dispatches": 15092,
+        "peak_bytes": 987737166
+      }
+    },
+    {
+      "pass": 2,
+      "case": 6,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304998917,
+        "generation_ns": 295388500,
+        "first_token_ns": 36241792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 960102414
+      },
+      "single": {
+        "client_ns": 220911958,
+        "generation_ns": 211303833,
+        "first_token_ns": 33781792,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      },
+      "auto": {
+        "client_ns": 215829625,
+        "generation_ns": 207228167,
+        "first_token_ns": 33129000,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 960102414
+      }
+    },
+    {
+      "pass": 2,
+      "case": 36,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216791500,
+        "generation_ns": 207305583,
+        "first_token_ns": 32634750,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935707406
+      },
+      "single": {
+        "client_ns": 217235959,
+        "generation_ns": 207628666,
+        "first_token_ns": 32566084,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 935723790
+      },
+      "burst": {
+        "client_ns": 307025084,
+        "generation_ns": 297832583,
+        "first_token_ns": 36290458,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 935723790
+      }
+    },
+    {
+      "pass": 2,
+      "case": 2,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305528875,
+        "generation_ns": 296025250,
+        "first_token_ns": 35765625,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 927705870
+      },
+      "auto": {
+        "client_ns": 215034541,
+        "generation_ns": 205471292,
+        "first_token_ns": 31803500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927705870
+      },
+      "single": {
+        "client_ns": 214849667,
+        "generation_ns": 205407833,
+        "first_token_ns": 32499250,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 927705870
+      }
+    },
+    {
+      "pass": 2,
+      "case": 37,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 223565250,
+        "generation_ns": 214010292,
+        "first_token_ns": 33639291,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      },
+      "burst": {
+        "client_ns": 305902500,
+        "generation_ns": 296160208,
+        "first_token_ns": 36146000,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 955629582
+      },
+      "single": {
+        "client_ns": 219971375,
+        "generation_ns": 209658708,
+        "first_token_ns": 33128875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 955629582
+      }
+    },
+    {
+      "pass": 2,
+      "case": 4,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 220446708,
+        "generation_ns": 211345083,
+        "first_token_ns": 39576791,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      },
+      "burst": {
+        "client_ns": 304101458,
+        "generation_ns": 294470167,
+        "first_token_ns": 35153042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 930458382
+      },
+      "single": {
+        "client_ns": 215052209,
+        "generation_ns": 205646083,
+        "first_token_ns": 32904834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930458382
+      }
+    },
+    {
+      "pass": 2,
+      "case": 47,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 216192125,
+        "generation_ns": 206661583,
+        "first_token_ns": 32186583,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "burst": {
+        "client_ns": 304777000,
+        "generation_ns": 296692250,
+        "first_token_ns": 36172667,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 215099250,
+        "generation_ns": 206999000,
+        "first_token_ns": 32940625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 10,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 304571833,
+        "generation_ns": 295210291,
+        "first_token_ns": 35788709,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 215147292,
+        "generation_ns": 205285375,
+        "first_token_ns": 32098500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 217012791,
+        "generation_ns": 207615042,
+        "first_token_ns": 31908541,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 24,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 223019292,
+        "generation_ns": 213661333,
+        "first_token_ns": 32519500,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 305655000,
+        "generation_ns": 297295916,
+        "first_token_ns": 35886917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "auto": {
+        "client_ns": 215717709,
+        "generation_ns": 206056084,
+        "first_token_ns": 32385542,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 26,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 530290709,
+        "generation_ns": 527677125,
+        "first_token_ns": 117429833,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      },
+      "single": {
+        "client_ns": 828512000,
+        "generation_ns": 825847333,
+        "first_token_ns": 33753083,
+        "width": 1,
+        "kernel_dispatches": 18816,
+        "peak_bytes": 948124686
+      },
+      "auto": {
+        "client_ns": 529882791,
+        "generation_ns": 527350166,
+        "first_token_ns": 118191708,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 957889550
+      }
+    },
+    {
+      "pass": 2,
+      "case": 5,
+      "order": [
+        "burst",
+        "auto",
+        "single"
+      ],
+      "burst": {
+        "client_ns": 305706791,
+        "generation_ns": 296229208,
+        "first_token_ns": 36523917,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 983968782
+      },
+      "auto": {
+        "client_ns": 217059333,
+        "generation_ns": 208333625,
+        "first_token_ns": 32907417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 983968782
+      },
+      "single": {
+        "client_ns": 216662417,
+        "generation_ns": 207168417,
+        "first_token_ns": 33021625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 983968782
+      }
+    },
+    {
+      "pass": 2,
+      "case": 58,
+      "order": [
+        "auto",
+        "single",
+        "burst"
+      ],
+      "auto": {
+        "client_ns": 216429125,
+        "generation_ns": 206990000,
+        "first_token_ns": 32558584,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "single": {
+        "client_ns": 224490833,
+        "generation_ns": 215056833,
+        "first_token_ns": 34319208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 930171126
+      },
+      "burst": {
+        "client_ns": 304780833,
+        "generation_ns": 295348583,
+        "first_token_ns": 35431834,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 29,
+      "order": [
+        "single",
+        "burst",
+        "auto"
+      ],
+      "single": {
+        "client_ns": 222469083,
+        "generation_ns": 212473334,
+        "first_token_ns": 32647834,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      },
+      "burst": {
+        "client_ns": 311642416,
+        "generation_ns": 301624709,
+        "first_token_ns": 36163417,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 938227982
+      },
+      "auto": {
+        "client_ns": 246434167,
+        "generation_ns": 236492708,
+        "first_token_ns": 35526625,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 938227982
+      }
+    },
+    {
+      "pass": 2,
+      "case": 28,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 251483750,
+        "generation_ns": 241167291,
+        "first_token_ns": 34652708,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      },
+      "burst": {
+        "client_ns": 316061917,
+        "generation_ns": 305978083,
+        "first_token_ns": 36704792,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 948124686
+      },
+      "single": {
+        "client_ns": 225935459,
+        "generation_ns": 215688291,
+        "first_token_ns": 33577959,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 948124686
+      }
+    },
+    {
+      "pass": 2,
+      "case": 15,
+      "order": [
+        "auto",
+        "burst",
+        "single"
+      ],
+      "auto": {
+        "client_ns": 230776916,
+        "generation_ns": 220613875,
+        "first_token_ns": 39721875,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      },
+      "burst": {
+        "client_ns": 351305916,
+        "generation_ns": 341089667,
+        "first_token_ns": 44266584,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 943978510
+      },
+      "single": {
+        "client_ns": 227560167,
+        "generation_ns": 217085250,
+        "first_token_ns": 35648125,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 943978510
+      }
+    },
+    {
+      "pass": 2,
+      "case": 40,
+      "order": [
+        "burst",
+        "single",
+        "auto"
+      ],
+      "burst": {
+        "client_ns": 309162458,
+        "generation_ns": 300549125,
+        "first_token_ns": 37912042,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 936871182
+      },
+      "single": {
+        "client_ns": 219561333,
+        "generation_ns": 209455333,
+        "first_token_ns": 34737417,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      },
+      "auto": {
+        "client_ns": 217782708,
+        "generation_ns": 207997583,
+        "first_token_ns": 32340375,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 936871182
+      }
+    },
+    {
+      "pass": 2,
+      "case": 43,
+      "order": [
+        "single",
+        "auto",
+        "burst"
+      ],
+      "single": {
+        "client_ns": 215723458,
+        "generation_ns": 208182500,
+        "first_token_ns": 32336416,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "auto": {
+        "client_ns": 226033458,
+        "generation_ns": 215789000,
+        "first_token_ns": 40568208,
+        "width": 1,
+        "kernel_dispatches": 4704,
+        "peak_bytes": 932152078
+      },
+      "burst": {
+        "client_ns": 305461667,
+        "generation_ns": 295899541,
+        "first_token_ns": 35192083,
+        "width": 4,
+        "kernel_dispatches": 4656,
+        "peak_bytes": 932152078
+      }
+    }
+  ],
+  "score_replays": {
+    "single": [
+      {
+        "case": 1,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 2,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 3,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 4,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 5,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 6,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 7,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 8,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 9,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 10,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 11,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 12,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 13,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 14,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 15,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 16,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 17,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 18,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 19,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 20,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 21,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 22,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 23,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 24,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 25,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 26,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 27,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 28,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 29,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 30,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 31,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 32,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 33,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 34,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 35,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 36,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 37,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 38,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 39,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 40,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 41,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 42,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 43,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 44,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 45,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 46,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 47,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 48,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 49,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 50,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 51,
+        "metric": "raw_logits",
+        "values": 23246208,
+        "frames": 153,
+        "different_frames": 0
+      },
+      {
+        "case": 52,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 53,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 54,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 55,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 56,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 57,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 58,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 59,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 60,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      }
+    ],
+    "burst": [
+      {
+        "case": 1,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 2,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 3,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 4,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 5,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 6,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 7,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 8,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 9,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 10,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 11,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 12,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 13,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 14,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 15,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 16,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 17,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 18,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 19,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 20,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 21,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 22,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 23,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 24,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 25,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 26,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 27,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 28,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 29,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 30,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 31,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 32,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 33,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 34,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 35,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 36,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 37,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 38,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 39,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 40,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 41,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 42,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 43,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 44,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 45,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 46,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 47,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 48,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 49,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 50,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 51,
+        "metric": "raw_logits",
+        "values": 23246208,
+        "frames": 153,
+        "different_frames": 0
+      },
+      {
+        "case": 52,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 53,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 54,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 55,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 56,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 57,
+        "metric": "raw_logits",
+        "values": 29171712,
+        "frames": 192,
+        "different_frames": 0
+      },
+      {
+        "case": 58,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 59,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      },
+      {
+        "case": 60,
+        "metric": "raw_logits",
+        "values": 7292928,
+        "frames": 48,
+        "different_frames": 0
+      }
+    ]
+  },
+  "matched": true
+}

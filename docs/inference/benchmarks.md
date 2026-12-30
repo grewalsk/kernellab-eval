@@ -62,6 +62,42 @@ All 576 token IDs and 87,515,136 vocabulary values matched. A separate MLX-LM lo
 
 The prompts, tuning data and machine load differed from the burst test. The comparison here uses a separate paired stock measurement. The 150 ms limit applies to the measured p95 at selection time. Future calls may exceed it. Token timing measures internal generation. The API returns the complete answer.
 
+### Same questions under both Mac configurations
+
+After the initial replays, both saved Q4 configurations were run on [48 more Dolly questions](../../results/inference/metal-cross/). Each prompt appeared once alone and once in a group of four. The input order, 48-token limit, weights and precision were fixed. This comparison used no further tuning. The paired control was the other optimized configuration. Serial MLX-LM supplied the reference answers.
+
+| Arrivals | Configuration | Mean finish | p95 finish | p95 first token |
+|---|---|---:|---:|---:|
+| Individual | Single-request | 212.7 ms | 240.3 ms | 36.8 ms |
+| Individual | Batch-four | 301.5 ms | 319.9 ms | 41.0 ms |
+| Four together | Single-request | 840.7 ms | 896.4 ms | 38.3 ms |
+| Four together | Batch-four | 534.4 ms | 542.1 ms | 125.4 ms |
+
+- On individual requests the single-request plan used 29.4% less time than the other plan. Its 95% interval for time saved was 28.4% to 30.4%. It was faster in 286 of 288 pairs.
+- On four-request bursts the batch-four plan used 36.4% less time than the other plan. Its 95% interval for time saved was 35.9% to 36.9%. It was faster in 72 of 72 pairs.
+
+All 2,302 token IDs and 349,756,672 vocabulary values matched the reference for each configuration in each arrangement. Independent MLX-LM loads also matched every reply. The paired trials used three processes per arrangement, two passes per process and reversed runner order on each input. The estimates describe each arrangement separately. They exclude the cost of loading or switching configurations. The plans differ in kernels, attention, cache layout and maximum batch size, so this comparison cannot isolate a single mechanism.
+
+### Mixed HTTP requests on the M1 Pro
+
+After the two-configuration test, a [loopback server](../../kernellab_profiles.py) ran 96 other Dolly questions. One client sent 48 individual calls and 12 arrays of four, with a 48-token limit. Automatic routing sent single calls to the batch-one plan and arrays to the batch-four plan. Both fixed controls used the same server and weights. Both layouts stayed loaded throughout.
+
+| Policy | Mean HTTP time | HTTP p95 | First ID p95 | Peak allocated |
+|---|---:|---:|---:|---:|
+| Always single | 340.9 ms | 839.5 ms | 35.5 ms | 942.0 MiB |
+| Always batch-four | 353.8 ms | 537.8 ms | 119.9 ms | 945.1 MiB |
+| Automatic | 282.8 ms | 537.0 ms | 119.8 ms | 945.0 MiB |
+
+Automatic routing used 17.0% less time (95% interval for time saved, 15.6% to 18.0%) than always selecting the single-request plan. Against the fixed batch-four plan it used 20.0% less time (95% interval for time saved, 19.5% to 20.6%).
+
+Each call visited every policy in each timing position once. The [raw data](../../results/inference/metal-mixed/) cover 180 timed calls per policy, plus six warmups excluded from the totals. The timer runs from connecting on loopback to decoding the complete JSON response. It includes the queue with a 5 ms window. First ID is an internal generation measurement. The API returns complete replies.
+
+Every HTTP answer matched the serial reference. After timing, both plans reproduced 4,569 token IDs and 694,195,584 vocabulary scores each. Independent MLX-LM loads confirmed all reply fields. A [separate live check](../../results/inference/metal-mixed/profiles-live.json) verified requests with one through five prompts, four concurrent clients, shadow generation and the chat endpoint.
+
+This exploratory test uses one warm process, with order randomized by seed 731 and three rotations. Intervals resample 48 single and 12 grouped calls separately, retaining all three repetitions of a sampled call. There were 10,000 draws with seed 20261230. Results depend on this mix. They exclude startup, tuning and checks. Keeping two packed layouts costs memory. The fixed controls also retained both. The replay measures one outstanding HTTP call at a time. It gives no estimate of performance under sustained load.
+
+[Reproduce this experiment](#replay-a-mix-of-requests-over-http) or [serve both plans](guide.md#automatic-routing-on-apple-silicon).
+
 ### Four HTTP clients on the Mac
 
 The [HTTP replay](../../scripts/http_replay.py) used the same warm, selected plan on both routes and started four independent clients together. The timer includes connecting over loopback, queueing, generation, reading all replies and decoding JSON. One route processed requests one by one. The other waited up to 5 ms to combine compatible calls. There were 24 paired bursts and 96 requests on **each** route. All answers were checked against serial stock.
@@ -103,6 +139,18 @@ The [M1 Pro](../../results/inference/metal/runtime/reload.txt) and [T4](../../re
 4. The [T4 selection workload](../../examples/inference/checked.jsonl) included simple keyword checks. Stock and the selected plan passed 8/8, 7/8 and 7/8 across the three splits, each above the 75% requirement. These checks do not establish factual accuracy on unlabeled Dolly questions.
 
 A [separate keyword check on the Mac](../../results/inference/metal/runtime/facts.json) used [48 other questions](../../examples/inference/facts.jsonl) in groups of four. The optimized model and an independent MLX-LM load produced identical answers and 674 matching IDs. Both passed 38 of 48 keyword checks. These answers were checked separately from the timed workload.
+
+### Answers from supplied passages
+
+The [extraction test](../../examples/inference/extractive.py) asks for a short answer to a question about a supplied passage. The data come from the `closed_qa` portion of Dolly. The selection is restricted to questions ending in a question mark, with a 2–36 character answer that occurs verbatim in the passage and does not appear in the question. A fixed hash order selects 96 distinct questions and passages. The prompt includes two synthetic examples. This filtered sample measures a narrower task than the full dataset.
+
+The [Mac batch-four release](../../results/inference/metal/extractive/) processed 24 groups of four with a 24-token limit. The exact-match rule ignores surrounding whitespace and preserves case and punctuation. The 75% floor was fixed before running this additional test. No prompts were revised after the run.
+
+An initial attempt was stopped when the process footprint reached about 10 GiB. A separate one-call diagnostic found 534 MiB in active MLX arrays and 1,031 MiB retained by its allocator for reuse. The two complete extraction checks below were run with an [MLX free-cache limit](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.set_cache_limit.html) of 96 MiB and the original unmodified plans. No partial measurements entered the result. The [diagnostics](../../results/inference/metal/extractive/memory.json) separate MLX’s active allocation peak from samples of the entire process. These use different accounting.
+
+The independent MLX-LM load passed **42 of 96** checks. The selected model passed **42 of 96**. All 877 generated IDs and all reply fields matched. The reference missed the quality floor, so the replay stopped before timing.
+
+[Reproduce the extraction check](#check-short-answers-against-passage-labels).
 
 ### Support routing
 
@@ -236,11 +284,78 @@ kernellab check --workload local/routing.jsonl --min-quality 0.75 \
 
 To reproduce the exploratory follow-up, repeat the three routing commands using `routing_followup.py` for the builder and new input and output paths. The follow-up reads both public partitions to exclude overlaps.
 
+### Check short answers against passage labels
+
+These commands run the separate Mac extraction check on the saved batch-four plan. The reference must meet the same 75% floor before the timing comparison can proceed.
+
+```sh
+python examples/inference/extractive.py --out local/extractive.jsonl
+python -m scripts.verify_generation --workload local/extractive.jsonl \
+  --output local/extractive-direct.json
+kernellab check --workload local/extractive.jsonl --against serial \
+  --min-quality 0.75 --rounds 2 --seed 73 --output local/extractive-serial.json
+```
+
+### Compare the two Mac deployments
+
+Start with the two Apple searches above in `.kernellab` and `local/interactive`. Run this block in Bash. This replay uses one new trace in two arrangements. The public workload builder preserves the order and output limits when it separates each four-request call.
+
+```sh
+python examples/inference/public_workload.py --out local/cross \
+  --batch 4 --tokens 48 --offset 1280 --individual
+for shape in individual audit; do
+  for size in 1 4; do
+    state=.kernellab
+    if [ "$size" = 1 ]; then state=local/interactive; fi
+    python -m scripts.verify_generation --state "$state" \
+      --workload "local/cross/$shape.jsonl" --output "local/cross/$shape-direct-b$size.json"
+  done
+done
+for seed in 73 110 147; do
+  order="individual audit"
+  if [ "$seed" = 110 ]; then order="audit individual"; fi
+  for shape in $order; do
+    case "$shape" in
+      individual) a=local/interactive; b=.kernellab ;;
+      audit) a=.kernellab; b=local/interactive ;;
+    esac
+    python -m scripts.compare_releases --state "$a" --control-state "$b" \
+      --workload "local/cross/$shape.jsonl" --seed "$seed" --rounds 2 \
+      --output "local/cross/$shape-$seed.json"
+  done
+done
+python -m scripts.summarize_inference local/cross/individual-[0-9]*.json
+python -m scripts.summarize_inference local/cross/audit-[0-9]*.json
+```
+
+### Replay a mix of requests over HTTP
+
+The [automatic server](guide.md#automatic-routing-on-apple-silicon) requires compatible plans. The commands below use a batch-one and batch-four pair from the two Apple searches. Use a new output directory each time.
+
+```sh
+python examples/inference/public_workload.py --out local/mixed \
+  --batch 4 --tokens 48 --offset 1536 --mixed
+d=local/mixed
+python -m scripts.mixed_replay --single-state local/interactive \
+  --workload "$d/mixed.jsonl" --window-ms 5 --seed 731 --output "$d/http.json"
+python -m scripts.verify_generation --state local/interactive \
+  --workload "$d/mixed.jsonl" --output "$d/direct-b1.json"
+python -m scripts.verify_generation --state .kernellab \
+  --workload "$d/mixed.jsonl" --output "$d/direct-b4.json"
+python -m scripts.summarize_mixed "$d/http.json" \
+  --single "$d/direct-b1.json" --burst "$d/direct-b4.json"
+```
+
+The [client](../../scripts/mixed_replay.py) starts its own loopback server, makes the calls and shuts it down. The trace must include both single requests and full bursts. For labeled tasks, add `--min-quality` to the replay. The [summarizer](../../scripts/summarize_mixed.py) verifies the two independent checks, replay order, measured routes, raw score coverage and source hashes. It works on a CPU with the same code and existing JSON records.
+
 ### Verify saved records without a GPU
 
 ```sh
 python -m scripts.inference_results
 python -m scripts.summarize_inference results/inference/cuda/no-kernels-*.json
+d=results/inference/metal-mixed
+python -m scripts.summarize_mixed "$d/http.json" \
+  --single "$d/direct-b1.json" --burst "$d/direct-b4.json"
 python -m unittest discover
 ```
 

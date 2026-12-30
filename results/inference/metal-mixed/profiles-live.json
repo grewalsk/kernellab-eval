@@ -1,0 +1,61 @@
+{
+  "health": {
+    "status": "ready",
+    "release": "000951829c6740ccab799656a5184500",
+    "plan": "compiled-b4-indexed-kv128-gpu5-d26d5f",
+    "shadow": true,
+    "quarantined": false,
+    "profiles": {
+      "single": "0e9f0dfaf3c5479483a65debaf764e38",
+      "burst": "000951829c6740ccab799656a5184500",
+      "batch": 4,
+      "canary_peak_bytes": 984786956
+    }
+  },
+  "checked_requests": [
+    {
+      "count": 1,
+      "route": 1,
+      "matched": true,
+      "peak_bytes": 929269516
+    },
+    {
+      "count": 2,
+      "route": 1,
+      "matched": true,
+      "peak_bytes": 926072396
+    },
+    {
+      "count": 3,
+      "route": 1,
+      "matched": true,
+      "peak_bytes": 925522444
+    },
+    {
+      "count": 4,
+      "route": 4,
+      "matched": true,
+      "peak_bytes": 962886188
+    },
+    {
+      "count": 5,
+      "route": 4,
+      "matched": true,
+      "peak_bytes": 963177016
+    },
+    {
+      "count": 1,
+      "route": 1,
+      "matched": true,
+      "peak_bytes": 925529166
+    }
+  ],
+  "concurrent_widths": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "concurrent_match": true,
+  "chat_matched": true
+}

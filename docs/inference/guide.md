@@ -4,7 +4,7 @@
 
 The same command profiles a workload, compares several inference plans and activates one local release. The model files stay in place. One state directory represents one deployment.
 
-[Installation](#installation) · [Workloads](#workloads) · [Selection](#selection) · [Generation](#generation) · [HTTP](#local-server) · [Updates](#updates-and-rollback) · [Independent checks](#independent-checks)
+[Installation](#installation) · [Workloads](#workloads) · [Selection](#selection) · [Generation](#generation) · [HTTP](#local-server) · [Updates](#updates-and-rollback) · [Independent checks](#independent-checks) · [Compare deployments](#compare-two-deployments)
 
 ## Installation
 
@@ -147,7 +147,7 @@ The sampling policy is greedy. The token count includes an emitted end-of-sequen
 kernellab serve --state .kernellab --port 8765 --batch-window-ms 5
 ```
 
-For a free localhost port, run `kernellab-start`. It opens a browser at the prompt field when the model is ready. Use `--no-open` to print the address only. For a new checkpoint, pass the same settings as `kernellab optimize` in a single command.
+For a free localhost port, run `kernellab-start`. Add `--port 8765` to keep the address stable across restarts. It opens a browser at the prompt field when the model is ready. Use `--no-open` to print the address only. For a new checkpoint, pass the same settings as `kernellab optimize` in a single command.
 
 ```sh
 kernellab-start --model assets/Qwen2.5-0.5B-Instruct --gpu auto \
@@ -185,6 +185,24 @@ The scheduler follows these rules.
 
 Queued `/generate` calls include `metrics.requests`, `queued_ns` and `elapsed_ns`. Generation time is shared by the batch. Do not add it across clients as if each used a separate GPU.
 
+### Automatic routing on Apple silicon
+
+For a mix of single requests and bursts, keep two validated plans for the same model. The server loads the model once. After grouping compatible arrivals, it runs full groups on the burst plan and smaller groups on the single-request plan. Larger arrays use the burst plan in chunks. A partial group on the single-request plan runs in caller order. The threshold is fixed at the burst plan’s batch size.
+
+After running the [two Apple searches](benchmarks.md#reproduce), check that one selected plan has batch size one and the other a larger size.
+
+```sh
+kernellab status --state .kernellab
+kernellab status --state local/interactive
+kernellab-start --state .kernellab --single-state local/interactive --batch-window-ms 5
+```
+
+The dashboard selector changes the report you inspect. Request size determines the plan that runs. `/generate` includes its `release` and `metrics.route_width`, and `/health` lists both releases. Add `--shadow` to check every answer against serial generation. A mismatch quarantines both routes in the current process.
+
+Both plans must use the compiled Metal engine, fresh caches, score validation and identical model, precision, device and runtime. Budget memory for both packed layouts. The server tests both with the smaller configured peak limit before serving and checks measured allocator usage on each call. It checks both state directories for changes. If a new pair fails validation or becomes incompatible, generation stops until the inputs are corrected. Either valid deployment can still run by itself with `kernellab-start --state PATH`.
+
+Use a [mixed HTTP replay](benchmarks.md#replay-a-mix-of-requests-over-http) to check the choice on your traffic. The example uses a five-millisecond window. Adjust it to your latency budget. No delay is added for an explicit array of multiple prompts.
+
 ### Shadow checks
 
 Use `kernellab serve --shadow` or `Runtime(..., shadow=True)` for an additional serial answer on each optimized request. A difference in text, IDs, finish reason or prompt length returns the serial answer and quarantines the plan in that process. The health response exposes this change. The normal route resumes after another release loads or the process is recreated. Shadow mode does extra inference work, does not replay vocabulary scores live and does not change the saved release.
@@ -221,3 +239,24 @@ python -m scripts.replay_report --output comparison.html held-out.json direct.js
 Use `--batch 1` for a single-request deployment. `check` never retunes or promotes. It rejects overlap with the active selection or final audit prompts. It compares against `serial`, `batch`, `no-kernels`, `no-packing` or `compile`, where supported by the release. A fresh check has its own optional `--min-quality`. Explicit `--scores` strengthens an earlier token-only release. A successful comparison can still be slower. Inspect `relative_time` and p95.
 
 Exit code `0` means the check passed, `2` indicates a failed comparison, and `1` indicates a runtime or input failure. An invalid CLI option can also return `2` from the command-line parser. Compare timings only when the JSON records the required equivalence. The [benchmark protocol](benchmarks.md) explains the included runs, including where a control changed answers.
+
+### Compare two deployments
+
+A useful control is the configuration you already serve. Keep two state directories and both original selection files. Use the same model files, software, device and precision for both. Each plan must have passed score validation, and the new trace must exclude **both** deployments’ selection prompts.
+
+```sh
+python -m scripts.compare_releases --state local/new --control-state local/previous \
+  --workload local/new-requests.jsonl --output fresh-pair.json
+python -m scripts.summarize_inference fresh-pair.json
+```
+
+The [comparison](../../scripts/compare_releases.py) checks both plans against serial answers and rebuilds each for a full score replay. It uses the candidate’s absolute latency and memory limits. Supply `--min-quality` for a labeled trace. The default requires every supplied answer check to pass. A positive `time_reduction_pct` means the candidate took less time. In the raw pairs, `stock` refers to the other deployment and `candidate` to `--state`. The ordinary framework model supplies the reference answers.
+
+The script never switches the active plan. Check first-token latency and full-call p95 as well as average time. When the other release exceeds a candidate limit, the record lists `control_budget_violations`. For a single HTML report with both comparisons, include a successful serial replay on the same trace. The report keeps the baselines in separate rows.
+
+```sh
+kernellab check --state local/new --workload local/new-requests.jsonl \
+  --against serial --output stock.json
+python -m scripts.replay_report --state local/new --control-state local/previous \
+  --output previous-vs-new.html stock.json fresh-pair.json
+```

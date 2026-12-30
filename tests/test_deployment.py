@@ -264,6 +264,111 @@ class DeploymentTests(unittest.TestCase):
         self.assertFalse(check(path, state=self.state)["accepted"])
         self.assertEqual(self.reg.active(), d)
 
+    def two_plans(self):
+        selected = self.deploy()
+        other = self.base / "other"
+        inputs = self.base / "other.jsonl"
+        inputs.write_text(self.work.read_text().replace("sensitive", "old"))
+        control = optimize(
+            replace(self.settings, workload=inputs, max_peak_mib=19), state=other
+        )
+        trace = self.base / "fresh.jsonl"
+        trace.write_text(self.work.read_text().replace("sensitive", "fresh"))
+        return selected, other, control, trace
+
+    def test_compare_existing_releases_without_changing_them(self):
+        from scripts.compare_releases import run
+        from scripts.summarize_inference import summarize
+
+        selected, other, control, trace = self.two_plans()
+        one = run(self.state, other, trace)
+        two = run(self.state, other, trace, seed=110)
+        self.assertTrue(one["accepted"])
+        self.assertEqual(one["control_release"], control["id"])
+        self.assertNotIn("fresh-", json.dumps(one))
+        self.assertNotIn(str(self.model), json.dumps(one))
+        self.assertEqual(one["control_confirmation"]["checks_passed"], 2)
+        summary = summarize([one, two], resamples=100)
+        self.assertEqual(summary["pairs"], 8)
+        self.assertAlmostEqual(summary["time_reduction_pct"], 100 / 3)
+        self.assertEqual(summary["control_release"], control["id"])
+        for key in ("control_release", "control_fingerprint", "ordered_requests"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Mixed"):
+                summarize([one, dict(two, **{key: "different"})], resamples=100)
+        self.assertEqual(self.reg.active(), selected)
+        self.assertEqual(Registry(other).active(), control)
+        self.assertEqual(self.fixture.searches, 2)
+
+    def test_compare_fails_on_overlaps_stale_models_and_mismatches(self):
+        from scripts.compare_releases import run
+
+        _, other, control, trace = self.two_plans()
+        old = Path(control["settings"]["workload"])
+        for overlap in (self.work, old):
+            with self.assertRaisesRegex(LabError, "outside both"):
+                run(self.state, other, overlap)
+        with self.assertRaisesRegex(LabError, "different inference plans"):
+            run(self.state, self.state, trace)
+        with self.assertRaisesRegex(LabError, "even"):
+            run(self.state, other, trace, rounds=3)
+        self.fixture.mode = "wrong"
+        self.assertFalse(run(self.state, other, trace)["accepted"])
+        self.fixture.mode = "drift"
+        self.assertFalse(run(self.state, other, trace)["accepted"])
+        self.fixture.mode = "ok"
+        trace.write_text(trace.read_text().replace("ok", "incorrect"))
+        self.assertEqual(run(self.state, other, trace)["failure"], "reference_quality")
+        old.write_text(old.read_text() + "\n")
+        with self.assertRaisesRegex(LabError, "current"):
+            run(self.state, other, trace)
+
+    def test_two_release_check_rejects_precision_change_and_moving_trace(self):
+        from scripts import compare_releases
+
+        _, other, _, trace = self.two_plans()
+        different = self.base / "fp16"
+        optimize(replace(self.settings, precision="fp16"), state=different)
+        with self.assertRaisesRegex(LabError, "same precision"):
+            compare_releases.run(self.state, different, trace)
+        original = compare_releases._test
+
+        def change(*args):
+            original(*args)
+            trace.write_text(trace.read_text().replace("fresh", "different"))
+
+        with patch.object(compare_releases, "_test", side_effect=change):
+            with self.assertRaisesRegex(LabError, "Replay inputs changed"):
+                compare_releases.run(self.state, other, trace)
+
+    def test_report_binds_the_other_deployment_before_showing_times(self):
+        from scripts.compare_releases import run
+        from scripts.replay_report import build_report
+
+        _, other, control, trace = self.two_plans()
+        paired = run(self.state, other, trace)
+        serial = check(trace, state=self.state)
+        baseline = self.base / "baseline.json"
+        baseline.write_text(json.dumps(serial))
+        previous = self.base / "previous.json"
+        previous.write_text(json.dumps(paired))
+        with self.assertRaisesRegex(ValueError, "control-state"):
+            build_report(self.state, [baseline, previous])
+        with self.assertRaisesRegex(ValueError, "No paired"):
+            build_report(self.state, [baseline], other)
+        page = build_report(self.state, [baseline, previous], other)
+        records = page.split('id="data">', 1)[1].split("</script>", 1)[0]
+        group = json.loads(records)["reports"][0]["study"]["replays"][1]
+        self.assertEqual(group["title"], "Other deployment · " + control["id"][:10])
+        self.assertNotIn(str(self.base), page)
+        for key in ("control_release", "control_fingerprint"):
+            previous.write_text(json.dumps(dict(paired, **{key: "unexpected"})))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                build_report(self.state, [baseline, previous], other)
+        paired["control_plan"] = paired["selected_plan"]
+        previous.write_text(json.dumps(paired))
+        with self.assertRaises(ValueError):
+            build_report(self.state, [baseline, previous], other)
+
     def test_session_report_consistency_and_privacy(self):
         from scripts.replay_report import build_report
 

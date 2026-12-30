@@ -46,6 +46,16 @@ def main():
     p.add_argument(
         "--seal", action="store_true", help="Also write a single file with a final audit split"
     )
+    p.add_argument(
+        "--individual",
+        action="store_true",
+        help="Also emit each audit prompt as a separate request in the original order",
+    )
+    p.add_argument(
+        "--mixed",
+        action="store_true",
+        help="Also write a trace with equal numbers of grouped and individual prompts",
+    )
     args = p.parse_args()
     if args.offset < 0 or not 1 <= args.tokens <= 4096:
         p.error("Offset must be nonnegative and the token limit must be in [1, 4096]")
@@ -54,7 +64,9 @@ def main():
     k = args.batch
     train = max(2, 8 // k)
     count = 2 * train + 12
-    if len(questions) < k * count:
+    if args.mixed and k == 1:
+        p.error("Choose a group size larger than one for a mixed workload")
+    if len(questions) < k * (count + (12 if args.mixed else 0)):
         raise ValueError("Insufficient unique questions")
     calls = [
         {"prompts": questions[i * k : (i + 1) * k], "max_tokens": args.tokens}
@@ -64,6 +76,24 @@ def main():
     for i, c in enumerate(calls[: 2 * train]):
         c["split"] = "tune" if i < train else "verify"
     parts = [("search", calls[: 2 * train]), ("audit", calls[2 * train :])]
+    if args.mixed:
+        # Distinct prompts in the two classes. Rotate the location of the burst.
+        mixed = []
+        for i, group in enumerate(calls[2 * train :]):
+            start = (count + i) * k
+            block = [
+                {"prompt": q, "max_tokens": args.tokens} for q in questions[start : start + k]
+            ]
+            block.insert(i % (k + 1), group)
+            mixed.extend(block)
+        parts.append(("mixed", mixed))
+    if args.individual:
+        single = [
+            {"prompt": prompt, "max_tokens": call["max_tokens"]}
+            for call in calls[2 * train :]
+            for prompt in call["prompts"]
+        ]
+        parts.append(("individual", single))
     if args.seal:
         parts.append(
             (

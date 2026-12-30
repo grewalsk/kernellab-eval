@@ -75,6 +75,18 @@ section{margin:0 0 34px}
 .cost-grid input{width:132px}
 .cost-grid .detail{margin:3px 0 8px}
 #net{font-size:18px;color:var(--dark);font-weight:550;letter-spacing:-.02em}
+#matched-plans{gap:18px 38px;margin-top:20px}
+#matched-plans .line{gap:3px 12px;margin-bottom:8px}
+#matched-plans .detail{margin-top:10px;gap:4px 8px}
+#match-context,#match-proof,#mix-context,#mix-proof{margin-top:6px}
+#match-time,#mix-time{color:var(--ink);font-size:14px}
+#mix-bars{display:grid;gap:13px}
+#mix-bars .line{gap:3px 10px}
+#mix-stats{margin:0;gap:7px 14px}
+#mixed .split{gap:20px 38px;align-items:start;margin-top:19px}
+#mixed #mix-note{margin-top:10px}
+#mix-time strong{color:var(--pine);font-weight:600}
+#mix-first{color:#865019}
 #net.loss,#first.loss{color:#8d5119}
 #planline{padding:15px 3px 0;font-size:13px;gap:7px 18px}
 #planline code{color:var(--dark);font-size:12px}
@@ -115,7 +127,7 @@ footer{padding:20px 0 36px;border-top:1px solid var(--lines);font-size:13px;colo
 footer code{display:block;margin-top:9px}
 label{display:block;font-size:14px;font-weight:500}
 textarea,input{display:block;margin-top:7px;background:#fbfcf9;border:1px solid #bdcfc5;color:var(--ink);font:inherit;padding:12px;border-radius:6px}
-textarea{width:100%;resize:vertical;font-weight:400;min-height:95px}
+textarea{width:100%;resize:vertical;font-weight:400;min-height:95px;field-sizing:content;max-height:50vh}
 input{width:100px;margin:0;font-family:var(--mono);font-size:14px;padding:9px}
 form .line{margin-top:13px}
 #answers{margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -137,7 +149,7 @@ select{font:inherit;font-size:14px;color:var(--dark);padding:9px 28px 9px 12px;b
 .dots .fill{height:7px}
 .dots .fill+div{margin-top:3px}
 #study>p{margin-top:10px;font-size:14px}
-#study .panel{padding:16px 20px}
+#study .panel{padding:16px 20px;overflow-wrap:anywhere}
 #excluded{background:#f9efdc;padding:10px 15px;border-radius:8px;color:#704b1d;white-space:pre-line}
 @media(max-width:760px){
 .study-grid{grid-template-columns:1fr}
@@ -184,7 +196,7 @@ td,th{padding:12px}
 <a class="brand" href="#top" aria-label="KernelLab home">
 <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>
 KernelLab</a>
-<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
+<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a hidden id="mix-link" href="#mixed">HTTP routing</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
 <span class="tag dot" id="badge">Offline report</span></div></header>
 <main class="wrap">
 <div id="top"><div class="line">
@@ -218,8 +230,43 @@ KernelLab</a>
 <div><div class="detail"><span>Serial generation</span><span id="serial-cost"></span><span>Optimized generation</span><span id="warm-cost"></span><span>One tuning run</span><span id="tune-cost"></span><span>Optimized total</span><span id="total-cost"></span></div>
 <p class="hint border">A projection from mean time per call. It charges the full tuning run once and assumes a warm reference. It excludes idle time, serving startup, scheduling and subsequent checks.</p></div>
 </section>
+<section class="panel" id="match" hidden>
+<div class="line">
+<h3>Same questions, two configurations</h3>
+<div class="tabs" role="group" aria-label="Request grouping">
+<button type="button" id="one-call" aria-pressed="true">One at a time</button>
+<button type="button" id="four-call" aria-pressed="false">Four together</button>
+</div>
+</div>
+<p class="hint" id="match-context"></p>
+<div id="match-readout" aria-live="polite" aria-atomic="true">
+<div id="matched-plans" class="split"></div>
+<p id="match-time" class="border"></p>
+<p id="match-proof" class="hint"></p>
+</div>
+</section>
+<section class="panel" id="mixed" hidden>
+<div class="line">
+<h3>Automatic routing over HTTP</h3>
+<div class="tabs" role="group" aria-label="Which requests to compare">
+<button type="button" id="mix-all" aria-pressed="true">All calls</button>
+<button type="button" id="mix-one" aria-pressed="false">Singles</button>
+<button type="button" id="mix-four" aria-pressed="false">Groups of four</button>
+</div>
+</div>
+<p class="hint" id="mix-context"></p>
+<div aria-live="polite" aria-atomic="true">
+<div class="split">
+<div id="mix-bars"></div><div><div id="mix-stats" class="detail"></div>
+<p id="mix-note" class="hint"></p></div>
+</div>
+<p id="mix-time" class="border"></p>
+<p id="mix-first" class="note"></p>
+</div>
+<p id="mix-proof" class="hint"></p>
+</section>
 <section id="routing" class="panel" hidden>
-<div class="line"><h3>Support routing</h3><span class="tag">Four classes · BANKING77</span></div>
+<div class="line"><h3>Answer quality</h3><span class="tag grey">Exact match · 75% minimum</span></div>
 <div id="routing-results"></div>
 </section>
 <section id="audit" class="panel" hidden>
@@ -260,7 +307,10 @@ KernelLab</a>
 const by=id=>document.getElementById(id);
 const library=JSON.parse(by("data").textContent);
 const target=new URLSearchParams(location.search).get("run");
-const D=library.reports?(library.reports.find(x=>x.study.key===target)||library.reports[0]):library;
+const profiles=library.profiles;
+const blank=profiles?document.querySelector("main").cloneNode(true):null;
+function render(selectedProfile){
+const D=profiles?profiles[selectedProfile]:library.reports?(library.reports.find(x=>x.study.key===target)||library.reports[0]):library;
 const add=(parent,tag,text,cls)=>{
   const node=document.createElement(tag);
   if(text!=null)node.textContent=String(text);
@@ -286,6 +336,26 @@ function detail(id,label,value){
 }
 const replay=D.study?.replays.find(g=>g.control==="serial");
 const p=D.plan,m=replay?.candidate||D.metrics,c=replay?.stock||D.control,e=replay?.confirmation||D.evidence;
+if(profiles){
+  const pick=by("pick");
+  by("pick-label").hidden=pick.hidden=false;
+  put("pick-label","Inspect");
+  pick.setAttribute("aria-label","Inspect a configuration");
+  for(const [key,text] of [["single","Single-request plan"],["burst","Batch-"+profiles.burst.plan.batch+" plan"]]){
+    const option=add(pick,"option",text);
+    option.value=key;
+    option.selected=key===selectedProfile;
+  }
+  pick.onchange=()=>{
+    // Switching reports is local. Preserve the live form, including any in-flight answer.
+    const next=blank.cloneNode(true);
+    next.querySelector("#try").replaceWith(by("try"));
+    next.querySelector("#warning").replaceWith(by("warning"));
+    document.querySelector("main").replaceWith(next);
+    render(pick.value);
+    by("pick").focus({preventScroll:true});
+  };
+}
 if(library.reports){
   const pick=by("pick");
   pick.hidden=by("pick-label").hidden=library.reports.length===1;
@@ -318,8 +388,8 @@ put("stamp","Inference report   /   "+D.id.slice(0,10));
 for(const value of [D.device.name,model.backend==="cuda"?"CUDA":"Metal",({float16:"FP16",bfloat16:"BF16",float32:"FP32"})[model.precision]||String(model.precision).toUpperCase(),fmt(model.layers)+" layers","Greedy decoding"])add(by("sub"),"span",value);
 put("headline",c?(pct>=0?nf(pct)+"% less time":nf(-pct)+"% more time"):"Reference retained");
 put("subtiming",fmt(m.calls)+" warm calls · "+fmt(m.prompts)+" prompts including repeats · "+fmt(m.emitted_tokens)+" tokens");
-function bar(label,item,max,muted){
-  const b=add(by("bars"),"div",null,"bar");
+function bar(label,item,max,muted,parent="bars"){
+  const b=add(by(parent),"div",null,"bar");
   const row=add(b,"div",null,"line");
   add(row,"span",label);
   add(row,"span",ms(item.total_ns/item.calls/1e6),"num");
@@ -391,6 +461,12 @@ if(D.study){
     add(summary,"small",fmt(group.faster_pairs)+" / "+fmt(group.pairs)+" pairs faster");
     const [lo,hi]=group.percentile_interval_pct;
     add(more,"p",fmt(group.processes)+" process"+(group.processes===1?"":"es")+" · "+fmt(group.pairs)+" timed pairs. Mean wall time in milliseconds. The gray bar shows the control and the green bar shows the selected plan.","hint");
+    if(group.other_plan){
+      add(more,"p","Other configuration · "+group.other_plan+". This comparison uses a second saved plan on the same model, GPU and precision.","hint");
+      if(group.control_budget_violations.length){
+        add(more,"p","The other plan missed these limits on at least one pass · "+group.control_budget_violations.map(key=>key.replaceAll("_"," ")).join(", ")+".","hint");
+      }
+    }
     if(group.compiler){
       const extra=group.compiler.filter(v=>v.probe_replays);
       add(more,"p","Transformers used the nondefault CUDA Graphs backend. Each process recorded a compiled graph and no reported skips. "+
@@ -418,15 +494,18 @@ if(D.study){
     const f=study.facts;
     add(by("study"),"p","On "+fmt(f.prompts)+" other questions, the reference and selected model each passed "+fmt(f.reference_passed)+" keyword checks. All "+fmt(f.tokens)+" token IDs matched. A keyword can appear in an incorrect answer.","hint");
   }
-  for(const [route,name] of [[study.routing,"Single-letter labels · test messages"],[study.followup,"Queue names with examples · exploratory sample"]]){
+  for(const [route,name] of [[study.extractive,"Dolly · short answers from passages"],[study.routing,"BANKING77 · four support categories"],[study.followup,"BANKING77 · queue names with examples"]]){
     if(!route)continue;
     by("routing").hidden=false;
     const root=by("routing-results"),q=route.direct,info=route.stats;
     const row=add(root,"div",null,"line border");
     add(row,"strong",name);
-    add(row,"span",route.quality.accepted?"75% floor passed":"Below 75% floor",route.quality.accepted?"tag":"tag warn");
-    add(root,"p","On "+fmt(q.checks)+" messages, "+fmt(q.reference_passed)+" reference answers and "+fmt(q.candidate_passed)+" plan answers had the correct label. "+(q.matched?"All "+fmt(q.tokens)+" generated token IDs and all replies matched the reference.":"The independent check detected an output difference."));
+    const quality=route.quality.accepted&&q.candidate_passed>=q.checks*0.75;
+    add(row,"span",quality?"75% floor passed":"Below 75% floor",quality?"tag":"tag warn");
+    const source=route===study.extractive?" questions":" messages";
+    add(root,"p","On "+fmt(q.checks)+source+", "+fmt(q.reference_passed)+" reference answers and "+fmt(q.candidate_passed)+" plan answers matched the supplied labels. "+(q.matched?"All "+fmt(q.tokens)+" generated token IDs and all replies matched the reference.":"The independent check detected an output difference."));
     add(root,"p",info?"Mean time per call changed from "+ms(info.stock.mean_ms)+" to "+ms(info.candidate.mean_ms)+". All "+fmt(info.score_values)+" vocabulary values matched.":"This comparison did not pass its checks. No time saving is reported.","hint");
+    if(route===study.extractive)add(root,"p","Each published answer occurs verbatim in the passage. The check trims surrounding whitespace and preserves punctuation and case.","hint");
     if(route===study.followup)add(root,"p","The follow-up was designed after the first result. It uses different messages from the training partition.","hint");
   }
   if(study.one_shadow){
@@ -443,6 +522,81 @@ if(D.study){
     by("excluded").hidden=false;
     put("excluded",study.excluded.map(x=>"Excluded · "+x).join("\n"));
   }
+}
+if(D.study?.comparison){
+  const comparison=D.study.comparison;
+  by("match").hidden=false;
+  put("match-context","Both plans ran the same "+fmt(comparison.individual.prompts)+" additional questions on this Mac. Switch the arrival pattern to compare time per call.");
+  const showComparison=grouped=>{
+    by("one-call").setAttribute("aria-pressed",String(!grouped));
+    by("four-call").setAttribute("aria-pressed",String(grouped));
+    const d=grouped?comparison.grouped:comparison.individual;
+    const one=grouped?d.stock:d.candidate;
+    const four=grouped?d.candidate:d.stock;
+    const grid=by("matched-plans");
+    grid.replaceChildren();
+    const single="Single-request plan",batch="Batch-four plan";
+    for(const [label,plan,id] of [[single,one,"one-stats"],[batch,four,"four-stats"]]){
+      const item=add(grid,"div",null,"bar");
+      const row=add(item,"div",null,"line");
+      add(row,"strong",label);
+      add(row,"span",ms(plan.mean_ms)+" mean","num");
+      const fill=add(add(item,"div",null,"track"),"div",null,"fill");
+      fill.style.width=100*plan.mean_ms/Math.max(one.mean_ms,four.mean_ms)+"%";
+      if(plan.mean_ms>Math.min(one.mean_ms,four.mean_ms))fill.style.background="#8ca39a";
+      add(item,"div",null,"detail").id=id;
+      detail(id,"Completion p95",ms(plan.p95_ms));
+      detail(id,"First token p95",ms(plan.first_token_p95_ms));
+    }
+    const [lo,hi]=d.percentile_interval_pct;
+    const advantage=d.time_reduction_pct;
+    const title=grouped?"batch-four":"single-request";
+    const difference=nf(Math.abs(advantage))+"% "+(advantage>=0?"less":"more");
+    put("match-time","The "+title+" plan used "+difference+" time over "+fmt(d.pairs)+" paired calls. Its 95% interval for time saved was "+nf(lo)+"% to "+nf(hi)+"%."+(lo<=0&&hi>=0?" These timings do not establish a winner.":""));
+    put("match-proof",fmt(d.distinct_calls)+" distinct calls · "+fmt(d.tokens)+" token IDs and "+fmt(d.score_values)+" vocabulary values matched the reference for each plan. First token measures the first ID available to the host across the whole call. Measurements exclude tuning.");
+  };
+  by("one-call").onclick=()=>showComparison(false);
+  by("four-call").onclick=()=>showComparison(true);
+  showComparison(p.batch===4);
+}
+if(D.study?.mixed){
+  const mix=D.study.mixed;
+  by("mixed").hidden=by("mix-link").hidden=false;
+  put("mix-context","One warm server handled "+fmt(mix.individual)+" single calls and "+fmt(mix.grouped)+" groups of four. Each call ran three times per policy. Both plans stayed in memory.");
+  const modes=[["mix-all",null],["mix-one","1"],["mix-four","4"]];
+  const showMix=width=>{
+    for(const [id,key] of modes)by(id).setAttribute("aria-pressed",String(key===width));
+    const data=width?mix.by_width[width]:mix.policies;
+    const {auto,single,burst}=data;
+    const max=Math.max(...Object.values(data).map(item=>item.total_ns/item.calls));
+    by("mix-bars").replaceChildren();
+    by("mix-stats").replaceChildren();
+    for(const [label,item] of [["Always single",single],["Always batch-four",burst],["Automatic",auto]]){
+      bar(label,item,max,item!==auto,"mix-bars");
+      detail("mix-stats",label+" · p95",ms(item.p95_ms));
+    }
+    detail("mix-stats","Peak across policies",nf(Math.max(...Object.values(data).map(item=>item.peak_mib)))+" MiB");
+    put("mix-note",fmt(auto.calls)+" calls per policy. Bars show mean time until the client decoded the complete reply, including the queue.");
+    put("mix-first","First token p95 at the host · "+ms(single.first_token_p95_ms)+" fixed single, "+ms(burst.first_token_p95_ms)+" fixed batch-four and "+ms(auto.first_token_p95_ms)+" automatic. The API returns the full reply.");
+    const note=by("mix-time");
+    note.replaceChildren();
+    if(width){
+      const used=width==="1"?single:burst;
+      const name=width==="1"?"single-request":"batch-four";
+      note.textContent="Automatic routing used the "+name+" plan on every call in this group. The matching fixed policy ran the same code. Their means differ by "+ms(Math.abs(auto.mean_ms-used.mean_ms))+".";
+    }else{
+      for(const [label,ctrl] of [["single-request",single],["batch-four",burst]]){
+        const pct=ctrl.time_reduction_pct;
+        const [lo,hi]=ctrl.percentile_interval_pct;
+        note.append("Against the fixed "+label+" plan, automatic routing used ");
+        add(note,"strong",nf(Math.abs(pct))+"% "+(pct>=0?"less":"more")+" time");
+        note.append(" (95% interval for time saved, "+nf(lo)+"% to "+nf(hi)+"%). ");
+      }
+    }
+  };
+  for(const [id,key] of modes)by(id).onclick=()=>showMix(key);
+  showMix(null);
+  put("mix-proof",fmt(mix.prompts)+" new questions · "+fmt(mix.tokens)+" token IDs and "+fmt(mix.score_values)+" vocabulary values matched per plan. One local client sent one call at a time, with a "+fmt(mix.window_ms)+" ms batch window. Startup, tuning and verification are excluded.");
 }
 if (D.audit&&D.audit_check) {
   by("audit").hidden=false;
@@ -567,6 +721,13 @@ if(D.live){
   by("try").hidden=by("try-link").hidden=false;
   put("badge",D.shadow?"Local · shadow":"Serving locally");
   put("route",D.shadow?"The server checks each reply against the serial reference. Both paths add to request time.":"Prompts are sent only to the local KernelLab server.");
+  if(profiles){
+    const n=profiles.burst.plan.batch;
+    put("badge",D.shadow?"Auto · shadow":"Auto · local");
+    put("route","Calls with "+n+" or more prompts use the batch plan. Smaller calls use the single-request plan. "+(D.shadow?"Shadow checks compare each answer with the reference.":"The server chooses automatically."));
+    put("measure",(selectedProfile==="burst"?"Batch-"+n:"Single-request")+" plan · verification calls");
+  }
+  if(!by("warning").hidden)warning(by("warning").textContent);
   if(D.quarantined)warning("This process is serving the serial reference after a mismatch. The report below describes the selected release.");
   by("run").onsubmit=async event=>{
     event.preventDefault();
@@ -577,7 +738,7 @@ if(D.live){
       const response=await fetch("/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompts,max_tokens:Number(by("limit").value)})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error?.message||"Request failed.");
-      if(data.release!==D.id)warning("A new release handled this call. Refresh the page to see its measurements.");
+      if(data.release!==D.id&&!(profiles&&Object.values(profiles).some(p=>p.id===data.release)))warning("A new release handled this call. Refresh the page to see its measurements.");
       if(data.metrics.fallback)warning("A mismatch was detected. The server returned the serial answer and will keep using the serial path for this release.");
       box.replaceChildren();
       for(const [i,a] of data.answers.entries()){
@@ -585,10 +746,13 @@ if(D.live){
         add(item,"small","Answer "+(i+1)+" · "+a.token_ids.length+" tokens · "+a.finish);
         add(item,"div",a.text||"(empty response)");
       }
-      add(box,"small",ms(data.metrics.ns/1e6)+" generation · "+data.plan+" · "+data.release.slice(0,10)+(data.metrics.matched?" · matched reference":""));
+      const used=profiles&&!data.metrics.fallback?(data.metrics.route_width===1?"Single-request plan":"Batch-"+data.metrics.route_width+" plan")+" · ":"";
+      add(box,"small",used+ms(data.metrics.ns/1e6)+" generation · "+data.plan+" · "+data.release.slice(0,10)+(data.metrics.matched?" · matched reference":""));
     }catch(error){box.textContent=error.message}
     finally{send.disabled=false}
   };
 }
+}
+render("single");
 </script>
 </html>

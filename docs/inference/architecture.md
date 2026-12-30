@@ -75,6 +75,14 @@ During serving, file identity and size, modification metadata, device descriptio
 
 The service is one foreground process on loopback with one GPU owner. The optional dispatcher groups compatible requests while keeping unrelated callers’ prompts and replies separate. It is intended for local use. Production authentication, fleet orchestration, rolling upgrades and multi-GPU sharding are outside its scope.
 
+### Two plans on a single Mac
+
+The optional [two-plan runtime](../../kernellab_profiles.py) checks both deployment identities before attaching a second compiled runner to the first runner’s MLX backend. Both layouts stay resident. For each plan a verification call with its target width must pass a startup check with both layouts loaded. The process enforces the more restrictive allocator peak limit and blocks a request if either input identity changes during generation. The limit is checked after measurement and cannot prevent an allocation failure.
+
+The dispatcher groups equal-cap single requests in arrival order. A group at least as large as the burst width uses that plan. Smaller groups use the batch-one plan. The server reports the release it used. A shadow mismatch causes both routes to use the serial model for that burst release in this process. The dashboard can inspect either report independently of the route used for generation.
+
+The [mixed replay](../../scripts/mixed_replay.py) runs both fixed controls and the automatic policy on the same loopback server. Only the experiment can pin a route. Choosing a control leaves both layouts in memory, which holds the resident model and the memory available to the allocator constant. The [lifecycle tests](../../tests/test_profiles.py) check compatibility failures, memory limits, quarantine, dispatch, changed workloads and simulated device changes.
+
 ## Testing a deployment
 
 With both pinned models in `assets/`, run the optional integration tests from the repository root.

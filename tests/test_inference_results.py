@@ -115,3 +115,36 @@ class ReleaseRecordTests(unittest.TestCase):
         self.mutate(
             "http.json", lambda d: d["reference"].update(emitted_tokens=5), device="metal"
         )
+
+
+class PairedDeploymentRecords(unittest.TestCase):
+    def test_merge_requires_the_same_requests_and_real_deployment_ids(self):
+        from scripts.inference_results import compare_workloads
+        from tempfile import TemporaryDirectory
+        from shutil import copytree
+
+        main = RECORDS.parent
+        runs = [
+            json.loads((main / key / "selection.json").read_bytes())
+            for key in ("metal-single", "metal")
+        ]
+        with TemporaryDirectory() as tmp:
+            folder = copytree(main / "metal-cross", Path(tmp) / "cross")
+            for key in ("control_release", "ordered_requests"):
+                with self.subTest(key=key):
+                    originals = {}
+                    for file in folder.glob("audit-[0-9]*.json"):
+                        originals[file] = file.read_bytes()
+                        doc = json.loads(originals[file])
+                        doc[key] = "f" * len(doc[key])
+                        file.write_text(json.dumps(doc))
+                    with self.assertRaises(ValueError):
+                        compare_workloads(folder, *runs)
+                    for file, raw in originals.items():
+                        file.write_bytes(raw)
+            file = folder / "individual-direct-b4.json"
+            doc = json.loads(file.read_bytes())
+            doc["different"] = [{"fields": ["ids"]}]
+            file.write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):
+                compare_workloads(folder, *runs)

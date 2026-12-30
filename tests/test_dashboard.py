@@ -98,9 +98,56 @@ class DashboardTests(unittest.TestCase):
             for flags in (
                 ["--batch-window-ms", "nan"],
                 ["--batch-window-ms", "-1"],
+                ["--port", "-1"],
+                ["--port", "65536"],
+                ["--port", "local"],
                 ["--json"],
             ):
                 with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                     dashboard.main(flags)
             run.assert_not_called()
             serve.assert_not_called()
+
+    def test_pair_requires_two_deployments_and_explicit_local_mode(self):
+        from tempfile import TemporaryDirectory
+
+        with (
+            TemporaryDirectory() as root,
+            patch("kernellab_profiles.serve_profiles") as serve_profiles,
+            patch.object(dashboard, "serve") as serve,
+            patch.object(dashboard.subprocess, "run") as run,
+            patch.object(dashboard.webbrowser, "open") as browser,
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            primary = Path(root) / "a"
+            single = Path(root) / "b"
+            single.mkdir()
+            opts = [
+                "--state",
+                str(primary),
+                "--single-state",
+                str(single),
+                "--port",
+                "3333",
+                "--batch-window-ms",
+                "5",
+                "--shadow",
+            ]
+            with self.assertRaises(SystemExit):
+                dashboard.main(opts)
+            (single / "active.json").write_text("{}")
+            with self.assertRaises(SystemExit):
+                dashboard.main(["--state", str(single), "--single-state", str(single)])
+            serve_profiles.assert_not_called()
+            self.assertEqual(dashboard.main(opts), 0)
+            args = serve_profiles.call_args
+            self.assertEqual(args.args, (primary, single))
+            self.assertEqual(args.kwargs["port"], 3333)
+            self.assertEqual(args.kwargs["batch_window_ms"], 5)
+            self.assertTrue(args.kwargs["shadow"])
+            browser.assert_not_called()
+            args.kwargs["log"]("Serving http://127.0.0.1:3333 · Ctrl-C to stop")
+            browser.assert_called_once_with("http://127.0.0.1:3333/#try")
+            serve.assert_not_called()
+            run.assert_not_called()
