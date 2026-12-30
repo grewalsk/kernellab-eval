@@ -31,7 +31,7 @@ Documentation = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/infer
 Benchmarks = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/inference/benchmarks.md"
 
 [tool.setuptools]
-py-modules = ["kernellab_start", "kernellab_profiles", "kernellab_traffic"]
+py-modules = ["kernellab_start", "kernellab_profiles", "kernellab_traffic", "kernellab_varying"]
 packages = ["kernellab", "kernellab.metal", "kernellab.cuda", "kernellab_eval"]
 
 [tool.setuptools.package-data]

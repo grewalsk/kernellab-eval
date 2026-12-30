@@ -91,6 +91,12 @@ def main():
         metavar=("PREVIOUS", "SELECTED_CHECK", "PRIOR_CHECK"),
         help="Compare a client deployment with the earlier array plan on the extra Yelp split",
     )
+    mode.add_argument(
+        "--varying-clients",
+        nargs=2,
+        metavar=("SINGLE_CHECK", "BURST_CHECK"),
+        help="Alternate one and eight callers with two verified client releases",
+    )
     cli.add_argument("--min-quality", type=float, help="Replay floor for --client-check")
     cli.add_argument("--limit-mib", type=int, help="Stop the replay above this observed size")
     cli.add_argument("--output", type=Path, required=True, help="Replay JSON")
@@ -102,7 +108,12 @@ def main():
         p.exists() or not p.parent.is_dir() for p in (args.output, args.samples)
     ):
         cli.error("Choose two fresh output files in existing directories")
-    if args.compare_clients is not None:
+    if args.varying_clients is not None:
+        if args.min_quality is not None:
+            cli.error("The varying load test uses the saved 75% quality floor")
+        single, burst = args.varying_clients
+        replay = ["scripts.varying_replay", "--single", single, "--burst", burst]
+    elif args.compare_clients is not None:
         if args.min_quality is not None:
             cli.error("The additional client test uses the saved 75% quality floor")
         previous, selected, prior = args.compare_clients

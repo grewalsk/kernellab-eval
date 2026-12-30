@@ -123,6 +123,12 @@ def main(argv=None):
         type=int,
         help="Select for 1–32 concurrent single-prompt clients on Apple silicon",
     )
+    cli.add_argument(
+        "--varying-clients",
+        type=int,
+        metavar="N",
+        help="Select at 1 and N callers (2–32) and switch as the queue fills on Apple silicon",
+    )
     cli.add_argument("--state", type=Path, default=Path(".kernellab"))
     cli.add_argument(
         "--workload",
@@ -151,6 +157,31 @@ def main(argv=None):
     if paired and args.single_state is not None:
         cli.error("A workload directory chooses both deployments. Omit --single-state.")
     root = args.state.expanduser()
+    varying = args.varying_clients is not None
+    roots = (root / "single/traffic", root / "burst/traffic")
+    found = [(path / "active.json").is_file() for path in roots]
+    use_pair = varying or any(found)
+    if use_pair:
+        if args.clients is not None or args.retarget or paired or args.single_state is not None:
+            cli.error(
+                "Use --varying-clients with a single JSONL workload and a dedicated state"
+            )
+        if any(
+            (path / "active.json").exists()
+            for path in (root, root / "traffic", root / "single", root / "burst")
+        ):
+            cli.error("Choose a separate state for varying clients")
+        if roots[0].resolve() == roots[1].resolve():
+            cli.error("Choose separate state paths for the two client loads")
+        if varying:
+            if not 2 <= args.varying_clients <= 32 or folder is None:
+                cli.error("Choose 2 to 32 clients and specify --model and --workload")
+            if args.batch_window_ms is None:
+                args.batch_window_ms = 5.0
+        elif not all(found) or folder is not None or tune:
+            cli.error(
+                "Repeat --varying-clients N with the model and workload to update this pair"
+            )
     client_mode = args.clients is not None
     saved_clients = (root / "traffic" / "active.json").is_file()
     if (
@@ -173,7 +204,7 @@ def main(argv=None):
             args.batch_window_ms = 5.0
     if (
         folder is None
-        and not (client_mode or saved_clients)
+        and not (client_mode or saved_clients or use_pair)
         and not args.retarget
         and not tune
         and args.single_state is None
@@ -222,18 +253,25 @@ def main(argv=None):
         else:
             if folder is not None:
                 tune.extend(["--workload", str(folder)])
-            jobs = [(args.state, tune)] if tune else []
+            if varying:
+                jobs = [(target, tune) for target in roots]
+            else:
+                jobs = [(args.state, tune)] if tune else []
         for target, options in jobs:
             if paired:
                 log(f"Preparing {target.name} requests · {target}")
             # Exit the tuning process before loading the selected plan. This releases
             # any memory held by the compiler or discarded runner configurations.
             entry = ["kernellab", "optimize"]
-            if client_mode:
+            if client_mode or varying:
+                count = args.clients
+                if varying:
+                    count = 1 if target == roots[0] else args.varying_clients
+                    log(f"Preparing for {count} concurrent caller(s)")
                 entry = [
                     "kernellab_traffic",
                     "--clients",
-                    str(args.clients),
+                    str(count),
                     "--batch-window-ms",
                     str(args.batch_window_ms),
                 ]
@@ -254,7 +292,11 @@ def main(argv=None):
             batch_window_ms=args.batch_window_ms,
             log=log,
         )
-        if client_mode or saved_clients:
+        if use_pair:
+            from kernellab_varying import serve_varying
+
+            serve_varying(root, **opts)
+        elif client_mode or saved_clients:
             from kernellab_traffic import serve_clients
 
             serve_clients(args.state, **opts)

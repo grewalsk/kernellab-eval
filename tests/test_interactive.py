@@ -67,6 +67,17 @@ class GuidedLaunchTests(unittest.TestCase):
         self.assertIn("16 answer checks", log)
         self.assertFalse(Path(opts["--state"]).exists())
 
+    def test_changing_client_load_uses_a_separate_state(self):
+        pair, text = self.run_dialog(["", "", "", "1-1", "1-12", "1-4", ""])
+        again, _ = self.run_dialog(["", "", "", "1–2", ""])
+        fixed, _ = self.run_dialog(["", "", "", "4", ""])
+        self.assertEqual(pair["--varying-clients"], "4")
+        self.assertEqual(again["--varying-clients"], "2")
+        self.assertIn("Two searches", text)
+        self.assertNotIn("--clients", pair)
+        self.assertNotEqual(fixed["--state"], pair["--state"])
+        self.assertEqual(again["--state"], pair["--state"])
+
     def test_dragged_and_literal_paths_reuse_state_linked_to_the_inputs(self):
         def escaped(p):
             return str(p).replace(" ", r"\ ")

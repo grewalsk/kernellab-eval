@@ -104,15 +104,32 @@ def select(options):
             ),
         )
         print("Keep the calls as written, or simulate independent clients sharing the server.")
-        mode = ask(
-            f"Arrivals (file or a client count from 1 to {maximum})",
-            "file",
-            lambda s: s == "file"
-            or (s.isascii() and s.isdecimal() and len(s) <= 2 and 1 <= int(s) <= maximum),
-        )
+
+        def arrival(value):
+            if value == "file":
+                return True
+            value = value.replace("–", "-")
+            high = value.removeprefix("1-")
+            low = 2 if value.startswith("1-") else 1
+            return (
+                high.isascii()
+                and high.isdecimal()
+                and len(high) <= 2
+                and low <= int(high) <= maximum
+            )
+
+        if maximum > 1:
+            print(f"Enter a range such as 1-{maximum} to tune for both quiet and busy periods.")
+        mode = ask(f"Arrivals (file or a client count from 1 to {maximum})", "file", arrival)
         if mode != "file":
-            style = "clients"
-            extra.extend(["--clients", str(int(mode))])
+            mode = mode.replace("–", "-")
+            if mode.startswith("1-"):
+                style = "varying"
+                extra.extend(["--varying-clients", str(int(mode[2:]))])
+                print(f"Two searches, for one caller and for {int(mode[2:])} callers.")
+            else:
+                style = "clients"
+                extra.extend(["--clients", str(int(mode))])
     if labeled == total:
         # The examples use the published 75% task threshold. A new trace keeps
         # the normal requirement that every supplied answer check must pass.
