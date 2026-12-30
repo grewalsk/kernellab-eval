@@ -180,7 +180,7 @@ done
 python -m scripts.summarize_inference local/interactive-check/serial-*.json
 ```
 
-**NVIDIA** used Python 3.13.18, PyTorch 2.14.1+cu130, Triton 3.8.0 and Transformers 5.24.1. A [Colab notebook](../../examples/inference/colab.ipynb) walks through this search and a fresh replay.
+**NVIDIA** used Python 3.13.18, PyTorch 2.14.1+cu130, Triton 3.8.0 and Transformers 5.24.1. A [Colab notebook](../../examples/inference/colab.ipynb) walks through this search and a fresh replay. Set `extra_checks` to true in the optional cell to compare against both compiler backends, disable generated kernels and disable packing when applicable. The extra comparisons use additional runtime and default to off.
 
 ```sh
 python examples/inference/public_workload.py --out local/fresh \
