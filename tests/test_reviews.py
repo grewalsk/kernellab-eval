@@ -16,6 +16,25 @@ class ReviewWorkloadTests(unittest.TestCase):
             f"Example {label} review {i}.\t{label}" for label in (0, 1) for i in range(150)
         ]
 
+    def test_new_traffic_labels_leave_all_earlier_trials_intact(self):
+        more = [
+            f"Extra example {label} review {i}.\t{label}"
+            for label in (0, 1)
+            for i in range(100)
+        ]
+        base = reviews.build([*self.rows, *more], 1)
+        extras = reviews.build([*self.rows, *more], 1, extra=True)
+        clients = Workload.parse(extras.pop("clients"), require_checks=True)
+        self.assertEqual(extras, base)
+        previous = {
+            p for raw in base.values() for c in Workload.parse(raw).calls for p in c.prompts
+        }
+        self.assertEqual(len(previous), 224)
+        subset = {c.prompts[0] for c in clients.calls}
+        self.assertEqual(len(subset), 256)
+        self.assertFalse(previous & subset)
+        self.assertEqual(sum(c.checks[0].value == "positive" for c in clients.calls), 128)
+
     def test_order_and_normalized_duplicates(self):
         expected = reviews.build(self.rows)
         self.assertEqual(expected, reviews.build(reversed(self.rows)))

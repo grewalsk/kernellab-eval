@@ -37,7 +37,7 @@ def _rank(tag, text):
     return sha256(("kernellab-reviews-v1/" + tag + "/" + text).encode()).digest()
 
 
-def partition(lines):
+def partition(lines, *, extra=False):
     """Deduplicate first. Balance each split and shuffle its rows independently."""
     records = {}
     for line in lines:
@@ -54,7 +54,8 @@ def partition(lines):
         review, label = records[key]
         pools[label].append((review, LABELS[label]))
     offset = 0
-    for name, n in SPLITS:
+    splits = SPLITS + (("clients", 256),) if extra else SPLITS
+    for name, n in splits:
         rows = [row for pool in pools.values() for row in pool[offset : offset + n // 2]]
         if len(rows) != n:
             raise ValueError("Too few unique reviews for the requested splits")
@@ -62,11 +63,13 @@ def partition(lines):
         offset += n // 2
 
 
-def build(lines, batch=4):
+def build(lines, batch=4, *, extra=False):
     if batch not in (1, 4):
         raise ValueError("Choose one or four reviews per call")
     files = {"selection": [], "replay": []}
-    for split, items in partition(lines):
+    if extra:
+        files["clients"] = []
+    for split, items in partition(lines, extra=extra):
         for start in range(0, len(items), batch):
             group = items[start : start + batch]
             call = {
@@ -74,9 +77,9 @@ def build(lines, batch=4):
                 "checks": [{"exact": label} for _, label in group],
                 "max_tokens": 6,
             }
-            if split != "replay":
+            if split not in ("replay", "clients"):
                 call["split"] = split
-            files["replay" if split == "replay" else "selection"].append(call)
+            files[split if split in ("replay", "clients") else "selection"].append(call)
     return {
         name: "".join(json.dumps(row) + "\n" for row in rows).encode()
         for name, rows in files.items()
@@ -88,11 +91,16 @@ def main():
     cli.add_argument("--data", type=Path, default=Path("assets"))
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--batch", type=int, default=4, choices=(1, 4))
+    cli.add_argument(
+        "--extra",
+        action="store_true",
+        help="Also write clients.jsonl with the next 256 disjoint reviews",
+    )
     args = cli.parse_args()
     fetch(args.data, "sentiment.zip", SOURCE)
     with ZipFile(args.data / "sentiment.zip") as archive:
         raw = archive.read("sentiment labelled sentences/yelp_labelled.txt")
-    files = build(raw.decode("utf-8").splitlines(), args.batch)
+    files = build(raw.decode("utf-8").splitlines(), args.batch, extra=args.extra)
     args.out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         path = args.out / f"{name}.jsonl"
