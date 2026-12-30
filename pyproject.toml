@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kernellab-eval"
+version = "0.1.0"
+description = "Test model and prompt changes against per-task accuracy requirements."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["evaluation", "inference", "regression-testing", "checkpoints"]
+
+[project.scripts]
+kernellab-eval = "kernellab_eval.cli:main"
+
+[project.urls]
+Repository = "https://github.com/grewalsk/kernellab-eval"
+
+[tool.setuptools]
+packages = ["kernellab_eval"]
+
+[tool.setuptools.package-data]
+kernellab_eval = ["data/*.json", "data/*.md", "py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+extend-exclude = ["studies/prompts", "studies/checkpoints"]

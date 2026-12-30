@@ -1,0 +1,552 @@
+{
+  "cheapest": [
+    "world_religions",
+    "high_school_geography",
+    "sociology",
+    "prehistory",
+    "philosophy",
+    "high_school_world_history"
+  ],
+  "decisions": 27,
+  "facts": {
+    "concise": {
+      "approved": false,
+      "failures": [
+        "high_school_geography",
+        "philosophy",
+        "prehistory"
+      ],
+      "full_scores": {
+        "high_school_geography": [
+          7,
+          16
+        ],
+        "high_school_world_history": [
+          9,
+          16
+        ],
+        "philosophy": [
+          6,
+          16
+        ],
+        "prehistory": [
+          10,
+          16
+        ],
+        "sociology": [
+          7,
+          16
+        ],
+        "world_religions": [
+          11,
+          16
+        ]
+      },
+      "routes": {
+        "all": {
+          "asked": 96,
+          "first_failure": null,
+          "order": [
+            "high_school_geography",
+            "high_school_world_history",
+            "philosophy",
+            "prehistory",
+            "sociology",
+            "world_religions"
+          ]
+        },
+        "alphabetical": {
+          "asked": 16,
+          "first_failure": "high_school_geography",
+          "order": [
+            "high_school_geography"
+          ]
+        },
+        "cheapest": {
+          "asked": 32,
+          "first_failure": "high_school_geography",
+          "order": [
+            "world_religions",
+            "high_school_geography"
+          ]
+        }
+      }
+    },
+    "explain": {
+      "approved": false,
+      "failures": [
+        "high_school_geography",
+        "high_school_world_history",
+        "prehistory"
+      ],
+      "full_scores": {
+        "high_school_geography": [
+          7,
+          16
+        ],
+        "high_school_world_history": [
+          6,
+          16
+        ],
+        "philosophy": [
+          8,
+          16
+        ],
+        "prehistory": [
+          10,
+          16
+        ],
+        "sociology": [
+          8,
+          16
+        ],
+        "world_religions": [
+          11,
+          16
+        ]
+      },
+      "routes": {
+        "all": {
+          "asked": 96,
+          "first_failure": null,
+          "order": [
+            "high_school_geography",
+            "high_school_world_history",
+            "philosophy",
+            "prehistory",
+            "sociology",
+            "world_religions"
+          ]
+        },
+        "alphabetical": {
+          "asked": 16,
+          "first_failure": "high_school_geography",
+          "order": [
+            "high_school_geography"
+          ]
+        },
+        "cheapest": {
+          "asked": 32,
+          "first_failure": "high_school_geography",
+          "order": [
+            "world_religions",
+            "high_school_geography"
+          ]
+        }
+      }
+    },
+    "unchanged": {
+      "approved": true,
+      "failures": [],
+      "full_scores": {
+        "high_school_geography": [
+          8,
+          16
+        ],
+        "high_school_world_history": [
+          9,
+          16
+        ],
+        "philosophy": [
+          8,
+          16
+        ],
+        "prehistory": [
+          11,
+          16
+        ],
+        "sociology": [
+          6,
+          16
+        ],
+        "world_religions": [
+          9,
+          16
+        ]
+      },
+      "routes": {
+        "all": {
+          "asked": 96,
+          "first_failure": null,
+          "order": [
+            "high_school_geography",
+            "high_school_world_history",
+            "philosophy",
+            "prehistory",
+            "sociology",
+            "world_religions"
+          ]
+        },
+        "alphabetical": {
+          "asked": 96,
+          "first_failure": null,
+          "order": [
+            "high_school_geography",
+            "high_school_world_history",
+            "philosophy",
+            "prehistory",
+            "sociology",
+            "world_religions"
+          ]
+        },
+        "cheapest": {
+          "asked": 96,
+          "first_failure": null,
+          "order": [
+            "world_religions",
+            "high_school_geography",
+            "sociology",
+            "prehistory",
+            "philosophy",
+            "high_school_world_history"
+          ]
+        }
+      }
+    }
+  },
+  "mismatches": 0,
+  "previous": {
+    "high_school_geography": [
+      8,
+      16
+    ],
+    "high_school_world_history": [
+      9,
+      16
+    ],
+    "philosophy": [
+      8,
+      16
+    ],
+    "prehistory": [
+      11,
+      16
+    ],
+    "sociology": [
+      6,
+      16
+    ],
+    "world_religions": [
+      9,
+      16
+    ]
+  },
+  "statistics": {
+    "all_prompts": {
+      "comparisons": {
+        "alphabetical_vs_all": {
+          "engine_pct": 62.319511374249345,
+          "passed": true,
+          "process_pct": [
+            49.9706911978107,
+            68.08770989950956,
+            64.67367464342182
+          ],
+          "saved_pct": 62.33425733667237
+        },
+        "cheapest_vs_all": {
+          "engine_pct": 57.75565988413276,
+          "passed": true,
+          "process_pct": [
+            54.972749093702646,
+            59.23703667441619,
+            58.07087704901954
+          ],
+          "saved_pct": 57.73638023568888
+        },
+        "cheapest_vs_alphabetical": {
+          "engine_pct": -12.111975339400672,
+          "passed": false,
+          "process_pct": [
+            9.998255054191475,
+            -27.734371921360037,
+            -18.69087013085773
+          ],
+          "saved_pct": -12.207052817413611
+        }
+      },
+      "costs": {
+        "all": {
+          "engine_s": 108.707750221,
+          "mean_s": 108.97950324933333,
+          "observed_s": [
+            78.943650957,
+            115.951229415,
+            132.043629376
+          ]
+        },
+        "alphabetical": {
+          "engine_s": 40.96161145733333,
+          "mean_s": 41.04793924966666,
+          "observed_s": [
+            39.494962917,
+            37.002692706,
+            46.646162126
+          ]
+        },
+        "cheapest": {
+          "engine_s": 45.92287173566666,
+          "mean_s": 46.058682874333336,
+          "observed_s": [
+            35.546155791,
+            47.265157122,
+            55.36473571
+          ]
+        }
+      }
+    },
+    "concise": {
+      "comparisons": {
+        "alphabetical_vs_all": {
+          "engine_pct": 83.98107914192627,
+          "passed": true,
+          "process_pct": [
+            83.5338331020126,
+            86.37206943023502,
+            81.83274130501646
+          ],
+          "saved_pct": 83.98414018817645
+        },
+        "cheapest_vs_all": {
+          "engine_pct": 75.41314618903886,
+          "passed": true,
+          "process_pct": [
+            81.32579732043706,
+            74.46182237531995,
+            72.28993328494981
+          ],
+          "saved_pct": 75.423693311408
+        },
+        "cheapest_vs_alphabetical": {
+          "engine_pct": -53.48633050127758,
+          "passed": false,
+          "process_pct": [
+            -13.40953116323269,
+            -87.395859510315,
+            -52.527506655154625
+          ],
+          "saved_pct": -53.44981148279524
+        }
+      },
+      "costs": {
+        "all": {
+          "engine_s": 33.77346609633333,
+          "mean_s": 33.850180694,
+          "observed_s": [
+            25.991741791,
+            38.389245999,
+            37.169554292
+          ]
+        },
+        "alphabetical": {
+          "engine_s": 5.410144805,
+          "mean_s": 5.421397486,
+          "observed_s": [
+            4.279843583,
+            5.231659791,
+            6.752689084
+          ]
+        },
+        "cheapest": {
+          "engine_s": 8.303832736,
+          "mean_s": 8.319124222,
+          "observed_s": [
+            4.853750542,
+            9.803913832,
+            10.299708292
+          ]
+        }
+      }
+    },
+    "edits": {
+      "comparisons": {
+        "alphabetical_vs_all": {
+          "engine_pct": 85.9488635690748,
+          "passed": true,
+          "process_pct": [
+            83.94609771419393,
+            85.46225978450255,
+            87.40201122357709
+          ],
+          "saved_pct": 85.95286065895846
+        },
+        "cheapest_vs_all": {
+          "engine_pct": 77.79927452537727,
+          "passed": true,
+          "process_pct": [
+            81.11504438524045,
+            76.38780974578923,
+            77.0751412650488
+          ],
+          "saved_pct": 77.79695103688462
+        },
+        "cheapest_vs_alphabetical": {
+          "engine_pct": -57.999501205903044,
+          "passed": false,
+          "process_pct": [
+            -17.634673978653236,
+            -62.419949071863435,
+            -81.97236989014465
+          ],
+          "saved_pct": -58.061000350759784
+        }
+      },
+      "costs": {
+        "all": {
+          "engine_s": 74.98424897133333,
+          "mean_s": 75.16735945766668,
+          "observed_s": [
+            52.913785999,
+            74.195586832,
+            98.392705542
+          ]
+        },
+        "alphabetical": {
+          "engine_s": 10.536139124666667,
+          "mean_s": 10.558863722,
+          "observed_s": [
+            8.4947275,
+            10.786361665,
+            12.395502001
+          ]
+        },
+        "cheapest": {
+          "engine_s": 16.647047263333334,
+          "mean_s": 16.689445624666664,
+          "observed_s": [
+            9.992745,
+            17.519203123,
+            22.556388751
+          ]
+        }
+      }
+    },
+    "explain": {
+      "comparisons": {
+        "alphabetical_vs_all": {
+          "engine_pct": 87.56152161628484,
+          "passed": true,
+          "process_pct": [
+            84.34411635150822,
+            84.48682064468132,
+            90.78320406285849
+          ],
+          "saved_pct": 87.56578646043045
+        },
+        "cheapest_vs_all": {
+          "engine_pct": 79.75477788752555,
+          "passed": true,
+          "process_pct": [
+            80.91157410523482,
+            78.4527290096915,
+            79.98031756165116
+          ],
+          "saved_pct": 79.74130457806736
+        },
+        "cheapest_vs_alphabetical": {
+          "engine_pct": -62.76285159590025,
+          "passed": false,
+          "process_pct": [
+            -21.924934569912136,
+            -38.896550454185544,
+            -117.20869784774402
+          ],
+          "saved_pct": -62.927034809745976
+        }
+      },
+      "costs": {
+        "all": {
+          "engine_s": 41.210782875,
+          "mean_s": 41.31717876366666,
+          "observed_s": [
+            26.922044208,
+            35.806340833,
+            61.22315125
+          ]
+        },
+        "alphabetical": {
+          "engine_s": 5.125994319666667,
+          "mean_s": 5.137466236,
+          "observed_s": [
+            4.214883917,
+            5.554701874,
+            5.642812917
+          ]
+        },
+        "cheapest": {
+          "engine_s": 8.343214527333332,
+          "mean_s": 8.370321402666667,
+          "observed_s": [
+            5.138994458,
+            7.715289291,
+            12.256680459
+          ]
+        }
+      }
+    },
+    "unchanged": {
+      "comparisons": {
+        "alphabetical_vs_all": {
+          "engine_pct": 9.779615979324207,
+          "passed": false,
+          "process_pct": [
+            -19.094876085680234,
+            37.214878231395076,
+            -1.7822283095658698
+          ],
+          "saved_pct": 9.828031858834708
+        },
+        "cheapest_vs_all": {
+          "engine_pct": 13.188656611914807,
+          "passed": true,
+          "process_pct": [
+            1.830413518351992,
+            28.761833948855365,
+            2.5038744230513
+          ],
+          "saved_pct": 13.13997293213629
+        },
+        "cheapest_vs_alphabetical": {
+          "engine_pct": 3.778570297161832,
+          "passed": false,
+          "process_pct": [
+            17.57026858903482,
+            -13.463451283400364,
+            4.211052168735385
+          ],
+          "saved_pct": 3.6729164745707865
+        }
+      },
+      "costs": {
+        "all": {
+          "engine_s": 33.72350124966667,
+          "mean_s": 33.81214379166667,
+          "observed_s": [
+            26.029864958,
+            41.755642583,
+            33.650923834
+          ]
+        },
+        "alphabetical": {
+          "engine_s": 30.42547233266667,
+          "mean_s": 30.489075527666667,
+          "observed_s": [
+            31.000235417,
+            26.216331041,
+            34.250660125
+          ]
+        },
+        "cheapest": {
+          "engine_s": 29.275824472333333,
+          "mean_s": 29.369237249666668,
+          "observed_s": [
+            25.553410791,
+            29.745953999,
+            32.808346959
+          ]
+        }
+      }
+    }
+  },
+  "verified_items": 1728
+}

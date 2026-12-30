@@ -1,0 +1,2 @@
+{"id":"baseline","tasks":{"routing":[9,10],"extraction":[90,100]}}
+{"id":"candidate","tasks":{"routing":[8,10],"extraction":[95,100]}}

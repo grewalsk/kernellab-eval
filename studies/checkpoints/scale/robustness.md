@@ -1,0 +1,9 @@
+# How much does the workload matter?
+
+This analysis follows discovery of the main five-task result, including the dominance of BoolQ, the role of failure rate, two seeds and the broad transfer panel. It is exploratory. We have seen that the 1B group saved about 24% across its entire trajectory. We have not computed the late-checkpoint or alternative-metric summaries.
+
+Use the same other 24 training mixes, recorded positive checkpoints, two-point rule, five fixed task sizes and whole-task stopping. Use only the last quarter of each run including the endpoint, keeping at least two and rounding the retained count up. Pay for a fresh full first baseline in this shorter window and do not reuse the earlier incumbent. Report results for all sizes, the 1B group and the 530M through 1B groups. Also compare just the final two checkpoints of each trajectory, paying for both unless a task fails.
+
+For an alternate scoring choice, recover the dataset's primary_metric for each of the same five tasks if it represents a binary accuracy with the same task size. Stop and flag any incompatibility. Reconstruct the seed 14 priority from overlap in the task-level source only. Apply it once to the other 24 training mixes with no tuning. Compare to alphabetical order and BoolQ-first, retaining the prior two-point policy. Report which scoring fields match the primary metric for each subject. Repeat the last-quarter and final-pair tests. This does not simulate customer adoption, readiness to release, or GPU time. It checks how representative the headline is of much later checkpoints.
+
+As an accounting check, charge for the development profile in isolation and compare with a first task chosen by hand. Always distinguish the cost of profiling in addition to a workload from the use of stored results. When every failure must be diagnosed, every test runs and the permitted saving is zero.

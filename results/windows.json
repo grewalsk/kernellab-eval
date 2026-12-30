@@ -1,0 +1,542 @@
+{
+  "per_character": {
+    "order": [
+      "boolq",
+      "winogrande",
+      "arc_challenge",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "results": {
+      "1B": {
+        "full": {
+          "approved": 1238,
+          "decisions": 1800,
+          "first_failures": {
+            "arc_challenge": 17,
+            "arc_easy": 38,
+            "boolq": 477,
+            "hellaswag": 0,
+            "winogrande": 30
+          },
+          "full": 33933744,
+          "mismatches": 0,
+          "rejected": 562,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 18.758160019124325,
+            "boolq_first": 23.799625529089862,
+            "history": 23.832298021697817,
+            "smallest": 18.303933689132567
+          },
+          "used": {
+            "alphabetical": 27568398,
+            "boolq_first": 25857640,
+            "history": 25846553,
+            "smallest": 27722534
+          }
+        },
+        "late": {
+          "approved": 371,
+          "decisions": 432,
+          "first_failures": {
+            "arc_challenge": 1,
+            "arc_easy": 8,
+            "boolq": 51,
+            "hellaswag": 0,
+            "winogrande": 1
+          },
+          "full": 9136008,
+          "mismatches": 0,
+          "rejected": 61,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 7.7752339971681295,
+            "boolq_first": 9.45868261061067,
+            "history": 9.45764276913943,
+            "smallest": 7.128726244547945
+          },
+          "used": {
+            "alphabetical": 8425662,
+            "boolq_first": 8271862,
+            "history": 8271957,
+            "smallest": 8484727
+          }
+        },
+        "pair": {
+          "approved": 70,
+          "decisions": 72,
+          "first_failures": {
+            "arc_challenge": 0,
+            "arc_easy": 0,
+            "boolq": 2,
+            "hellaswag": 0,
+            "winogrande": 0
+          },
+          "full": 2610288,
+          "mismatches": 0,
+          "rejected": 2,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 0.8664944251362328,
+            "boolq_first": 1.138341822818023,
+            "history": 1.138341822818023,
+            "smallest": 0.7694170145210011
+          },
+          "used": {
+            "alphabetical": 2587670,
+            "boolq_first": 2580574,
+            "history": 2580574,
+            "smallest": 2590204
+          }
+        }
+      },
+      "all": {
+        "full": {
+          "approved": 8075,
+          "decisions": 18576,
+          "first_failures": {
+            "arc_challenge": 149,
+            "arc_easy": 109,
+            "boolq": 9780,
+            "hellaswag": 0,
+            "winogrande": 463
+          },
+          "full": 354999168,
+          "mismatches": 0,
+          "rejected": 10501,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 32.70544143923176,
+            "boolq_first": 43.43631982821999,
+            "history": 43.532071038543954,
+            "smallest": 32.07977490245836
+          },
+          "used": {
+            "alphabetical": 238895123,
+            "boolq_first": 200800594,
+            "history": 200460678,
+            "smallest": 241116234
+          }
+        },
+        "late": {
+          "approved": 2947,
+          "decisions": 4392,
+          "first_failures": {
+            "arc_challenge": 16,
+            "arc_easy": 22,
+            "boolq": 1368,
+            "hellaswag": 0,
+            "winogrande": 39
+          },
+          "full": 97885800,
+          "mismatches": 0,
+          "rejected": 1445,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 16.50138426615505,
+            "boolq_first": 21.707502007441327,
+            "history": 21.733487390408,
+            "smallest": 15.441787266385932
+          },
+          "used": {
+            "alphabetical": 81733288,
+            "boolq_first": 76637238,
+            "history": 76611802,
+            "smallest": 82770483
+          }
+        },
+        "pair": {
+          "approved": 885,
+          "decisions": 1008,
+          "first_failures": {
+            "arc_challenge": 4,
+            "arc_easy": 3,
+            "boolq": 113,
+            "hellaswag": 0,
+            "winogrande": 3
+          },
+          "full": 36544032,
+          "mismatches": 0,
+          "rejected": 123,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 3.8021912852965967,
+            "boolq_first": 4.92819456813085,
+            "history": 4.9239476366483075,
+            "smallest": 3.5442503990802066
+          },
+          "used": {
+            "alphabetical": 35154558,
+            "boolq_first": 34743071,
+            "history": 34744623,
+            "smallest": 35248820
+          }
+        }
+      },
+      "large": {
+        "full": {
+          "approved": 3343,
+          "decisions": 6120,
+          "first_failures": {
+            "arc_challenge": 59,
+            "arc_easy": 78,
+            "boolq": 2506,
+            "hellaswag": 0,
+            "winogrande": 134
+          },
+          "full": 114852672,
+          "mismatches": 0,
+          "rejected": 2777,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 26.882281850612934,
+            "boolq_first": 35.252883798820115,
+            "history": 35.32233015876201,
+            "smallest": 26.305952202835993
+          },
+          "used": {
+            "alphabetical": 83977653,
+            "boolq_first": 74363793,
+            "history": 74284032,
+            "smallest": 84639583
+          }
+        },
+        "late": {
+          "approved": 1042,
+          "decisions": 1512,
+          "first_failures": {
+            "arc_challenge": 14,
+            "arc_easy": 20,
+            "boolq": 409,
+            "hellaswag": 0,
+            "winogrande": 27
+          },
+          "full": 31323456,
+          "mismatches": 0,
+          "rejected": 470,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 16.6877339460882,
+            "boolq_first": 21.72247213078914,
+            "history": 21.766866976619692,
+            "smallest": 16.524319666386745
+          },
+          "used": {
+            "alphabetical": 26096281,
+            "boolq_first": 24519227,
+            "history": 24505321,
+            "smallest": 26147468
+          }
+        },
+        "pair": {
+          "approved": 181,
+          "decisions": 216,
+          "first_failures": {
+            "arc_challenge": 3,
+            "arc_easy": 3,
+            "boolq": 26,
+            "hellaswag": 0,
+            "winogrande": 3
+          },
+          "full": 7830864,
+          "mismatches": 0,
+          "rejected": 35,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 4.962875105480058,
+            "boolq_first": 6.317527669999123,
+            "history": 6.313888224849773,
+            "smallest": 5.16677342372438
+          },
+          "used": {
+            "alphabetical": 7442228,
+            "boolq_first": 7336147,
+            "history": 7336432,
+            "smallest": 7426261
+          }
+        }
+      }
+    }
+  },
+  "primary_metric_fields": {
+    "arc_challenge": [
+      "acc_uncond"
+    ],
+    "arc_easy": [
+      "acc_per_char"
+    ],
+    "boolq": [
+      "acc_raw",
+      "acc_per_token"
+    ],
+    "hellaswag": [
+      "acc_per_char"
+    ],
+    "winogrande": [
+      "acc_raw",
+      "acc_per_token",
+      "acc_per_char"
+    ]
+  },
+  "publisher": {
+    "order": [
+      "boolq",
+      "winogrande",
+      "arc_challenge",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "results": {
+      "1B": {
+        "full": {
+          "approved": 985,
+          "decisions": 1800,
+          "first_failures": {
+            "arc_challenge": 34,
+            "arc_easy": 31,
+            "boolq": 733,
+            "hellaswag": 0,
+            "winogrande": 17
+          },
+          "full": 33933744,
+          "mismatches": 0,
+          "rejected": 815,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 28.026751189022935,
+            "boolq_first": 35.010616570927155,
+            "history": 34.934916111820726,
+            "smallest": 26.092057510659593
+          },
+          "used": {
+            "alphabetical": 24423218,
+            "boolq_first": 22053331,
+            "history": 22079019,
+            "smallest": 25079732
+          }
+        },
+        "late": {
+          "approved": 314,
+          "decisions": 432,
+          "first_failures": {
+            "arc_challenge": 2,
+            "arc_easy": 8,
+            "boolq": 107,
+            "hellaswag": 0,
+            "winogrande": 1
+          },
+          "full": 9136008,
+          "mismatches": 0,
+          "rejected": 118,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 15.113964436108196,
+            "boolq_first": 18.715209093512176,
+            "history": 18.70030105052447,
+            "smallest": 13.732442003115587
+          },
+          "used": {
+            "alphabetical": 7755195,
+            "boolq_first": 7426185,
+            "history": 7427547,
+            "smallest": 7881411
+          }
+        },
+        "pair": {
+          "approved": 67,
+          "decisions": 72,
+          "first_failures": {
+            "arc_challenge": 0,
+            "arc_easy": 0,
+            "boolq": 5,
+            "hellaswag": 0,
+            "winogrande": 0
+          },
+          "full": 2610288,
+          "mismatches": 0,
+          "rejected": 5,
+          "runs": 72,
+          "saved_pct": {
+            "alphabetical": 2.1662360628405763,
+            "boolq_first": 2.8458545570450466,
+            "history": 2.8458545570450466,
+            "smallest": 1.9235425363025027
+          },
+          "used": {
+            "alphabetical": 2553743,
+            "boolq_first": 2536003,
+            "history": 2536003,
+            "smallest": 2560078
+          }
+        }
+      },
+      "all": {
+        "full": {
+          "approved": 6027,
+          "decisions": 18576,
+          "first_failures": {
+            "arc_challenge": 423,
+            "arc_easy": 58,
+            "boolq": 11657,
+            "hellaswag": 0,
+            "winogrande": 411
+          },
+          "full": 354999168,
+          "mismatches": 0,
+          "rejected": 12549,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 40.42871559631374,
+            "boolq_first": 52.02929996726077,
+            "history": 52.002597651158446,
+            "smallest": 39.081805397358
+          },
+          "used": {
+            "alphabetical": 211477564,
+            "boolq_first": 170295586,
+            "history": 170390379,
+            "smallest": 216259084
+          }
+        },
+        "late": {
+          "approved": 2639,
+          "decisions": 4392,
+          "first_failures": {
+            "arc_challenge": 51,
+            "arc_easy": 27,
+            "boolq": 1645,
+            "hellaswag": 0,
+            "winogrande": 30
+          },
+          "full": 97885800,
+          "mismatches": 0,
+          "rejected": 1753,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 20.548105036685605,
+            "boolq_first": 26.340805305774683,
+            "history": 26.308123343733204,
+            "smallest": 19.01997123178234
+          },
+          "used": {
+            "alphabetical": 77772123,
+            "boolq_first": 72101892,
+            "history": 72133883,
+            "smallest": 79267949
+          }
+        },
+        "pair": {
+          "approved": 871,
+          "decisions": 1008,
+          "first_failures": {
+            "arc_challenge": 6,
+            "arc_easy": 3,
+            "boolq": 126,
+            "hellaswag": 0,
+            "winogrande": 2
+          },
+          "full": 36544032,
+          "mismatches": 0,
+          "rejected": 137,
+          "runs": 1008,
+          "saved_pct": {
+            "alphabetical": 4.312734292702025,
+            "boolq_first": 5.497625439907672,
+            "history": 5.483237317655587,
+            "smallest": 3.985709622846212
+          },
+          "used": {
+            "alphabetical": 34967985,
+            "boolq_first": 34534978,
+            "history": 34540236,
+            "smallest": 35087493
+          }
+        }
+      },
+      "large": {
+        "full": {
+          "approved": 2380,
+          "decisions": 6120,
+          "first_failures": {
+            "arc_challenge": 87,
+            "arc_easy": 48,
+            "boolq": 3516,
+            "hellaswag": 0,
+            "winogrande": 89
+          },
+          "full": 114852672,
+          "mismatches": 0,
+          "rejected": 3740,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 37.10999427161782,
+            "boolq_first": 47.90382760968765,
+            "history": 47.89536285233312,
+            "smallest": 34.92257716041644
+          },
+          "used": {
+            "alphabetical": 72230852,
+            "boolq_first": 59833846,
+            "history": 59843568,
+            "smallest": 74743159
+          }
+        },
+        "late": {
+          "approved": 832,
+          "decisions": 1512,
+          "first_failures": {
+            "arc_challenge": 25,
+            "arc_easy": 18,
+            "boolq": 618,
+            "hellaswag": 0,
+            "winogrande": 19
+          },
+          "full": 31323456,
+          "mismatches": 0,
+          "rejected": 680,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 25.07352636950405,
+            "boolq_first": 31.742930920521673,
+            "history": 31.70480932883013,
+            "smallest": 23.704861941160004
+          },
+          "used": {
+            "alphabetical": 23469561,
+            "boolq_first": 21380473,
+            "history": 21392414,
+            "smallest": 23898274
+          }
+        },
+        "pair": {
+          "approved": 166,
+          "decisions": 216,
+          "first_failures": {
+            "arc_challenge": 3,
+            "arc_easy": 3,
+            "boolq": 42,
+            "hellaswag": 0,
+            "winogrande": 2
+          },
+          "full": 7830864,
+          "mismatches": 0,
+          "rejected": 50,
+          "runs": 216,
+          "saved_pct": {
+            "alphabetical": 7.345626229749358,
+            "boolq_first": 9.194528215532793,
+            "history": 9.17592235033069,
+            "smallest": 7.17859485236878
+          },
+          "used": {
+            "alphabetical": 7255638,
+            "boolq_first": 7110853,
+            "history": 7112310,
+            "smallest": 7268718
+          }
+        }
+      }
+    }
+  }
+}

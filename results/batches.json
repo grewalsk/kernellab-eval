@@ -1,0 +1,488 @@
+{
+  "15": {
+    "0": {
+      "approvals": 0,
+      "baseline": 18127,
+      "full": 561937,
+      "gate": false,
+      "history_extra_pct": 0.0,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 61.379834394247034,
+          "skipped": 344916,
+          "used": 217021
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 81.61804615108099,
+          "skipped": 458642,
+          "used": 103295
+        },
+        "history": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 59.903690271329346,
+          "skipped": 336621,
+          "used": 225316
+        },
+        "history_end": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 57.855417956105406,
+          "skipped": 325111,
+          "used": 236826
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 59.903690271329346,
+          "skipped": 336621,
+          "used": 225316
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": -118.12866063217,
+      "within_task_pct": 4.860108265139806
+    },
+    "1": {
+      "approvals": 5,
+      "baseline": 18127,
+      "full": 561937,
+      "gate": true,
+      "history_extra_pct": 14.203166167496118,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 55.33627435103935,
+          "skipped": 310955,
+          "used": 250982
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 67.32836599120542,
+          "skipped": 378343,
+          "used": 183594
+        },
+        "history": {
+          "order": [
+            "winogrande",
+            "arc_challenge",
+            "boolq",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 66.0995805579629,
+          "skipped": 371438,
+          "used": 190499
+        },
+        "history_end": {
+          "order": [
+            "winogrande",
+            "arc_challenge",
+            "boolq",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 65.47887040718088,
+          "skipped": 367950,
+          "used": 193987
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 60.48756355249788,
+          "skipped": 339902,
+          "used": 222035
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": -3.761016155212049,
+      "within_task_pct": 1.7980586327949855
+    },
+    "2": {
+      "approvals": 10,
+      "baseline": 18127,
+      "first_failures": {
+        "arc_challenge": 0,
+        "arc_easy": 0,
+        "boolq": 20,
+        "hellaswag": 0,
+        "winogrande": 0
+      },
+      "full": 561937,
+      "gate": true,
+      "hindsight": {
+        "best_order": [
+          "boolq",
+          "arc_challenge",
+          "arc_easy",
+          "hellaswag",
+          "winogrande"
+        ],
+        "median": 404287.0,
+        "minimum": 257125,
+        "tying_or_beating": 24
+      },
+      "history_extra_pct": 26.162942627493656,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 40.250063619231334,
+          "skipped": 226180,
+          "used": 335757
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 54.24309130738856,
+          "skipped": 304812,
+          "used": 257125
+        },
+        "history": {
+          "order": [
+            "boolq",
+            "winogrande",
+            "arc_challenge",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 54.24309130738856,
+          "skipped": 304812,
+          "used": 257125
+        },
+        "history_end": {
+          "order": [
+            "boolq",
+            "winogrande",
+            "arc_challenge",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 52.87781370509506,
+          "skipped": 297140,
+          "used": 264797
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 38.02988591247774,
+          "skipped": 213704,
+          "used": 348233
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": 0.0,
+      "within_task_pct": 2.897313791319389
+    }
+  },
+  "2": {
+    "0": {
+      "approvals": 1,
+      "baseline": 18127,
+      "full": 561937,
+      "gate": false,
+      "history_extra_pct": 0.0,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 4.250476476900433,
+          "skipped": 23885,
+          "used": 538052
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 65.2210123198864,
+          "skipped": 366501,
+          "used": 195436
+        },
+        "history": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 81.20750190857694,
+          "skipped": 456335,
+          "used": 105602
+        },
+        "history_end": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 80.96138891014473,
+          "skipped": 454952,
+          "used": 106985
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 81.20750190857694,
+          "skipped": 456335,
+          "used": 105602
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": 45.9659428150392,
+      "within_task_pct": 1.2927045847548668
+    },
+    "1": {
+      "approvals": 1,
+      "baseline": 18127,
+      "full": 561937,
+      "gate": true,
+      "history_extra_pct": 31.9998493593063,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 2.0125031809615668,
+          "skipped": 11309,
+          "used": 550628
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 64.67771298206027,
+          "skipped": 363448,
+          "used": 198489
+        },
+        "history": {
+          "order": [
+            "winogrande",
+            "arc_challenge",
+            "boolq",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 87.14713571094268,
+          "skipped": 489712,
+          "used": 72225
+        },
+        "history_end": {
+          "order": [
+            "winogrande",
+            "arc_challenge",
+            "boolq",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 87.00975376243244,
+          "skipped": 488940,
+          "used": 72997
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 81.09877085865497,
+          "skipped": 455724,
+          "used": 106213
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": 63.61259314118163,
+      "within_task_pct": 1.0575777086729632
+    },
+    "2": {
+      "approvals": 15,
+      "baseline": 18127,
+      "first_failures": {
+        "arc_challenge": 0,
+        "arc_easy": 0,
+        "boolq": 14,
+        "hellaswag": 0,
+        "winogrande": 1
+      },
+      "full": 561937,
+      "gate": true,
+      "hindsight": {
+        "best_order": [
+          "boolq",
+          "winogrande",
+          "arc_challenge",
+          "arc_easy",
+          "hellaswag"
+        ],
+        "median": 445613.0,
+        "minimum": 336454,
+        "tying_or_beating": 6
+      },
+      "history_extra_pct": 16.256228750068445,
+      "last_step": "38157",
+      "mismatches": 0,
+      "policies": {
+        "alphabetical": {
+          "order": [
+            "arc_challenge",
+            "arc_easy",
+            "boolq",
+            "hellaswag",
+            "winogrande"
+          ],
+          "saved_pct": 28.175044533461936,
+          "skipped": 158326,
+          "used": 403611
+        },
+        "boolq_first": {
+          "order": [
+            "boolq",
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 39.91746405735874,
+          "skipped": 224311,
+          "used": 337626
+        },
+        "history": {
+          "order": [
+            "boolq",
+            "winogrande",
+            "arc_challenge",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 40.12602836261004,
+          "skipped": 225483,
+          "used": 336454
+        },
+        "history_end": {
+          "order": [
+            "boolq",
+            "winogrande",
+            "arc_challenge",
+            "arc_easy",
+            "hellaswag"
+          ],
+          "saved_pct": 39.43289016384399,
+          "skipped": 221588,
+          "used": 340349
+        },
+        "smallest": {
+          "order": [
+            "arc_challenge",
+            "winogrande",
+            "arc_easy",
+            "boolq",
+            "hellaswag"
+          ],
+          "saved_pct": 28.503373153930067,
+          "skipped": 160171,
+          "used": 401766
+        }
+      },
+      "trials": 30,
+      "vs_hand_pct": 0.3471296641846311,
+      "within_task_pct": 1.1444135284663703
+    }
+  }
+}

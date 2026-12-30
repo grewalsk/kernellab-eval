@@ -1,0 +1,3659 @@
+{
+  "one": {
+    "approved": 4260,
+    "decisions": 18576,
+    "first_failures": {
+      "adaptive": {
+        "arc_challenge": 1650,
+        "arc_easy": 287,
+        "boolq": 8979,
+        "hellaswag": 1,
+        "winogrande": 3399
+      },
+      "alphabetical": {
+        "arc_challenge": 2265,
+        "arc_easy": 595,
+        "boolq": 9893,
+        "hellaswag": 1,
+        "winogrande": 1562
+      },
+      "boolq_first": {
+        "arc_challenge": 951,
+        "arc_easy": 234,
+        "boolq": 11503,
+        "hellaswag": 1,
+        "winogrande": 1627
+      },
+      "history": {
+        "arc_challenge": 1774,
+        "arc_easy": 234,
+        "boolq": 7861,
+        "hellaswag": 1,
+        "winogrande": 4446
+      },
+      "smallest": {
+        "arc_challenge": 2265,
+        "arc_easy": 469,
+        "boolq": 7626,
+        "hellaswag": 1,
+        "winogrande": 3955
+      }
+    },
+    "full": 354999168,
+    "mixtures": 24,
+    "orders": {
+      "adaptive": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ],
+      "alphabetical": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "hellaswag",
+        "winogrande"
+      ],
+      "boolq_first": [
+        "boolq",
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "history": [
+        "winogrande",
+        "arc_challenge",
+        "boolq",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "smallest": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ]
+    },
+    "outcomes_digest": "e80d505fe2eb766ce91cb75ff55072858c42c2459ba11bea640e2e5bb516f78e",
+    "policies": {
+      "adaptive": {
+        "above_ten": 983,
+        "no_savings": 24,
+        "quartiles": [
+          48.968061323939295,
+          60.52601092293264,
+          69.96774221646686
+        ],
+        "saved_pct": 58.75171431387693,
+        "skipped": 208568097,
+        "used": 146431071,
+        "vs_simple": 1.4136312031499343,
+        "within_bar": false
+      },
+      "alphabetical": {
+        "above_ten": 953,
+        "no_savings": 51,
+        "quartiles": [
+          34.02959924171377,
+          46.790698957356426,
+          56.12070392232581
+        ],
+        "saved_pct": 44.777227196205715,
+        "skipped": 158958784,
+        "used": 196040384,
+        "vs_simple": -31.98639786019255,
+        "within_bar": false
+      },
+      "boolq_first": {
+        "above_ten": 983,
+        "no_savings": 24,
+        "quartiles": [
+          47.09276111707568,
+          60.396094224085616,
+          68.73674504571132
+        ],
+        "saved_pct": 58.16025461783618,
+        "skipped": 206468420,
+        "used": 148530748,
+        "vs_simple": 0.0,
+        "within_bar": false
+      },
+      "history": {
+        "above_ten": 984,
+        "no_savings": 24,
+        "quartiles": [
+          47.85127158382523,
+          58.859895919530715,
+          66.61335131562011
+        ],
+        "saved_pct": 57.115006534325175,
+        "skipped": 202757798,
+        "used": 152241370,
+        "vs_simple": -2.498218079397274,
+        "within_bar": false
+      },
+      "smallest": {
+        "above_ten": 983,
+        "no_savings": 24,
+        "quartiles": [
+          42.8565070114968,
+          51.58435719408302,
+          60.335922832402346
+        ],
+        "saved_pct": 51.62624352967497,
+        "skipped": 183272735,
+        "used": 171726433,
+        "vs_simple": -15.616756336539828,
+        "within_bar": false
+      }
+    },
+    "rejected": 14316,
+    "retrospective": {
+      "order": [
+        "boolq",
+        "winogrande",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "orders": 120,
+      "saved_pct": 58.43094229449011,
+      "tied": 1,
+      "used": 147569809
+    },
+    "runs": 1008,
+    "size_groups": 14,
+    "wrong_decisions": 0
+  },
+  "primary": {
+    "approved": 8075,
+    "by_data": {
+      "C4": {
+        "approved": 318,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              20.951099800330233,
+              42.75810178800194,
+              58.693537234273535
+            ],
+            "saved_pct": 43.61841884654783,
+            "skipped": 6451876,
+            "used": 8339756,
+            "vs_simple": -3.1088601785640435,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 34,
+            "no_savings": 6,
+            "quartiles": [
+              16.27873609106896,
+              33.4459032873001,
+              45.36146909762201
+            ],
+            "saved_pct": 34.12270532419952,
+            "skipped": 5047305,
+            "used": 9744327,
+            "vs_simple": -20.474322051773044,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              22.831483442726345,
+              45.54050740761173,
+              59.8803135355536
+            ],
+            "saved_pct": 45.31839353493922,
+            "skipped": 6703330,
+            "used": 8088302,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              23.094958222116603,
+              45.75602385637141,
+              59.8803135355536
+            ],
+            "saved_pct": 45.428678863833284,
+            "skipped": 6719643,
+            "used": 8071989,
+            "vs_simple": 0.20168633663777413,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              17.969038556008268,
+              32.195605464761975,
+              40.47372339799618
+            ],
+            "saved_pct": 32.29290723295441,
+            "skipped": 4776648,
+            "used": 10014984,
+            "vs_simple": -23.82059918138566,
+            "within_bar": false
+          }
+        },
+        "rejected": 456,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC 10%)": {
+        "approved": 353,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              24.302589270937595,
+              42.5585626928927,
+              55.47034176463089
+            ],
+            "saved_pct": 40.18576178747551,
+            "skipped": 5944130,
+            "used": 8847502,
+            "vs_simple": -2.8378234814004033,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              19.496124565565182,
+              32.39203934383743,
+              46.436223965255245
+            ],
+            "saved_pct": 31.434333953143234,
+            "skipped": 4649651,
+            "used": 10141981,
+            "vs_simple": -17.884036853534102,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              25.612691013405417,
+              44.71430096558939,
+              61.00477314102017
+            ],
+            "saved_pct": 41.83634368405055,
+            "skipped": 6188278,
+            "used": 8603354,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              25.612691013405417,
+              44.50649477405146,
+              61.00477314102017
+            ],
+            "saved_pct": 41.90979737732794,
+            "skipped": 6199143,
+            "used": 8592489,
+            "vs_simple": 0.1262879569990938,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              19.142874420223123,
+              32.69230769230769,
+              43.04264858548524
+            ],
+            "saved_pct": 30.867182201396037,
+            "skipped": 4565760,
+            "used": 10225872,
+            "vs_simple": -18.859133310102095,
+            "within_bar": false
+          }
+        },
+        "rejected": 421,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC 20%)": {
+        "approved": 365,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              18.94508848941463,
+              39.711442736979365,
+              62.85287642241357
+            ],
+            "saved_pct": 39.15274528192697,
+            "skipped": 5791330,
+            "used": 9000302,
+            "vs_simple": -2.574370761541278,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 33,
+            "no_savings": 5,
+            "quartiles": [
+              12.031894017605936,
+              32.177800791608924,
+              49.779127820378434
+            ],
+            "saved_pct": 30.653601982526336,
+            "skipped": 4534168,
+            "used": 10257464,
+            "vs_simple": -16.90195677980164,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              19.022268807120128,
+              42.26497089266143,
+              66.22743822625215
+            ],
+            "saved_pct": 40.679865480698815,
+            "skipped": 6017216,
+            "used": 8774416,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              19.399422592449568,
+              42.50151333642205,
+              65.76874275941965
+            ],
+            "saved_pct": 40.754603684028915,
+            "skipped": 6028271,
+            "used": 8763361,
+            "vs_simple": 0.12599129104432505,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 33,
+            "no_savings": 5,
+            "quartiles": [
+              16.441679998528894,
+              32.38465192066275,
+              47.06445140431735
+            ],
+            "saved_pct": 30.257966125712155,
+            "skipped": 4475647,
+            "used": 10315985,
+            "vs_simple": -17.5689071500599,
+            "within_bar": false
+          }
+        },
+        "rejected": 409,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC 7%, FW2)": {
+        "approved": 437,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              17.90713734051021,
+              32.21201645182447,
+              53.472231497262484
+            ],
+            "saved_pct": 31.744157777857108,
+            "skipped": 4695479,
+            "used": 10096153,
+            "vs_simple": -2.571794342198741,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 33,
+            "no_savings": 4,
+            "quartiles": [
+              15.039867522007421,
+              25.82075234610128,
+              44.98474215549355
+            ],
+            "saved_pct": 24.700560424975414,
+            "skipped": 3653616,
+            "used": 11138016,
+            "vs_simple": -13.156594054400639,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              19.66856311859622,
+              38.260912205856215,
+              58.72536618958792
+            ],
+            "saved_pct": 33.455544323979936,
+            "skipped": 4948621,
+            "used": 9843011,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              19.571485707980997,
+              38.260912205856215,
+              58.72536618958792
+            ],
+            "saved_pct": 33.554694978890765,
+            "skipped": 4963287,
+            "used": 9828345,
+            "vs_simple": 0.14899912232141377,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 34,
+            "no_savings": 4,
+            "quartiles": [
+              13.669642543697822,
+              27.52624997701403,
+              41.54851878413417
+            ],
+            "saved_pct": 24.641466201971497,
+            "skipped": 3644875,
+            "used": 11146757,
+            "vs_simple": -13.245398181511735,
+            "within_bar": false
+          }
+        },
+        "rejected": 337,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC 7%, FW3)": {
+        "approved": 381,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              22.59743403095794,
+              38.213171044031085,
+              58.248291295624725
+            ],
+            "saved_pct": 37.37764027661045,
+            "skipped": 5528763,
+            "used": 9262869,
+            "vs_simple": -2.464254259190546,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 35,
+            "no_savings": 3,
+            "quartiles": [
+              15.340667763714105,
+              31.19044992079692,
+              46.790698957356426
+            ],
+            "saved_pct": 28.742332151043236,
+            "skipped": 4251460,
+            "used": 10540172,
+            "vs_simple": -16.59355905212532,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              23.920511171388114,
+              41.63565650436065,
+              61.470458432173004
+            ],
+            "saved_pct": 38.88370127109706,
+            "skipped": 5751534,
+            "used": 9040098,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              24.10095059964141,
+              41.63565650436065,
+              61.470458432173004
+            ],
+            "saved_pct": 39.03039231911664,
+            "skipped": 5773232,
+            "used": 9018400,
+            "vs_simple": 0.24001952191226028,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              18.355494136585403,
+              30.597802374158093,
+              44.69613384353826
+            ],
+            "saved_pct": 28.887407420628097,
+            "skipped": 4272919,
+            "used": 10518713,
+            "vs_simple": -16.35618330686237,
+            "within_bar": false
+          }
+        },
+        "rejected": 393,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC FW 10%)": {
+        "approved": 446,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 35,
+            "no_savings": 2,
+            "quartiles": [
+              14.267330983072696,
+              34.814365311413916,
+              56.828392663403974
+            ],
+            "saved_pct": 31.055673910762515,
+            "skipped": 4593641,
+            "used": 10197991,
+            "vs_simple": -1.7371752735149126,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 33,
+            "no_savings": 3,
+            "quartiles": [
+              10.63424976303555,
+              25.900306089526588,
+              45.727273981052875
+            ],
+            "saved_pct": 23.625979878352844,
+            "skipped": 3494668,
+            "used": 11296964,
+            "vs_simple": -12.700747287047843,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 35,
+            "no_savings": 2,
+            "quartiles": [
+              15.079333237329596,
+              37.20861452835856,
+              61.470458432173004
+            ],
+            "saved_pct": 32.23290709233437,
+            "skipped": 4767773,
+            "used": 10023859,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 35,
+            "no_savings": 2,
+            "quartiles": [
+              15.079333237329596,
+              37.92700269089081,
+              61.470458432173004
+            ],
+            "saved_pct": 32.3789558853276,
+            "skipped": 4789376,
+            "used": 10002256,
+            "vs_simple": 0.21551580085075184,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 34,
+            "no_savings": 2,
+            "quartiles": [
+              13.92980391435734,
+              30.608817330282548,
+              45.53276879792574
+            ],
+            "saved_pct": 24.607602460634503,
+            "skipped": 3639866,
+            "used": 11151766,
+            "vs_simple": -11.252223320379894,
+            "within_bar": false
+          }
+        },
+        "rejected": 328,
+        "runs": 42
+      },
+      "DCLM-Baseline (QC FW 3%)": {
+        "approved": 364,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              24.440797016943364,
+              44.3252967656835,
+              56.2611547625615
+            ],
+            "saved_pct": 39.10729390779868,
+            "skipped": 5784607,
+            "used": 9007025,
+            "vs_simple": -2.782725885723991,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 36,
+            "no_savings": 3,
+            "quartiles": [
+              18.373908614961913,
+              35.694199821404624,
+              44.711112337029476
+            ],
+            "saved_pct": 30.669665118764446,
+            "skipped": 4536544,
+            "used": 10255088,
+            "vs_simple": -17.024866572256393,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              24.855972158496893,
+              46.67201473553877,
+              58.73843805740976
+            ],
+            "saved_pct": 40.75589495466085,
+            "skipped": 6028462,
+            "used": 8763170,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              24.895395899123663,
+              46.67201473553877,
+              58.73843805740976
+            ],
+            "saved_pct": 40.829990902964596,
+            "skipped": 6039422,
+            "used": 8752210,
+            "vs_simple": 0.12506889630122808,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              18.67164867930469,
+              33.99547661751866,
+              39.701917949283754
+            ],
+            "saved_pct": 29.816101428158838,
+            "skipped": 4410288,
+            "used": 10381344,
+            "vs_simple": -18.465623741180416,
+            "within_bar": false
+          }
+        },
+        "rejected": 410,
+        "runs": 42
+      },
+      "DCLM-Baseline 25% / Dolma 75%": {
+        "approved": 321,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              18.80892112245894,
+              45.90684246336036,
+              60.9542701801487
+            ],
+            "saved_pct": 43.81271789346841,
+            "skipped": 6480616,
+            "used": 8311016,
+            "vs_simple": -2.365448999293762,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              16.41263381623066,
+              36.075071897326,
+              50.774749759413524
+            ],
+            "saved_pct": 35.3703499383976,
+            "skipped": 5231852,
+            "used": 9559780,
+            "vs_simple": -17.746274587182654,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              20.62290815049132,
+              49.838669143021775,
+              63.04327338592523
+            ],
+            "saved_pct": 45.111087133590125,
+            "skipped": 6672666,
+            "used": 8118966,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              20.555700712373085,
+              49.90034955390503,
+              62.8976572700024
+            ],
+            "saved_pct": 45.051986150006975,
+            "skipped": 6663924,
+            "used": 8127708,
+            "vs_simple": -0.10767380969447515,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              15.306210725336893,
+              36.93303643819449,
+              46.30231397663957
+            ],
+            "saved_pct": 34.611860273430274,
+            "skipped": 5119659,
+            "used": 9671973,
+            "vs_simple": -19.128137745619323,
+            "within_bar": false
+          }
+        },
+        "rejected": 453,
+        "runs": 42
+      },
+      "DCLM-Baseline 50% / Dolma 50%": {
+        "approved": 297,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              32.41755141752383,
+              45.7551933714295,
+              56.470705605973436
+            ],
+            "saved_pct": 46.22303340158814,
+            "skipped": 6837141,
+            "used": 7954491,
+            "vs_simple": -2.4663047204114052,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              25.737140748587766,
+              36.02062957913347,
+              43.81986092831793
+            ],
+            "saved_pct": 35.58514706152776,
+            "skipped": 5263624,
+            "used": 9528008,
+            "vs_simple": -22.735668580996272,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              36.36874203501334,
+              47.81035655835678,
+              59.34161138690294
+            ],
+            "saved_pct": 47.517413899967224,
+            "skipped": 7028601,
+            "used": 7763031,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              36.475055626045865,
+              48.101129070815176,
+              59.34161138690294
+            ],
+            "saved_pct": 47.62448795372951,
+            "skipped": 7044439,
+            "used": 7747193,
+            "vs_simple": 0.2040182500881449,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              27.095235939777233,
+              33.4702377668671,
+              40.541281965124845
+            ],
+            "saved_pct": 34.941174848049215,
+            "skipped": 5168370,
+            "used": 9623262,
+            "vs_simple": -23.962689315552144,
+            "within_bar": false
+          }
+        },
+        "rejected": 477,
+        "runs": 42
+      },
+      "DCLM-Baseline 75% / Dolma 25%": {
+        "approved": 341,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              21.42717585186002,
+              41.877626898758294,
+              58.07027101183753
+            ],
+            "saved_pct": 41.6384277272447,
+            "skipped": 6159003,
+            "used": 8632629,
+            "vs_simple": -1.9644683499105975,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              15.148453838322546,
+              34.02959924171377,
+              46.53075062981556
+            ],
+            "saved_pct": 31.504055806688534,
+            "skipped": 4659964,
+            "used": 10131668,
+            "vs_simple": -19.67039717770822,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              21.15600270927959,
+              44.70578795067127,
+              60.09127123540633
+            ],
+            "saved_pct": 42.76283374275401,
+            "skipped": 6325321,
+            "used": 8466311,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              21.349437303469966,
+              44.70578795067127,
+              59.99930316219191
+            ],
+            "saved_pct": 42.935438090942235,
+            "skipped": 6350852,
+            "used": 8440780,
+            "vs_simple": 0.301559911985283,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              19.794321546128238,
+              31.40835691037048,
+              42.50721517480467
+            ],
+            "saved_pct": 32.95438258604595,
+            "skipped": 4874491,
+            "used": 9917141,
+            "vs_simple": -17.13650726981326,
+            "within_bar": false
+          }
+        },
+        "rejected": 433,
+        "runs": 42
+      },
+      "Dolma1.6++": {
+        "approved": 208,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 40,
+            "no_savings": 2,
+            "quartiles": [
+              37.198148250308016,
+              56.30243605523284,
+              64.79503411117854
+            ],
+            "saved_pct": 55.14849206632506,
+            "skipped": 8157362,
+            "used": 6634270,
+            "vs_simple": -3.200404571433202,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              29.634109339659073,
+              44.14395234966758,
+              53.10372976906324
+            ],
+            "saved_pct": 43.05509358264186,
+            "skipped": 6368551,
+            "used": 8423081,
+            "vs_simple": -31.0265284557234,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 40,
+            "no_savings": 2,
+            "quartiles": [
+              41.439059598021366,
+              57.01323378876201,
+              66.26775611404895
+            ],
+            "saved_pct": 56.539406875454986,
+            "skipped": 8363101,
+            "used": 6428531,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 40,
+            "no_savings": 2,
+            "quartiles": [
+              41.54681782240121,
+              54.21877081351495,
+              66.26775611404895
+            ],
+            "saved_pct": 56.59765602605582,
+            "skipped": 8371717,
+            "used": 6419915,
+            "vs_simple": 0.13402750955078258,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 40,
+            "no_savings": 2,
+            "quartiles": [
+              32.00614468005652,
+              42.97306346542399,
+              50.05607263040925
+            ],
+            "saved_pct": 41.67974162688742,
+            "skipped": 6165114,
+            "used": 8626518,
+            "vs_simple": -34.191123913068154,
+            "within_bar": false
+          }
+        },
+        "rejected": 566,
+        "runs": 42
+      },
+      "Dolma1.7": {
+        "approved": 219,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              44.09409996138356,
+              51.13934882719016,
+              63.05207701219176
+            ],
+            "saved_pct": 53.099441630240676,
+            "skipped": 7854274,
+            "used": 6937358,
+            "vs_simple": -4.075913737716719,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              36.4218431069675,
+              41.59173240653905,
+              49.74590099676841
+            ],
+            "saved_pct": 41.68533262590633,
+            "skipped": 6165941,
+            "used": 8625691,
+            "vs_simple": -29.40469159068908,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              46.12990159378144,
+              56.53629024843235,
+              65.76874275941965
+            ],
+            "saved_pct": 54.93620311808731,
+            "skipped": 8125961,
+            "used": 6665671,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              46.12990159378144,
+              55.900874469859964,
+              66.15392193176714
+            ],
+            "saved_pct": 55.059766224578865,
+            "skipped": 8144238,
+            "used": 6647394,
+            "vs_simple": 0.2741959511653014,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              33.428665999416815,
+              41.62923237370195,
+              47.047826169585505
+            ],
+            "saved_pct": 40.78000318017647,
+            "skipped": 6032028,
+            "used": 8759604,
+            "vs_simple": -31.413686634098802,
+            "within_bar": false
+          }
+        },
+        "rejected": 555,
+        "runs": 42
+      },
+      "Dolma1.7 (no Flan)": {
+        "approved": 347,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              27.86562139612838,
+              41.98703535604292,
+              51.93707689397821
+            ],
+            "saved_pct": 40.625916058484954,
+            "skipped": 6009236,
+            "used": 8782396,
+            "vs_simple": -3.5017901631770876,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              21.711676204398103,
+              34.65977700544921,
+              43.817907120921966
+            ],
+            "saved_pct": 32.36786177481971,
+            "skipped": 4787735,
+            "used": 10003897,
+            "vs_simple": -17.897353764056724,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              29.84838454607307,
+              45.533672912720746,
+              58.57825868803968
+            ],
+            "saved_pct": 42.63472752702339,
+            "skipped": 6306372,
+            "used": 8485260,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              30.086992042914147,
+              45.533672912720746,
+              58.65522884831099
+            ],
+            "saved_pct": 42.69490344270328,
+            "skipped": 6315273,
+            "used": 8476359,
+            "vs_simple": 0.1048995552287102,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              22.381084049710694,
+              33.20330347279098,
+              41.34281406058314
+            ],
+            "saved_pct": 30.688425726113255,
+            "skipped": 4539319,
+            "used": 10252313,
+            "vs_simple": -20.824971774583222,
+            "within_bar": false
+          }
+        },
+        "rejected": 427,
+        "runs": 42
+      },
+      "Dolma1.7 (no Reddit)": {
+        "approved": 282,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              32.72040201206638,
+              49.960087998649264,
+              64.78292050532355
+            ],
+            "saved_pct": 46.926816459468434,
+            "skipped": 6941242,
+            "used": 7850390,
+            "vs_simple": -3.337041435041943,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              25.556331184675642,
+              38.38046989450973,
+              49.563481117792364
+            ],
+            "saved_pct": 37.0255290288455,
+            "skipped": 5476680,
+            "used": 9314952,
+            "vs_simple": -22.615510922314286,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              40.07476291017417,
+              52.64428084006613,
+              67.14911081911964
+            ],
+            "saved_pct": 48.64069765932521,
+            "skipped": 7194753,
+            "used": 7596879,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              40.07476291017417,
+              54.40742170978834,
+              67.55320416054404
+            ],
+            "saved_pct": 48.77346867472095,
+            "skipped": 7214392,
+            "used": 7577240,
+            "vs_simple": 0.25851405557466567,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 39,
+            "no_savings": 3,
+            "quartiles": [
+              27.904005576814093,
+              38.82742181964337,
+              46.6509684593787
+            ],
+            "saved_pct": 36.35783394286716,
+            "skipped": 5377917,
+            "used": 9413715,
+            "vs_simple": -23.915557954786436,
+            "within_bar": false
+          }
+        },
+        "rejected": 492,
+        "runs": 42
+      },
+      "Dolma1.7 (no code)": {
+        "approved": 309,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              28.962157213522577,
+              44.77044194679708,
+              59.839236727304254
+            ],
+            "saved_pct": 44.29509874231593,
+            "skipped": 6551968,
+            "used": 8239664,
+            "vs_simple": -2.0676857747891297,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              23.766704232308022,
+              36.490136181640274,
+              48.890762792677066
+            ],
+            "saved_pct": 35.10757298450908,
+            "skipped": 5192983,
+            "used": 9598649,
+            "vs_simple": -18.901922456363973,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              29.562934366744066,
+              46.07833407196381,
+              62.77948776303878
+            ],
+            "saved_pct": 45.42356786593934,
+            "skipped": 6718887,
+            "used": 8072745,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              29.68120558862438,
+              46.07833407196381,
+              62.814549775820325
+            ],
+            "saved_pct": 45.58010907788944,
+            "skipped": 6742042,
+            "used": 8049590,
+            "vs_simple": 0.286829325093263,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              22.725645871081795,
+              35.04015735261362,
+              45.394255346536475
+            ],
+            "saved_pct": 34.672678444136515,
+            "skipped": 5128655,
+            "used": 9662977,
+            "vs_simple": -19.69877656237129,
+            "within_bar": false
+          }
+        },
+        "rejected": 465,
+        "runs": 42
+      },
+      "Dolma1.7 (no math, code)": {
+        "approved": 362,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              17.711740182364114,
+              38.50135067798518,
+              56.02677489296897
+            ],
+            "saved_pct": 38.86236488306361,
+            "skipped": 5748378,
+            "used": 9043254,
+            "vs_simple": -2.58539004097742,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              16.372683696289364,
+              30.541897006287144,
+              41.59173240653905
+            ],
+            "saved_pct": 31.254813532408054,
+            "skipped": 4623097,
+            "used": 10168535,
+            "vs_simple": -15.350418015498658,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              19.283520767494952,
+              40.74235486658943,
+              57.4484988908225
+            ],
+            "saved_pct": 40.403175254765664,
+            "skipped": 5976289,
+            "used": 8815343,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              19.03389314019865,
+              40.563458350736994,
+              57.88932799055821
+            ],
+            "saved_pct": 40.48647911197358,
+            "skipped": 5988611,
+            "used": 8803021,
+            "vs_simple": 0.13977901937565207,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              15.414518041124762,
+              31.791644665810274,
+              43.66200204728367
+            ],
+            "saved_pct": 30.616932600811054,
+            "skipped": 4528744,
+            "used": 10262888,
+            "vs_simple": -16.420745057792985,
+            "within_bar": false
+          }
+        },
+        "rejected": 412,
+        "runs": 42
+      },
+      "Falcon": {
+        "approved": 303,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              28.732330356978675,
+              42.59349631446504,
+              55.88123803022209
+            ],
+            "saved_pct": 45.35232488206845,
+            "skipped": 6708349,
+            "used": 8083283,
+            "vs_simple": -2.6385292285453943,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              22.956475678933884,
+              33.43335412679485,
+              42.300682390741414
+            ],
+            "saved_pct": 34.04429612635036,
+            "skipped": 5035707,
+            "used": 9755925,
+            "vs_simple": -23.877116916975027,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              31.223089997294217,
+              45.533672912720746,
+              57.2975187874368
+            ],
+            "saved_pct": 46.757152963243,
+            "skipped": 6916146,
+            "used": 7875486,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              31.223089997294217,
+              45.533672912720746,
+              58.560294042636116
+            ],
+            "saved_pct": 46.97708136600478,
+            "skipped": 6948677,
+            "used": 7842955,
+            "vs_simple": 0.4130665713836579,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              22.83999801066883,
+              33.96799127146123,
+              42.89276215408505
+            ],
+            "saved_pct": 34.5477632218,
+            "skipped": 5110178,
+            "used": 9681454,
+            "vs_simple": -22.931511782256987,
+            "within_bar": false
+          }
+        },
+        "rejected": 471,
+        "runs": 42
+      },
+      "Falcon+CC": {
+        "approved": 299,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 38,
+            "no_savings": 2,
+            "quartiles": [
+              30.19199119319106,
+              50.79799063009662,
+              60.408112602353235
+            ],
+            "saved_pct": 45.679800579138266,
+            "skipped": 6756788,
+            "used": 8034844,
+            "vs_simple": -2.9656740249787816,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              25.393599362333845,
+              39.60399173970225,
+              49.97457960751667
+            ],
+            "saved_pct": 35.83604567771832,
+            "skipped": 5300736,
+            "used": 9490896,
+            "vs_simple": -21.624826037814195,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 38,
+            "no_savings": 2,
+            "quartiles": [
+              32.18004768350937,
+              52.402515943292606,
+              63.57415733436311
+            ],
+            "saved_pct": 47.24436086565702,
+            "skipped": 6988212,
+            "used": 7803420,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 38,
+            "no_savings": 2,
+            "quartiles": [
+              32.18004768350937,
+              52.851416465086686,
+              62.525721299718654
+            ],
+            "saved_pct": 47.308606650030235,
+            "skipped": 6997715,
+            "used": 7793917,
+            "vs_simple": 0.12177993751457672,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 38,
+            "no_savings": 2,
+            "quartiles": [
+              24.072745995844137,
+              37.994368811440175,
+              47.29837245007985
+            ],
+            "saved_pct": 34.59173402907806,
+            "skipped": 5116682,
+            "used": 9674950,
+            "vs_simple": -23.983458534847536,
+            "within_bar": false
+          }
+        },
+        "rejected": 475,
+        "runs": 42
+      },
+      "Falcon+CC (QC 10%)": {
+        "approved": 344,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              23.942280611671716,
+              37.618760841715556,
+              52.84637557235064
+            ],
+            "saved_pct": 41.07967261489469,
+            "skipped": 6076354,
+            "used": 8715278,
+            "vs_simple": -3.163728813639577,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 36,
+            "no_savings": 6,
+            "quartiles": [
+              19.974976747877307,
+              28.84076940387968,
+              42.45101063038394
+            ],
+            "saved_pct": 32.05634104472041,
+            "skipped": 4741656,
+            "used": 10049976,
+            "vs_simple": -18.962699600355393,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              26.24177465233117,
+              39.841963798630644,
+              55.57177807757055
+            ],
+            "saved_pct": 42.886586145463866,
+            "skipped": 6343626,
+            "used": 8448006,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              26.240678398407642,
+              39.841963798630644,
+              55.57177807757055
+            ],
+            "saved_pct": 42.9784556565496,
+            "skipped": 6357215,
+            "used": 8434417,
+            "vs_simple": 0.16085452590824945,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              18.956207131167133,
+              28.689116734573783,
+              38.39309685368051
+            ],
+            "saved_pct": 30.941670263294817,
+            "skipped": 4576778,
+            "used": 10214854,
+            "vs_simple": -20.914379085431523,
+            "within_bar": false
+          }
+        },
+        "rejected": 430,
+        "runs": 42
+      },
+      "Falcon+CC (QC 20%)": {
+        "approved": 405,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              15.924527083302497,
+              30.430390411643955,
+              52.75541770342345
+            ],
+            "saved_pct": 35.121188791067816,
+            "skipped": 5194997,
+            "used": 9596635,
+            "vs_simple": -2.703482793970613,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 34,
+            "no_savings": 5,
+            "quartiles": [
+              12.971769641566887,
+              24.99503149431433,
+              41.557972883481796
+            ],
+            "saved_pct": 28.522985158094794,
+            "skipped": 4219015,
+            "used": 10572617,
+            "vs_simple": -13.14847216203816,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              15.227153916677832,
+              32.83678335051977,
+              54.596056515155105
+            ],
+            "saved_pct": 36.82900575135996,
+            "skipped": 5447611,
+            "used": 9344021,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              15.079333237329596,
+              32.83678335051977,
+              54.596056515155105
+            ],
+            "saved_pct": 36.74934584635421,
+            "skipped": 5435828,
+            "used": 9355804,
+            "vs_simple": -0.12610202823817307,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 34,
+            "no_savings": 4,
+            "quartiles": [
+              13.560250822897704,
+              23.500776589384472,
+              37.96386581734406
+            ],
+            "saved_pct": 26.52179962292194,
+            "skipped": 3923007,
+            "used": 10868625,
+            "vs_simple": -16.316358878046188,
+            "within_bar": false
+          }
+        },
+        "rejected": 369,
+        "runs": 42
+      },
+      "Falcon+CC (QC Orig 10%)": {
+        "approved": 374,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              20.079058599773553,
+              41.06587472340217,
+              53.99159895656834
+            ],
+            "saved_pct": 38.30805147126429,
+            "skipped": 5666386,
+            "used": 9125246,
+            "vs_simple": -2.365952734342436,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 34,
+            "no_savings": 5,
+            "quartiles": [
+              11.883352116154011,
+              30.451089797644663,
+              43.864589862710176
+            ],
+            "saved_pct": 29.265776758102145,
+            "skipped": 4328886,
+            "used": 10462746,
+            "vs_simple": -17.369872823968848,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              20.225216527831407,
+              42.37700936616582,
+              57.13920661852396
+            ],
+            "saved_pct": 39.733918474986396,
+            "skipped": 5877295,
+            "used": 8914337,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              20.844826318015482,
+              43.760356580782116,
+              57.13920661852396
+            ],
+            "saved_pct": 39.87268612415452,
+            "skipped": 5897821,
+            "used": 8893811,
+            "vs_simple": 0.23025829066143366,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 35,
+            "no_savings": 4,
+            "quartiles": [
+              17.99027639762455,
+              30.276076816044817,
+              41.52714183262537
+            ],
+            "saved_pct": 29.201774354581023,
+            "skipped": 4319419,
+            "used": 10472213,
+            "vs_simple": -17.476072533492946,
+            "within_bar": false
+          }
+        },
+        "rejected": 400,
+        "runs": 42
+      },
+      "Falcon+CC (QC Tulu 10%)": {
+        "approved": 370,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              19.73858209213904,
+              44.28544721064167,
+              58.92273538050556
+            ],
+            "saved_pct": 38.62669785186651,
+            "skipped": 5713519,
+            "used": 9078113,
+            "vs_simple": -2.703275399511673,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 33,
+            "no_savings": 6,
+            "quartiles": [
+              12.231429001403583,
+              34.2880172609306,
+              47.594175606119116
+            ],
+            "saved_pct": 29.86135674548961,
+            "skipped": 4416982,
+            "used": 10374650,
+            "vs_simple": -17.37136738918581,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              21.212315904810723,
+              45.533672912720746,
+              62.52601175878607
+            ],
+            "saved_pct": 40.2421179758934,
+            "skipped": 5952466,
+            "used": 8839166,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 5,
+            "quartiles": [
+              21.321000295565927,
+              45.533672912720746,
+              62.52601175878607
+            ],
+            "saved_pct": 40.34191088583058,
+            "skipped": 5967227,
+            "used": 8824405,
+            "vs_simple": 0.16699539300427668,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 5,
+            "quartiles": [
+              16.58742674203373,
+              31.966310481851913,
+              46.05938219521331
+            ],
+            "saved_pct": 29.37236405016025,
+            "skipped": 4344652,
+            "used": 10446980,
+            "vs_simple": -18.18965725951973,
+            "within_bar": false
+          }
+        },
+        "rejected": 404,
+        "runs": 42
+      },
+      "FineWeb-Edu": {
+        "approved": 295,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              28.38525535441738,
+              48.84392276045611,
+              59.30073616397884
+            ],
+            "saved_pct": 46.26698392712852,
+            "skipped": 6843642,
+            "used": 7947990,
+            "vs_simple": -3.0490392428297763,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 36,
+            "no_savings": 4,
+            "quartiles": [
+              22.13845646639269,
+              38.02672677169285,
+              48.35038892260164
+            ],
+            "saved_pct": 35.90144752113898,
+            "skipped": 5310410,
+            "used": 9481222,
+            "vs_simple": -22.92803815153026,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              29.67218723976599,
+              51.087336653343165,
+              63.74714207780904
+            ],
+            "saved_pct": 47.85684906168569,
+            "skipped": 7078809,
+            "used": 7712823,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              29.995461912905505,
+              51.30285310210284,
+              63.74714207780904
+            ],
+            "saved_pct": 47.95128759287684,
+            "skipped": 7092778,
+            "used": 7698854,
+            "vs_simple": 0.18111397085087688,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 37,
+            "no_savings": 3,
+            "quartiles": [
+              22.17962863160634,
+              37.2510159798459,
+              43.087352813176174
+            ],
+            "saved_pct": 34.29428206434557,
+            "skipped": 5072684,
+            "used": 9718948,
+            "vs_simple": -26.010255907597003,
+            "within_bar": false
+          }
+        },
+        "rejected": 479,
+        "runs": 42
+      },
+      "FineWeb-Pro": {
+        "approved": 335,
+        "decisions": 774,
+        "full": 14791632,
+        "policies": {
+          "adaptive": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              24.65869666488908,
+              41.62173954472735,
+              58.3310347363969
+            ],
+            "saved_pct": 41.95466058106368,
+            "skipped": 6205779,
+            "used": 8585853,
+            "vs_simple": -3.2650027879382204,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 37,
+            "no_savings": 4,
+            "quartiles": [
+              18.56773768149064,
+              35.274584579825245,
+              46.790698957356426
+            ],
+            "saved_pct": 32.537410341198324,
+            "skipped": 4812814,
+            "used": 9978818,
+            "vs_simple": -20.018671247961972,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              27.88937465904145,
+              44.41190188418081,
+              61.470458432173004
+            ],
+            "saved_pct": 43.78992122032241,
+            "skipped": 6477244,
+            "used": 8314388,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              27.88937465904145,
+              44.0941939948946,
+              61.470458432173004
+            ],
+            "saved_pct": 43.898922039163764,
+            "skipped": 6493367,
+            "used": 8298265,
+            "vs_simple": 0.19391685834243555,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 38,
+            "no_savings": 4,
+            "quartiles": [
+              20.485325757157835,
+              32.410333007676684,
+              46.24928743494971
+            ],
+            "saved_pct": 31.769543752846207,
+            "skipped": 4699234,
+            "used": 10092398,
+            "vs_simple": -21.38473691629499,
+            "within_bar": false
+          }
+        },
+        "rejected": 439,
+        "runs": 42
+      }
+    },
+    "by_params": {
+      "10M": {
+        "approved": 198,
+        "decisions": 720,
+        "full": 14356584,
+        "policies": {
+          "adaptive": {
+            "above_ten": 69,
+            "no_savings": 1,
+            "quartiles": [
+              41.06781947571929,
+              55.49080477640085,
+              63.42071345105494
+            ],
+            "saved_pct": 50.349414596118415,
+            "skipped": 7228456,
+            "used": 7128128,
+            "vs_simple": -6.944196476125986,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 69,
+            "no_savings": 2,
+            "quartiles": [
+              34.02959924171377,
+              45.37279898895169,
+              51.04439886257065
+            ],
+            "saved_pct": 40.61182660164842,
+            "skipped": 5830471,
+            "used": 8526113,
+            "vs_simple": -27.9183403903033,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 69,
+            "no_savings": 1,
+            "quartiles": [
+              44.70578795067127,
+              58.43217300159982,
+              67.05868192600691
+            ],
+            "saved_pct": 53.57337093559303,
+            "skipped": 7691306,
+            "used": 6665278,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 69,
+            "no_savings": 1,
+            "quartiles": [
+              44.70578795067127,
+              58.97230148898931,
+              67.05868192600691
+            ],
+            "saved_pct": 53.63956356191696,
+            "skipped": 7700809,
+            "used": 6655775,
+            "vs_simple": 0.14257469830966096,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 69,
+            "no_savings": 1,
+            "quartiles": [
+              33.22730532555656,
+              44.5410412393366,
+              50.361840950465655
+            ],
+            "saved_pct": 39.601231044933805,
+            "skipped": 5685384,
+            "used": 8671200,
+            "vs_simple": -30.09509880908192,
+            "within_bar": false
+          }
+        },
+        "rejected": 522,
+        "runs": 72
+      },
+      "14M": {
+        "approved": 252,
+        "decisions": 1008,
+        "full": 19577160,
+        "policies": {
+          "adaptive": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              46.50852319744029,
+              57.436604696493255,
+              63.02568911936154
+            ],
+            "saved_pct": 54.62630943405479,
+            "skipped": 10694280,
+            "used": 8882880,
+            "vs_simple": -5.693522718822042,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              37.43255916588515,
+              45.75090564719295,
+              54.064562990750446
+            ],
+            "saved_pct": 43.92657055466677,
+            "skipped": 8599575,
+            "used": 10977585,
+            "vs_simple": -30.617505763367305,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              49.1763667457384,
+              60.10444824479138,
+              65.56848899431786
+            ],
+            "saved_pct": 57.070509716424645,
+            "skipped": 11172785,
+            "used": 8404375,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              49.1763667457384,
+              60.10444824479138,
+              65.56848899431786
+            ],
+            "saved_pct": 57.08911813562335,
+            "skipped": 11176428,
+            "used": 8400732,
+            "vs_simple": 0.0433464713318954,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              34.58321840348651,
+              41.893308324598664,
+              48.01162170611059
+            ],
+            "saved_pct": 41.1715795345188,
+            "skipped": 8060226,
+            "used": 11516934,
+            "vs_simple": -37.03498475496394,
+            "within_bar": false
+          }
+        },
+        "rejected": 756,
+        "runs": 72
+      },
+      "150M": {
+        "approved": 956,
+        "decisions": 2088,
+        "full": 39154320,
+        "policies": {
+          "adaptive": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              25.22788290027767,
+              38.86293006748681,
+              61.90254868428312
+            ],
+            "saved_pct": 41.41067447985305,
+            "skipped": 16214068,
+            "used": 22940252,
+            "vs_simple": -1.5938635500456266,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 64,
+            "no_savings": 0,
+            "quartiles": [
+              18.19638292786084,
+              29.114212684577335,
+              46.72178702120226
+            ],
+            "saved_pct": 30.832191696854906,
+            "skipped": 12072135,
+            "used": 27082185,
+            "vs_simple": -19.93694783854565,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 71,
+            "no_savings": 0,
+            "quartiles": [
+              26.139184641694712,
+              40.31334473437414,
+              62.95884592045016
+            ],
+            "saved_pct": 42.32985785476545,
+            "skipped": 16573968,
+            "used": 22580352,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 71,
+            "no_savings": 0,
+            "quartiles": [
+              26.12608263915706,
+              40.42110295875398,
+              63.22824148139976
+            ],
+            "saved_pct": 42.53971209307173,
+            "skipped": 16656135,
+            "used": 22498185,
+            "vs_simple": 0.363887152866349,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              20.16876298707269,
+              29.094996414188778,
+              44.57797760247145
+            ],
+            "saved_pct": 31.972666106830616,
+            "skipped": 12518680,
+            "used": 26635640,
+            "vs_simple": -17.959365735308296,
+            "within_bar": false
+          }
+        },
+        "rejected": 1132,
+        "runs": 72
+      },
+      "16M": {
+        "approved": 261,
+        "decisions": 1296,
+        "full": 24797736,
+        "policies": {
+          "adaptive": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              53.97212068069439,
+              62.59955344310464,
+              70.28756173547455
+            ],
+            "saved_pct": 59.8211385103866,
+            "skipped": 14834288,
+            "used": 9963448,
+            "vs_simple": -5.0209964034324095,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              42.68625168039534,
+              49.253367323533084,
+              54.17623608864939
+            ],
+            "saved_pct": 47.14465465718322,
+            "skipped": 11690807,
+            "used": 13106929,
+            "vs_simple": -38.155259441213914,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              56.0783129556666,
+              64.70574571807684,
+              69.92085083896367
+            ],
+            "saved_pct": 61.74206790490874,
+            "skipped": 15310635,
+            "used": 9487101,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              56.0783129556666,
+              64.70574571807684,
+              69.92085083896367
+            ],
+            "saved_pct": 61.76940507794744,
+            "skipped": 15317414,
+            "used": 9480322,
+            "vs_simple": 0.07145491546890481,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              40.09067601977858,
+              45.74246616707267,
+              49.614198651038144
+            ],
+            "saved_pct": 45.16615145834281,
+            "skipped": 11200183,
+            "used": 13597553,
+            "vs_simple": -43.32674438693127,
+            "within_bar": false
+          }
+        },
+        "rejected": 1035,
+        "runs": 72
+      },
+      "1B": {
+        "approved": 1238,
+        "decisions": 1800,
+        "full": 33933744,
+        "policies": {
+          "adaptive": {
+            "above_ten": 65,
+            "no_savings": 0,
+            "quartiles": [
+              11.610389941056905,
+              19.95334201849345,
+              29.984171507865444
+            ],
+            "saved_pct": 22.604139997048367,
+            "skipped": 7670431,
+            "used": 26263313,
+            "vs_simple": -1.5688709410448975,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 57,
+            "no_savings": 0,
+            "quartiles": [
+              10.670016252848487,
+              16.72887023606944,
+              24.815086717221654
+            ],
+            "saved_pct": 18.758160019124325,
+            "skipped": 6365346,
+            "used": 27568398,
+            "vs_simple": -6.616063956339402,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 65,
+            "no_savings": 0,
+            "quartiles": [
+              12.881602454477168,
+              20.906976842873572,
+              31.523312016498974
+            ],
+            "saved_pct": 23.799625529089862,
+            "skipped": 8076104,
+            "used": 25857640,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 65,
+            "no_savings": 0,
+            "quartiles": [
+              12.609324806599586,
+              21.269907617620973,
+              31.523312016498974
+            ],
+            "saved_pct": 23.832298021697817,
+            "skipped": 8087191,
+            "used": 25846553,
+            "vs_simple": 0.042877076175551476,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 55,
+            "no_savings": 0,
+            "quartiles": [
+              10.653466354906193,
+              16.74351053040301,
+              25.269307153375124
+            ],
+            "saved_pct": 18.303933689132567,
+            "skipped": 6211210,
+            "used": 27722534,
+            "vs_simple": -7.212158572862792,
+            "within_bar": false
+          }
+        },
+        "rejected": 562,
+        "runs": 72
+      },
+      "20M": {
+        "approved": 176,
+        "decisions": 792,
+        "full": 15661728,
+        "policies": {
+          "adaptive": {
+            "above_ten": 70,
+            "no_savings": 1,
+            "quartiles": [
+              49.676242621503846,
+              58.13565399680035,
+              64.96570493370845
+            ],
+            "saved_pct": 55.03855640961201,
+            "skipped": 8619989,
+            "used": 7041739,
+            "vs_simple": -7.871908007986073,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 70,
+            "no_savings": 1,
+            "quartiles": [
+              40.935023261801,
+              46.790698957356426,
+              52.638559423328005
+            ],
+            "saved_pct": 44.91210037615262,
+            "skipped": 7034011,
+            "used": 8627717,
+            "vs_simple": -32.16739423925503,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 70,
+            "no_savings": 1,
+            "quartiles": [
+              52.09195307184494,
+              61.470458432173004,
+              68.30050936908111
+            ],
+            "saved_pct": 58.31959921663816,
+            "skipped": 9133857,
+            "used": 6527871,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 70,
+            "no_savings": 1,
+            "quartiles": [
+              52.49604641326934,
+              61.470458432173004,
+              68.30050936908111
+            ],
+            "saved_pct": 58.31656634568038,
+            "skipped": 9133382,
+            "used": 6528346,
+            "vs_simple": -0.007276491830188192,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 70,
+            "no_savings": 1,
+            "quartiles": [
+              36.93201669700814,
+              41.54851878413417,
+              49.33719957338041
+            ],
+            "saved_pct": 41.15275147161284,
+            "skipped": 6445232,
+            "used": 9216496,
+            "vs_simple": -41.18685862511682,
+            "within_bar": false
+          }
+        },
+        "rejected": 616,
+        "runs": 72
+      },
+      "300M": {
+        "approved": 1081,
+        "decisions": 2520,
+        "full": 46985184,
+        "policies": {
+          "adaptive": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              30.6660797582489,
+              46.2843180522609,
+              55.259343030347615
+            ],
+            "saved_pct": 43.935062593348576,
+            "skipped": 20642970,
+            "used": 26342214,
+            "vs_simple": -1.9604842274698164,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 68,
+            "no_savings": 0,
+            "quartiles": [
+              24.044243393832403,
+              35.52627143058544,
+              42.776620817319774
+            ],
+            "saved_pct": 33.97562942394777,
+            "skipped": 15963512,
+            "used": 31021672,
+            "vs_simple": -20.072849558725103,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              31.351751224385964,
+              47.436604696493255,
+              56.54697872418676
+            ],
+            "saved_pct": 45.0130726315768,
+            "skipped": 21149475,
+            "used": 25835709,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              31.351751224385964,
+              47.61620173712633,
+              56.31516522314779
+            ],
+            "saved_pct": 45.09215287951197,
+            "skipped": 21186631,
+            "used": 25798553,
+            "vs_simple": 0.14381645187286907,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              25.12692086083988,
+              34.20067057734625,
+              41.988355307920045
+            ],
+            "saved_pct": 32.82546898188161,
+            "skipped": 15423107,
+            "used": 31562077,
+            "vs_simple": -22.164547526061696,
+            "within_bar": false
+          }
+        },
+        "rejected": 1439,
+        "runs": 72
+      },
+      "4M": {
+        "approved": 256,
+        "decisions": 288,
+        "full": 6525720,
+        "policies": {
+          "adaptive": {
+            "above_ten": 17,
+            "no_savings": 55,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "saved_pct": 7.49547942602502,
+            "skipped": 489134,
+            "used": 6036586,
+            "vs_simple": 0.23088787212283135,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 9,
+            "no_savings": 63,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "saved_pct": 3.811272932335441,
+            "skipped": 248713,
+            "used": 6277007,
+            "vs_simple": -3.742647783112818,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 17,
+            "no_savings": 55,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "saved_pct": 6.545162832606977,
+            "skipped": 427119,
+            "used": 6098601,
+            "vs_simple": -0.7940592567030169,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 17,
+            "no_savings": 55,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "saved_pct": 6.638363276389425,
+            "skipped": 433201,
+            "used": 6092519,
+            "vs_simple": -0.6935395689255719,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 17,
+            "no_savings": 55,
+            "quartiles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "saved_pct": 7.281403431345501,
+            "skipped": 475164,
+            "used": 6050556,
+            "vs_simple": 0.0,
+            "within_bar": false
+          }
+        },
+        "rejected": 32,
+        "runs": 72
+      },
+      "530M": {
+        "approved": 1419,
+        "decisions": 2880,
+        "full": 53510904,
+        "policies": {
+          "adaptive": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              27.81106071390609,
+              41.51743726848643,
+              47.97270477807663
+            ],
+            "saved_pct": 39.0036187764647,
+            "skipped": 20871189,
+            "used": 32639715,
+            "vs_simple": -1.648491961072529,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 67,
+            "no_savings": 0,
+            "quartiles": [
+              22.183052635403055,
+              32.17347253187874,
+              39.5811664852457
+            ],
+            "saved_pct": 30.534294468282575,
+            "skipped": 16339177,
+            "used": 37171727,
+            "vs_simple": -15.762346366648195,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              28.649387048292063,
+              42.493477591034534,
+              48.882713698875286
+            ],
+            "saved_pct": 39.99283211511433,
+            "skipped": 21400526,
+            "used": 32110378,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              28.688810788918833,
+              42.23776148502369,
+              48.87951808850025
+            ],
+            "saved_pct": 40.058835485193825,
+            "skipped": 21435845,
+            "used": 32075059,
+            "vs_simple": 0.10999247657563771,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              21.87714862750216,
+              30.58017483688932,
+              37.370611417814956
+            ],
+            "saved_pct": 29.476667035937197,
+            "skipped": 15773231,
+            "used": 37737673,
+            "vs_simple": -17.52484819705331,
+            "within_bar": false
+          }
+        },
+        "rejected": 1461,
+        "runs": 72
+      },
+      "60M": {
+        "approved": 545,
+        "decisions": 1512,
+        "full": 28713168,
+        "policies": {
+          "adaptive": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              35.24965270289924,
+              50.3377683716405,
+              64.43495890108677
+            ],
+            "saved_pct": 48.3260189192638,
+            "skipped": 13875931,
+            "used": 14837237,
+            "vs_simple": -2.464693338368207,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              25.52219943128533,
+              36.86539917852325,
+              48.20859892576117
+            ],
+            "saved_pct": 36.31675195157845,
+            "skipped": 10427690,
+            "used": 18285478,
+            "vs_simple": -26.277951603487782,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              37.25482329222606,
+              52.15675260911649,
+              63.333199596784304
+            ],
+            "saved_pct": 49.56898869536096,
+            "skipped": 14232827,
+            "used": 14480341,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              37.25482329222606,
+              52.15675260911649,
+              63.333199596784304
+            ],
+            "saved_pct": 49.76767105601165,
+            "skipped": 14289875,
+            "used": 14423293,
+            "vs_simple": 0.3939686227002581,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              27.066856572566284,
+              37.77138071284924,
+              47.13642883293128
+            ],
+            "saved_pct": 36.663237577964225,
+            "skipped": 10527177,
+            "used": 18185991,
+            "vs_simple": -25.590902866168697,
+            "within_bar": false
+          }
+        },
+        "rejected": 967,
+        "runs": 72
+      },
+      "6M": {
+        "approved": 137,
+        "decisions": 216,
+        "full": 5220576,
+        "policies": {
+          "adaptive": {
+            "above_ten": 36,
+            "no_savings": 36,
+            "quartiles": [
+              0.0,
+              6.924753130689027,
+              30.97589231533072
+            ],
+            "saved_pct": 18.19475475503086,
+            "skipped": 949871,
+            "used": 4270705,
+            "vs_simple": -5.340524247753553,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 35,
+            "no_savings": 37,
+            "quartiles": [
+              0.0,
+              0.0,
+              31.19379930490429
+            ],
+            "saved_pct": 16.46339407758838,
+            "skipped": 859484,
+            "used": 4361092,
+            "vs_simple": -7.56999548615136,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 36,
+            "no_savings": 36,
+            "quartiles": [
+              0.0,
+              10.24507640536217,
+              40.980305621448665
+            ],
+            "saved_pct": 22.34209405245705,
+            "skipped": 1166386,
+            "used": 4054190,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 36,
+            "no_savings": 36,
+            "quartiles": [
+              0.0,
+              10.24507640536217,
+              40.980305621448665
+            ],
+            "saved_pct": 22.409442942694447,
+            "skipped": 1169902,
+            "used": 4050674,
+            "vs_simple": 0.08672509181858468,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 36,
+            "no_savings": 36,
+            "quartiles": [
+              0.0,
+              6.924753130689027,
+              27.699012522756107
+            ],
+            "saved_pct": 15.628581980225942,
+            "skipped": 815902,
+            "used": 4404674,
+            "vs_simple": -8.644982104933408,
+            "within_bar": false
+          }
+        },
+        "rejected": 79,
+        "runs": 72
+      },
+      "750M": {
+        "approved": 686,
+        "decisions": 1440,
+        "full": 27408024,
+        "policies": {
+          "adaptive": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              28.322523360312296,
+              37.12325996211913,
+              51.09813826782989
+            ],
+            "saved_pct": 38.59329661999712,
+            "skipped": 10577660,
+            "used": 16830364,
+            "vs_simple": -2.6506157836393873,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 68,
+            "no_savings": 0,
+            "quartiles": [
+              20.79586620326952,
+              29.70838029038504,
+              38.62089437750055
+            ],
+            "saved_pct": 29.810598531291422,
+            "skipped": 8170496,
+            "used": 19237528,
+            "vs_simple": -17.332227357352735,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              31.06291062792414,
+              39.028862496617776,
+              53.2882414288604
+            ],
+            "saved_pct": 40.178923515245025,
+            "skipped": 11012249,
+            "used": 16395775,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              31.139880788195455,
+              39.028862496617776,
+              53.500434763191976
+            ],
+            "saved_pct": 40.30062145304601,
+            "skipped": 11045604,
+            "used": 16362420,
+            "vs_simple": 0.20343655606398503,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 70,
+            "no_savings": 0,
+            "quartiles": [
+              23.453306958575343,
+              29.676988023653216,
+              37.42082975408953
+            ],
+            "saved_pct": 30.022769974223607,
+            "skipped": 8228648,
+            "used": 19179376,
+            "vs_simple": -16.977550618985692,
+            "within_bar": false
+          }
+        },
+        "rejected": 754,
+        "runs": 72
+      },
+      "8M": {
+        "approved": 162,
+        "decisions": 576,
+        "full": 11746296,
+        "policies": {
+          "adaptive": {
+            "above_ten": 68,
+            "no_savings": 1,
+            "quartiles": [
+              40.79457898898513,
+              50.1940015814347,
+              59.30073616397884
+            ],
+            "saved_pct": 48.4232391215069,
+            "skipped": 5687937,
+            "used": 6058359,
+            "vs_simple": -7.369434594657442,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 68,
+            "no_savings": 3,
+            "quartiles": [
+              34.65977700544921,
+              41.59173240653905,
+              51.98445535511791
+            ],
+            "saved_pct": 40.22101946009193,
+            "skipped": 4724480,
+            "used": 7021816,
+            "vs_simple": -24.44432786959623,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 67,
+            "no_savings": 1,
+            "quartiles": [
+              45.533672912720746,
+              54.64040749526489,
+              63.74714207780904
+            ],
+            "saved_pct": 51.963274210014795,
+            "skipped": 6103760,
+            "used": 5642536,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 67,
+            "no_savings": 1,
+            "quartiles": [
+              45.533672912720746,
+              54.64040749526489,
+              63.74714207780904
+            ],
+            "saved_pct": 51.99428824201263,
+            "skipped": 6107403,
+            "used": 5638893,
+            "vs_simple": 0.06456316805067974,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 68,
+            "no_savings": 1,
+            "quartiles": [
+              30.77668058084012,
+              38.09173547133496,
+              49.24268892934419
+            ],
+            "saved_pct": 39.13534104708412,
+            "skipped": 4596953,
+            "used": 7149343,
+            "vs_simple": -26.704428646977174,
+            "within_bar": false
+          }
+        },
+        "rejected": 414,
+        "runs": 72
+      },
+      "90M": {
+        "approved": 708,
+        "decisions": 1440,
+        "full": 27408024,
+        "policies": {
+          "adaptive": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              25.414601213133793,
+              36.176632069499064,
+              49.452408535544194
+            ],
+            "saved_pct": 37.72127461651377,
+            "skipped": 10338656,
+            "used": 17069368,
+            "vs_simple": -2.454441948646391,
+            "within_bar": false
+          },
+          "alphabetical": {
+            "above_ten": 69,
+            "no_savings": 0,
+            "quartiles": [
+              20.053156696009893,
+              26.737542261346537,
+              38.62089437750055
+            ],
+            "saved_pct": 28.379090736347866,
+            "skipped": 7778148,
+            "used": 19629876,
+            "vs_simple": -17.8232252712067,
+            "within_bar": false
+          },
+          "boolq_first": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              27.320203747632444,
+              38.38814501913747,
+              50.73752124560311
+            ],
+            "saved_pct": 39.21325010515169,
+            "skipped": 10747577,
+            "used": 16660447,
+            "vs_simple": 0.0,
+            "within_bar": false
+          },
+          "history": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              27.320203747632444,
+              38.69602566022271,
+              50.73752124560311
+            ],
+            "saved_pct": 39.399666316696155,
+            "skipped": 10798670,
+            "used": 16609354,
+            "vs_simple": 0.3066724440226598,
+            "within_bar": false
+          },
+          "smallest": {
+            "above_ten": 72,
+            "no_savings": 0,
+            "quartiles": [
+              18.958564834881933,
+              28.02738351367468,
+              37.67360974289864
+            ],
+            "saved_pct": 28.903349617615625,
+            "skipped": 7921837,
+            "used": 19486187,
+            "vs_simple": -16.96076941993212,
+            "within_bar": false
+          }
+        },
+        "rejected": 732,
+        "runs": 72
+      }
+    },
+    "decisions": 18576,
+    "first_failures": {
+      "adaptive": {
+        "arc_challenge": 224,
+        "arc_easy": 115,
+        "boolq": 9431,
+        "hellaswag": 0,
+        "winogrande": 731
+      },
+      "alphabetical": {
+        "arc_challenge": 320,
+        "arc_easy": 179,
+        "boolq": 9556,
+        "hellaswag": 0,
+        "winogrande": 446
+      },
+      "boolq_first": {
+        "arc_challenge": 160,
+        "arc_easy": 109,
+        "boolq": 9780,
+        "hellaswag": 0,
+        "winogrande": 452
+      },
+      "history": {
+        "arc_challenge": 149,
+        "arc_easy": 109,
+        "boolq": 9780,
+        "hellaswag": 0,
+        "winogrande": 463
+      },
+      "smallest": {
+        "arc_challenge": 320,
+        "arc_easy": 172,
+        "boolq": 9007,
+        "hellaswag": 0,
+        "winogrande": 1002
+      }
+    },
+    "full": 354999168,
+    "mixtures": 24,
+    "orders": {
+      "adaptive": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ],
+      "alphabetical": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "hellaswag",
+        "winogrande"
+      ],
+      "boolq_first": [
+        "boolq",
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "history": [
+        "boolq",
+        "winogrande",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "smallest": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ]
+    },
+    "outcomes_digest": "efb495a88d32e906a9bca703ec9524758cdd6db7e74098ccd6d5876ca31f5a28",
+    "policies": {
+      "adaptive": {
+        "above_ten": 890,
+        "no_savings": 94,
+        "quartiles": [
+          23.383166914915133,
+          44.26446617309997,
+          58.17319976307514
+        ],
+        "saved_pct": 41.885974222902966,
+        "skipped": 148694860,
+        "used": 206304308,
+        "vs_simple": -2.7408853182974147,
+        "within_bar": false
+      },
+      "alphabetical": {
+        "above_ten": 855,
+        "no_savings": 106,
+        "quartiles": [
+          17.455834795838996,
+          34.65977700544921,
+          46.790698957356426
+        ],
+        "saved_pct": 32.70544143923176,
+        "skipped": 116104045,
+        "used": 238895123,
+        "vs_simple": -18.97132286371623,
+        "within_bar": false
+      },
+      "boolq_first": {
+        "above_ten": 890,
+        "no_savings": 94,
+        "quartiles": [
+          24.996437174748532,
+          45.81381768470964,
+          61.470458432173004
+        ],
+        "saved_pct": 43.43631982821999,
+        "skipped": 154198574,
+        "used": 200800594,
+        "vs_simple": 0.0,
+        "within_bar": false
+      },
+      "history": {
+        "above_ten": 890,
+        "no_savings": 94,
+        "quartiles": [
+          25.14148267406347,
+          45.9871094683805,
+          61.470458432173004
+        ],
+        "saved_pct": 43.532071038543954,
+        "skipped": 154538490,
+        "used": 200460678,
+        "vs_simple": 0.16928037573434862,
+        "within_bar": false
+      },
+      "smallest": {
+        "above_ten": 879,
+        "no_savings": 94,
+        "quartiles": [
+          18.750395246546386,
+          33.665403630971774,
+          44.318420036409776
+        ],
+        "saved_pct": 32.07977490245836,
+        "skipped": 113882934,
+        "used": 241116234,
+        "vs_simple": -20.077450567701007,
+        "within_bar": false
+      }
+    },
+    "rejected": 10501,
+    "retrospective": {
+      "order": [
+        "boolq",
+        "winogrande",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "orders": 120,
+      "saved_pct": 43.532071038543954,
+      "tied": 1,
+      "used": 200460678
+    },
+    "runs": 1008,
+    "size_groups": 14,
+    "wrong_decisions": 0
+  },
+  "stats": {
+    "baseline_tracks": 42,
+    "complete_steps": 20400,
+    "rows": 1410750,
+    "score_rows": 106875,
+    "tracks": 1050,
+    "zero_steps": 975
+  },
+  "without_boolq": {
+    "approved": 16806,
+    "decisions": 18576,
+    "first_failures": {
+      "adaptive": {
+        "arc_challenge": 359,
+        "arc_easy": 255,
+        "hellaswag": 0,
+        "winogrande": 1156
+      },
+      "alphabetical": {
+        "arc_challenge": 374,
+        "arc_easy": 265,
+        "hellaswag": 0,
+        "winogrande": 1131
+      },
+      "history": {
+        "arc_challenge": 347,
+        "arc_easy": 253,
+        "hellaswag": 0,
+        "winogrande": 1170
+      },
+      "smallest": {
+        "arc_challenge": 374,
+        "arc_easy": 253,
+        "hellaswag": 0,
+        "winogrande": 1143
+      }
+    },
+    "full": 290959488,
+    "mixtures": 24,
+    "orders": {
+      "adaptive": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "alphabetical": [
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag",
+        "winogrande"
+      ],
+      "history": [
+        "winogrande",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "smallest": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "hellaswag"
+      ]
+    },
+    "outcomes_digest": "6b914fea4995276b339b6bf8fb11550a138dd66833d8941a540b6f5b61fd3fa5",
+    "policies": {
+      "adaptive": {
+        "above_ten": 237,
+        "no_savings": 374,
+        "quartiles": [
+          0.0,
+          4.399131368165987,
+          9.28705511057264
+        ],
+        "saved_pct": 7.736986394477019,
+        "skipped": 22511496,
+        "used": 268447992,
+        "vs_simple": 0.24484916770881604,
+        "within_bar": false
+      },
+      "alphabetical": {
+        "above_ten": 66,
+        "no_savings": 661,
+        "quartiles": [
+          0.0,
+          0.0,
+          3.786407309806636
+        ],
+        "saved_pct": 2.789073852095858,
+        "skipped": 8115075,
+        "used": 282844413,
+        "vs_simple": -5.104854279878035,
+        "within_bar": false
+      },
+      "history": {
+        "above_ten": 245,
+        "no_savings": 374,
+        "quartiles": [
+          0.0,
+          4.506068968611876,
+          9.638036460409754
+        ],
+        "saved_pct": 7.8189483203929715,
+        "skipped": 22749972,
+        "used": 268209516,
+        "vs_simple": 0.3334667400461844,
+        "within_bar": false
+      },
+      "smallest": {
+        "above_ten": 237,
+        "no_savings": 374,
+        "quartiles": [
+          0.0,
+          4.399131368165987,
+          9.28705511057264
+        ],
+        "saved_pct": 7.510526688856423,
+        "skipped": 21852590,
+        "used": 269106898,
+        "vs_simple": 0.0,
+        "within_bar": false
+      }
+    },
+    "rejected": 1770,
+    "retrospective": {
+      "order": [
+        "winogrande",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "orders": 24,
+      "saved_pct": 7.8189483203929715,
+      "tied": 1,
+      "used": 268209516
+    },
+    "runs": 1008,
+    "size_groups": 14,
+    "wrong_decisions": 0
+  },
+  "zero": {
+    "approved": 1276,
+    "decisions": 18576,
+    "first_failures": {
+      "adaptive": {
+        "arc_challenge": 3537,
+        "arc_easy": 171,
+        "boolq": 7260,
+        "hellaswag": 45,
+        "winogrande": 6287
+      },
+      "alphabetical": {
+        "arc_challenge": 5113,
+        "arc_easy": 723,
+        "boolq": 9703,
+        "hellaswag": 93,
+        "winogrande": 1668
+      },
+      "boolq_first": {
+        "arc_challenge": 1434,
+        "arc_easy": 104,
+        "boolq": 13878,
+        "hellaswag": 45,
+        "winogrande": 1839
+      },
+      "history": {
+        "arc_challenge": 5113,
+        "arc_easy": 358,
+        "boolq": 5643,
+        "hellaswag": 45,
+        "winogrande": 6141
+      },
+      "smallest": {
+        "arc_challenge": 5113,
+        "arc_easy": 358,
+        "boolq": 5643,
+        "hellaswag": 45,
+        "winogrande": 6141
+      }
+    },
+    "full": 354999168,
+    "mixtures": 24,
+    "orders": {
+      "adaptive": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ],
+      "alphabetical": [
+        "arc_challenge",
+        "arc_easy",
+        "boolq",
+        "hellaswag",
+        "winogrande"
+      ],
+      "boolq_first": [
+        "boolq",
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "history": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ],
+      "smallest": [
+        "arc_challenge",
+        "winogrande",
+        "arc_easy",
+        "boolq",
+        "hellaswag"
+      ]
+    },
+    "outcomes_digest": "1ba24271f0ee7bfefffdc9386f485e6032a596477298c308f3464ae9800d24b8",
+    "policies": {
+      "adaptive": {
+        "above_ten": 1007,
+        "no_savings": 1,
+        "quartiles": [
+          69.11588439144019,
+          74.48363004936073,
+          79.64886633199094
+        ],
+        "saved_pct": 74.39946281789595,
+        "skipped": 264117474,
+        "used": 90881694,
+        "vs_simple": 13.69945152123817,
+        "within_bar": true
+      },
+      "alphabetical": {
+        "above_ten": 1000,
+        "no_savings": 2,
+        "quartiles": [
+          52.0826437542524,
+          60.238751659715135,
+          70.15087990290726
+        ],
+        "saved_pct": 58.33269727550461,
+        "skipped": 207080590,
+        "used": 147918578,
+        "vs_simple": -40.46232909785454,
+        "within_bar": false
+      },
+      "boolq_first": {
+        "above_ten": 1007,
+        "no_savings": 1,
+        "quartiles": [
+          63.74714207780904,
+          70.24747282228853,
+          74.31678803258491
+        ],
+        "saved_pct": 70.33560315273752,
+        "skipped": 249690806,
+        "used": 105308362,
+        "vs_simple": 0.0,
+        "within_bar": false
+      },
+      "history": {
+        "above_ten": 1007,
+        "no_savings": 1,
+        "quartiles": [
+          61.732958202313306,
+          70.15087990290726,
+          76.88695441145296
+        ],
+        "saved_pct": 68.86315434970258,
+        "skipped": 244463625,
+        "used": 110535543,
+        "vs_simple": -4.963690347780747,
+        "within_bar": false
+      },
+      "smallest": {
+        "above_ten": 1007,
+        "no_savings": 1,
+        "quartiles": [
+          61.732958202313306,
+          70.15087990290726,
+          76.88695441145296
+        ],
+        "saved_pct": 68.86315434970258,
+        "skipped": 244463625,
+        "used": 110535543,
+        "vs_simple": -4.963690347780747,
+        "within_bar": false
+      }
+    },
+    "rejected": 17300,
+    "retrospective": {
+      "order": [
+        "winogrande",
+        "boolq",
+        "arc_challenge",
+        "arc_easy",
+        "hellaswag"
+      ],
+      "orders": 120,
+      "saved_pct": 73.44757777009777,
+      "tied": 1,
+      "used": 94260878
+    },
+    "runs": 1008,
+    "size_groups": 14,
+    "wrong_decisions": 0
+  }
+}

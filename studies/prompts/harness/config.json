@@ -1,0 +1,5 @@
+{
+    "jobs": 12, "width": 16, "processes": 3,
+    "limit": 32, "threads": 2,
+    "seed": 250932, "arms": ["full","manual","auto"]
+}

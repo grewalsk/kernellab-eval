@@ -1,0 +1,32 @@
+{
+  "high_school_geography": {
+    "count": 100,
+    "sha256": "b44ccc7cda13b09b35f2ec40b02add736023946aa262e0b10cfd9661d71b2831",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/high_school_geography/data-00000-of-00001.arrow"
+  },
+  "high_school_world_history": {
+    "count": 99,
+    "sha256": "556191a5f9db0f8bf84732f5d2f343fc76a69c55182682b42a5aaf2606feef51",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/high_school_world_history/data-00000-of-00001.arrow"
+  },
+  "philosophy": {
+    "count": 89,
+    "sha256": "9a6616181dc0bbdc158201c5b83a03031eaa3ca798cba9984ac0f32ffe4cce0f",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/philosophy/data-00000-of-00001.arrow"
+  },
+  "prehistory": {
+    "count": 100,
+    "sha256": "a7946932d0648e8bc7f89b566955a925fbd70f7bc190139ecec4b314c9f069f4",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/prehistory/data-00000-of-00001.arrow"
+  },
+  "sociology": {
+    "count": 98,
+    "sha256": "871b96e56fcc750c19a91e4432edef68a031afc5ee3f6b0a3294adc1dcc0d86c",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/sociology/data-00000-of-00001.arrow"
+  },
+  "world_religions": {
+    "count": 99,
+    "sha256": "d69a5c9641db389d693d329187cfa1e2e8e2fa0082f9764b26f1293eb946c7f1",
+    "url": "https://huggingface.co/datasets/fxmarty/mmlu-redux-2.0-ok/resolve/8dd06e599d20d57e83b590d497c95869a2d18781/world_religions/data-00000-of-00001.arrow"
+  }
+}

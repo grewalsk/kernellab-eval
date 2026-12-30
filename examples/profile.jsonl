@@ -1,0 +1,11 @@
+{"id": "C4/10M/default/2500", "tasks": {"arc_challenge": [237, 1172], "arc_easy": [710, 2376], "boolq": [1671, 3270], "hellaswag": [2594, 10042], "winogrande": [658, 1267]}}
+{"id": "C4/10M/default/3750", "tasks": {"arc_challenge": [240, 1172], "arc_easy": [731, 2376], "boolq": [1949, 3270], "hellaswag": [2655, 10042], "winogrande": [648, 1267]}}
+{"id": "C4/10M/default/5000", "tasks": {"arc_challenge": [242, 1172], "arc_easy": [713, 2376], "boolq": [1921, 3270], "hellaswag": [2649, 10042], "winogrande": [653, 1267]}}
+{"id": "C4/10M/default/7500", "tasks": {"arc_challenge": [250, 1172], "arc_easy": [734, 2376], "boolq": [2034, 3270], "hellaswag": [2664, 10042], "winogrande": [642, 1267]}}
+{"id": "C4/10M/default/8750", "tasks": {"arc_challenge": [251, 1172], "arc_easy": [729, 2376], "boolq": [2003, 3270], "hellaswag": [2673, 10042], "winogrande": [637, 1267]}}
+{"id": "C4/10M/default/10000", "tasks": {"arc_challenge": [245, 1172], "arc_easy": [733, 2376], "boolq": [2033, 3270], "hellaswag": [2641, 10042], "winogrande": [648, 1267]}}
+{"id": "C4/10M/default/11250", "tasks": {"arc_challenge": [243, 1172], "arc_easy": [796, 2376], "boolq": [1912, 3270], "hellaswag": [2655, 10042], "winogrande": [634, 1267]}}
+{"id": "C4/10M/default/12500", "tasks": {"arc_challenge": [241, 1172], "arc_easy": [761, 2376], "boolq": [1441, 3270], "hellaswag": [2637, 10042], "winogrande": [649, 1267]}}
+{"id": "C4/10M/default/13750", "tasks": {"arc_challenge": [235, 1172], "arc_easy": [745, 2376], "boolq": [1856, 3270], "hellaswag": [2655, 10042], "winogrande": [645, 1267]}}
+{"id": "C4/10M/default/15000", "tasks": {"arc_challenge": [243, 1172], "arc_easy": [767, 2376], "boolq": [1882, 3270], "hellaswag": [2666, 10042], "winogrande": [638, 1267]}}
+{"id": "C4/10M/default/15117", "tasks": {"arc_challenge": [244, 1172], "arc_easy": [768, 2376], "boolq": [1759, 3270], "hellaswag": [2663, 10042], "winogrande": [639, 1267]}}
