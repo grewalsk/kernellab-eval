@@ -1,0 +1,15 @@
+{
+  "health": {
+    "clients": 8,
+    "plan": "compiled-b4-indexed-kv128-gpu5-5d29dd",
+    "quarantined": false,
+    "release": "3b3562c0610c4613859e8fa4981e5d7f",
+    "shadow": true,
+    "status": "ready",
+    "window_ms": 5.0
+  },
+  "matched": true,
+  "peak": 1242140928,
+  "ready_ns": 324554294917,
+  "tokens": 2
+}

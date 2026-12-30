@@ -12,6 +12,8 @@ A second deployment could combine independent requests. It served 96 full groups
 
 Deadline counts change sharply near the center of the response time distribution. Use the Client load panel in the [offline explorer](explorer.html) to recompute results for a different deadline. Each deployment ran in one process. The three passes reuse the same reviews. Compare each plan against its own controls, and avoid attributing the difference between the experiments to a single setting.
 
+A [follow-up with automated client selection](queued.md) used **256 additional reviews**. The `--clients 8` search tried each eligible batch width in the request queue before choosing a configuration. Compared with serial MLX-LM, it used 18.6% less wall time and request p95 went from 612.5 to 448.4 ms. Versus the original array plan, it used 24.9% less wall time. All three configurations passed 201 labels. At one client the plan used 19.3% more time than serial.
+
 ## Measurements
 
 Each row covers **384 requests** from the same 128 reviews, repeated three times. Every configuration returned the same answers. Of the 384 replies per row, 309 passed the label check and 75 were wrong. The number of passing answers delivered in time can be lower. Wall time includes late and incorrect requests. A client deadline applies to that individual HTTP response, even if the server combined its work with other requests.

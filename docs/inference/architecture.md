@@ -65,6 +65,12 @@ Kernel generation specializes packaged templates with bounded parameters. The lo
 
 The results are empirical and limited to the tested calls. Use fresh inputs, task-specific labels and shadow comparisons where appropriate. A correct replay does not establish task accuracy on unlabeled inputs. Running only token checks can conceal score drift that eventually changes an answer.
 
+## Serving independent clients
+
+A group supplied in one call can share a prompt prefix. Independent callers cannot. The [client search](../../kernellab_traffic.py) first screens complete calls and checks the fastest eligible configuration per fresh-cache batch width through `Dispatch`. Workers put one prompt into the queue and wait for a response before sending the next. The foreground thread owns the model. A failed join disqualifies the trial even when the server could recover by retrying single requests.
+
+Both arms use the same shuffled per-client schedules. Order reverses between passes. The rank uses the sum of elapsed time from first submission to last reply across passes. The p95 calculation counts the latency of each request, including its time in the queue. Before a plan qualifies, a separate runner must reproduce the answers and scores from each distinct ordered group, including warmups. If supplied, the final audit checks a fixed choice. New client activations also bind the tuner source, client count and window to the release. Changing the model or GPU repeats the client search. The default single-plan and paired-profile flows do not use this additional step.
+
 ## Saved deployment and lifecycle
 
 ```text
@@ -102,5 +108,7 @@ KERNELLAB_TEST_ASSETS="$PWD/assets" python -m unittest tests.test_accelerator te
 The [checkpoint test](../../tests/test_accelerator.py) starts with Qwen and generates a reference answer. It swaps a model symlink to SmolLM2, requires a new release, checks the independent answer on the new checkpoint, refuses an invalid quality update, verifies stale rollback rejection, then retunes and rolls back a compatible release. All test state lives in a temporary directory. No assets are fetched. This exercises a model change on one physical device. The [unit tests](../../tests/test_deployment.py) separately simulate a change in device identity.
 
 The [launcher test](../../tests/test_start_live.py) opens a fresh deployment through `python -m kernellab_start` and talks to the local HTTP server. It replaces the workload file, waits for the idle poll to activate a new release and sends a prompt. An impossible answer check must then make health and generation return HTTP 503. Restoring the last valid workload must restore the same answer and release. The process exits at the end of the test.
+
+On Apple silicon the launcher suite also runs a two-client server. It swaps the checkpoint from Qwen to SmolLM2 while the server is idle. The test requires the deployment ID and model hash to change while the workload, client count and queue window remain fixed. It then verifies HTTP 503 on an impossible quality check and recovery of the second release after the input is repaired.
 
 The [MLX](../../kernellab/notices/MLX-LICENSE) and [MLX-LM](../../kernellab/notices/MLX-LM-LICENSE) notices are included with the package.

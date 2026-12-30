@@ -74,7 +74,7 @@ section{margin:0 0 34px}
 .cost-grid .right{margin:16px 0 10px}
 .cost-grid input{width:132px}
 .cost-grid .detail{margin:3px 0 8px}
-#clients .right{margin-top:16px}
+#client-audit{margin:10px 0}#clients .right{margin-top:16px}
 #clients #clients-context{color:var(--pine);margin-bottom:5px}
 #clients-switch{display:inline-block;margin-top:10px;color:var(--pine)}
 #clients input{width:118px}
@@ -242,10 +242,10 @@ KernelLab</a>
 </section>
 <section id="cost" class="panel cost-grid" hidden>
 <div><h3>When does tuning pay off?</h3><p id="threshold"></p>
-<div class="right"><label for="volume">Similar calls</label><input id="volume" type="number" min="1" max="100000000" step="1" value="1000"></div>
+<div class="right"><label id="volume-label" for="volume">Similar calls</label><input id="volume" type="number" min="1" max="100000000" step="1" value="1000"></div>
 <p id="net" aria-live="polite"></p></div>
-<div><div class="detail"><span>Serial generation</span><span id="serial-cost"></span><span>Optimized generation</span><span id="warm-cost"></span><span>One tuning run</span><span id="tune-cost"></span><span>Optimized total</span><span id="total-cost"></span></div>
-<p class="hint border">A projection from mean time per call. It charges the full tuning run once and assumes a warm reference. It excludes idle time, serving startup, scheduling and subsequent checks.</p></div>
+<div><div class="detail"><span id="serial-label">Serial generation</span><span id="serial-cost"></span><span id="plan-label">Optimized generation</span><span id="warm-cost"></span><span>One tuning run</span><span id="tune-cost"></span><span>Optimized total</span><span id="total-cost"></span></div>
+<p id="cost-note" class="hint border">A projection from mean time per call. It charges the full tuning run once and assumes a warm reference. It excludes idle time, serving startup, scheduling and subsequent checks.</p></div>
 </section>
 <section class="panel" id="match" hidden>
 <div class="line">
@@ -357,6 +357,13 @@ KernelLab</a>
 <div class="panel"><h3>Selected configuration</h3><div class="detail" id="path"></div>
 <p class="hint border" id="budget-note"></p></div></div>
 </section>
+<section id="client-search" hidden>
+<div class="head"><h2>Queue selection</h2><p id="client-reason"></p></div>
+<div class="table" tabindex="0" role="region" aria-label="Queue verification trials"><table><thead><tr>
+<th>Configuration</th><th>Replies / s</th><th>Time vs serial</th><th>Request p95</th><th>Decision</th>
+</tr></thead><tbody id="client-candidates"></tbody></table></div>
+<p id="client-audit" class="hint"></p>
+</section>
 <section id="search">
 <div class="line head"><div><h2>Configurations</h2><p id="search-note"></p></div>
 <div class="tabs" role="group" aria-label="Search phase"><button aria-pressed="true" id="verify">Verification</button>
@@ -403,7 +410,14 @@ function detail(id,label,value){
   add(parent,"span",value);
 }
 const replay=D.study?.replays.find(g=>g.control==="serial");
-const p=D.plan,m=replay?.candidate||D.metrics,c=replay?.stock||D.control,e=replay?.confirmation||D.evidence;
+const p=D.plan,service=D.service;
+const clientTrial=service&&(service.audit||service.verification.find(r=>r.name===service.selected&&!r.rejected.length));
+const http=service&&D.study?.clients;
+const queueStats=http?http.results[String(service.policy.clients)]:clientTrial;
+const perRequest=row=>({...row,total_ns:row.wall_ns??row.total_ns,calls:row.requests});
+const m=service?perRequest(queueStats.selected||queueStats.candidate):replay?.candidate||D.metrics;
+const c=service?(D.control?perRequest(queueStats.serial):null):replay?.stock||D.control;
+const e=replay?.confirmation||D.evidence;
 if(profiles){
   const pick=by("pick");
   by("pick-label").hidden=pick.hidden=false;
@@ -427,7 +441,7 @@ if(profiles){
 if(library.reports){
   const pick=by("pick");
   pick.hidden=by("pick-label").hidden=library.reports.length===1;
-  by("study-link").hidden=false;
+  by("study-link").hidden=!replay;
   for(const item of library.reports){
     const o=add(pick,"option",item.study.label);
     o.value=item.study.key;
@@ -457,7 +471,14 @@ put("model",D.model);
 put("stamp","Inference report   /   "+D.id.slice(0,10));
 for(const value of [D.device.name,model.backend==="cuda"?"CUDA":"Metal",({float16:"FP16",bfloat16:"BF16",float32:"FP32"})[model.precision]||String(model.precision).toUpperCase(),fmt(model.layers)+" layers","Greedy decoding"])add(by("sub"),"span",value);
 put("headline",c?(pct>=0?nf(pct)+"% less time":nf(-pct)+"% more time"):"Reference retained");
-put("subtiming",fmt(m.calls)+" warm calls · "+fmt(m.prompts)+" prompts including repeats · "+fmt(m.emitted_tokens)+" tokens");
+if(service){
+  const n=service.policy.clients;
+  put("measure",http?"Independent HTTP replay · total time":(service.audit?"Queue audit":"Queue verification")+" · total time");
+  put("scope",http?"Held-out reviews · fixed plan":"Rebuilt configuration");
+  put("subtiming",fmt(n)+(n===1?" client":" clients")+" · "+fmt(m.requests)+" requests including repeats · "+fmt(service.policy.window_ms,1)+" ms batching window");
+}else{
+  put("subtiming",fmt(m.calls)+" warm calls · "+fmt(m.prompts)+" prompts including repeats · "+fmt(m.emitted_tokens)+" tokens");
+}
 function bar(label,item,max,muted,parent="bars"){
   const b=add(by(parent),"div",null,"bar");
   const row=add(b,"div",null,"line");
@@ -469,8 +490,8 @@ function bar(label,item,max,muted,parent="bars"){
 }
 const max=Math.max((c||m).total_ns/(c||m).calls,m.total_ns/m.calls);
 if(c)bar(ref+" · serial",c,max,true);
-bar(active+" · mean per call",m,max,false);
-for(const [label,value] of [["p95 per call",ms(m.p95_ms)],["tokens / second",nf(m.tokens_per_second??m.tokens_per_s)],["peak allocated",fmt(m.peak_mib)+" MiB"]]){
+bar(active+(service?" · wall time per reply":" · mean per call"),m,max,false);
+for(const [label,value] of [[service?"request p95":"p95 per call",ms(m.p95_ms)],service?["replies / second",fmt(m.requests_per_s,2)]:["tokens / second",nf(m.tokens_per_second??m.tokens_per_s)],["peak allocated",fmt(m.peak_mib)+" MiB"]]){
   const cell=add(by("through"),"div",null,"metric");
   add(cell,"strong",value);
   add(cell,"small",label);
@@ -480,29 +501,38 @@ if(c){
   by("first").hidden=false;
   put("first",before&&after?"First token p95 per call · "+ms(before)+" → "+ms(after):"First token timing was unavailable for a paired comparison.");
   if(before&&after>before)by("first").classList.add("loss");
-  const perCall=c.total_ns/c.calls,planCall=m.total_ns/m.calls;
+  if(!service&&m.total_ns/m.calls<c.total_ns/c.calls)showCost(c,m);
+}
+function showCost(control,plan,clients){
+  if(!(D.tune_ns>0))return;
+  const perCall=control.total_ns/control.calls,planCall=plan.total_ns/plan.calls;
   const delta=perCall-planCall;
-  if(delta>0&&D.tune_ns>0){
-    by("cost").hidden=false;
-    const even=Math.ceil(D.tune_ns/delta);
-    put("threshold","At the measured rate, "+fmt(even)+" calls would offset "+seconds(D.tune_ns)+" of tuning time.");
-    const volume=by("volume");
-    const estimate=()=>{
-      const n=volume.valueAsNumber,ok=volume.validity.valid&&Number.isInteger(n)&&n>0;
-      const diff=n*delta-D.tune_ns;
-      put("serial-cost",ok?seconds(n*perCall):"—");
-      put("warm-cost",ok?seconds(n*planCall):"—");
-      put("tune-cost",seconds(D.tune_ns));
-      put("total-cost",ok?seconds(n*planCall+D.tune_ns):"—");
-      put("net",ok?seconds(Math.abs(diff))+(diff>=0?" saved":" longer with tuning"):"Enter a whole number from 1 to 100,000,000.");
-      by("net").classList.toggle("loss",!ok||diff<0);
-    };
-    volume.addEventListener("input",estimate);
-    estimate();
-  }
+  const volume=by("volume");
+  by("cost").hidden=false;
+  const context=clients?(clients==="1"?"With one client, ":"With eight clients, "):"At the measured rate, ";
+  const unit=clients?" requests":" calls";
+  put("threshold",context+(delta>0?fmt(Math.ceil(D.tune_ns/delta))+unit+" would offset "+seconds(D.tune_ns)+" of tuning time.":"the selected plan takes at least as long as serial. Tuning time cannot be recovered at this rate."));
+  const estimate=()=>{
+    const n=volume.valueAsNumber,ok=volume.validity.valid&&Number.isInteger(n)&&n>0;
+    const diff=n*delta-D.tune_ns;
+    put("serial-cost",ok?seconds(n*perCall):"—");
+    put("warm-cost",ok?seconds(n*planCall):"—");
+    put("tune-cost",seconds(D.tune_ns));
+    put("total-cost",ok?seconds(n*planCall+D.tune_ns):"—");
+    put("net",ok?seconds(Math.abs(diff))+(diff>=0?" saved":" longer with tuning"):"Enter a whole number from 1 to 100,000,000.");
+    by("net").classList.toggle("loss",!ok||diff<0);
+  };
+  volume.oninput=estimate;
+  estimate();
 }
 put("matches",fmt(e.tokens)+" matching tokens");
-const coverage=[
+if(service){
+  by("first").hidden=false;
+  put("first","Wall time per reply divides the time for all requests by their count. "+(!http?"HTTP transport is excluded. ":"")+(c?"Request p95 · "+ms(c.p95_ms)+" → "+ms(m.p95_ms):"No faster plan qualified."));
+  by("first").classList.toggle("loss",Boolean(c&&m.p95_ms>c.p95_ms));
+}
+if(http)put("matches",fmt(http.tokens)+" matching tokens");
+const coverage=http?[["Reviews passed",fmt(http.passed)+" / "+fmt(http.prompts)],...["negative","positive"].map(k=>[k[0].toUpperCase()+k.slice(1),fmt(http.labels[k].passed)+" / "+fmt(http.labels[k].n)+" · "+nf(100*http.labels[k].passed/http.labels[k].n)+"%"])]:[
   ["Prompts replayed",fmt(e.prompts)],
   ["Vocabulary scores",e.score_replays.length?fmt(sum(e.score_replays,"values")):"Skipped"],
   ["Task checks",e.checks_run?fmt(e.checks_passed)+" / "+fmt(e.checks_run):"Unlabeled"]
@@ -512,9 +542,10 @@ for(const [label,value] of coverage){
   add(row,"span",label);add(row,"span",value,"num");
 }
 put("quality",(replay?"Counts cover distinct prompts once. ":"Checks cover the tuning and verification calls. ")+(e.checks_run?"Answer checks use the supplied rules.":"Matching outputs alone cannot establish task accuracy."));
+if(http)put("quality","The three plans agreed on all reviews. The top panel shows eight clients. Accuracy counts each review once, including "+fmt(http.prompts-http.passed)+" errors.");
 put("plan",D.name);
 put("setup",seconds(D.tune_ns)+" to tune, including "+seconds(D.load_ns)+" to load");
-if(D.study){
+if(D.study?.replays?.length){
   by("study").hidden=false;
   const study=D.study;
   const refReplay=study.replays[0];
@@ -683,16 +714,23 @@ if(D.study?.clients){
   const requested=Number(params.get("deadline"));
   if(requested>=0.001&&requested<=86400000)limit.value=String(requested);
   by("clients").hidden=by("clients-link").hidden=false;
+  if(http){
+    by("clients").after(by("cost"));
+    put("volume-label","Similar requests");
+    put("serial-label","Serial service");
+    put("plan-label","Optimized service");
+    put("cost-note","Estimated from total warm HTTP time at the client count above. It includes every reply and one search. It excludes startup, idle time and later checks. Changing the deadline affects only the counts above.");
+  }
   const fresh=root.cache==="fresh";
-  put("clients-context",fresh?"General batch plan":"Review plan");
-  const other=library.reports?.find(r=>r.study.clients&&r.study.clients.cache!==root.cache);
+  put("clients-context",service?"Selected for eight clients":fresh?"General batch plan":"Review plan");
+  const other=!service&&library.reports?.find(r=>!r.service&&r.study.clients&&r.study.clients.cache!==root.cache);
   const jump=by("clients-switch");
   if(other){
     jump.hidden=false;
     jump.textContent=(fresh?"View the review plan":"View the general batch plan")+" at this load →";
   }
-  const groupRule=root.cache==="fresh"?"The server could group arrivals within "+fmt(root.window_ms)+" ms.":"The review plan reuses prompt prefixes, so the server kept separate requests apart.";
-  put("clients-proof",groupRule+" Every answer matched the stock model. Separate score checks covered "+fmt(root.groups_audited)+" distinct ordered groups across the compiled configurations. The timer includes loopback HTTP and the queue.");
+  const groupRule=service?"Array plan refers to the earlier deployment selected on groups of four.":root.cache==="fresh"?"The server could group arrivals within "+fmt(root.window_ms)+" ms.":"The review plan reuses prompt prefixes, so the server kept separate requests apart.";
+  put("clients-proof",groupRule+" Every answer matched the stock model. Separate score checks covered "+fmt(root.groups_audited)+" combinations of plan and ordered group. The timer includes loopback HTTP and the queue.");
   const display=()=>{
     if(other){
       const url=new URL(location.href);
@@ -704,18 +742,19 @@ if(D.study?.clients){
     }
     const arms=root.results[which];
     const plan=arms.selected;
+    if(http)showCost(perRequest(arms.serial),perRequest(plan),which);
     const bars=by("clients-bars");
     bars.replaceChildren();
     by("clients-stats").replaceChildren();
     by("solo").setAttribute("aria-pressed",String(which==="1"));
     by("busy").setAttribute("aria-pressed",String(which==="8"));
-    put("clients-note","Each client sends one review at a time. "+fmt(plan.requests)+" requests per setting across three passes. "+fmt(plan.correct)+" passed the label check before counting late replies.");
+    put("clients-note","Each client sends one review at a time. "+fmt(plan.requests)+" requests per setting across three passes. "+fmt(plan.correct)+" passed the label check before counting late replies."+(http?" Total wall time · serial "+seconds(arms.serial.wall_ns)+" · array "+seconds(arms.prior.wall_ns)+" · selected "+seconds(plan.wall_ns)+".":""));
     if(!limit.validity.valid||!Number.isFinite(limit.valueAsNumber)||limit.valueAsNumber<=0){
       put("clients-rate","Enter a positive deadline up to 86,400,000 ms.");
       return;
     }
     const ns=Math.floor(limit.valueAsNumber*1e6);
-    const entries=[["Serial",arms.serial],["Kernels off",arms["no-kernels"]],["Selected",plan]].map(([label,a])=>{
+    const entries=[["Serial",arms.serial],arms.prior?["Array plan",arms.prior]:["Kernels off",arms["no-kernels"]],["Selected",plan]].map(([label,a])=>{
       const hits=a.correct_ns.filter(t=>t<=ns).length;
       return {label,a,hits,rate:hits*1e9/a.wall_ns};
     });
@@ -828,7 +867,7 @@ detail("path","KV allocation",["compiled","graph"].includes(p.engine)?p.page+" t
 if(p.pack&&p.pack!=="none")detail("path","Weight packing",p.pack==="qkv"?"QKV":"QKV and MLP");
 detail("path","Generated kernels",p.kernels.length);
 if(model.default_cache_limit_bytes)detail("path","MLX free-buffer limit",fmt(model.default_cache_limit_bytes/2**20)+" MiB");
-detail("path","First token p95",ms(m.first_token_p95_ms));
+if(!http)detail("path","First token p95",ms(m.first_token_p95_ms));
 if(c?.first_token_p95_ms)detail("path","Serial first token p95",ms(c.first_token_p95_ms));
 if(m.reused_tokens)detail("path","Prompt tokens reused",fmt(m.reused_tokens));
 put("budget-note","First token measures the first result in a call when available. Peak allocation can include both runners during a paired replay.");
@@ -842,6 +881,27 @@ const reasons={
   compilation_or_execution_error:"Kernel error"
 };
 const explain=k=>reasons[k]||String(k).replaceAll("_"," ");
+if(service){
+  by("client-search").hidden=false;
+  const count=service.policy.clients;
+  put("client-reason","One ordinary request per client at a time. "+fmt(count)+(count===1?" client":" clients")+" used the server queue. The timer excludes HTTP transport.");
+  for(const trial of service.verification){
+    const row=add(by("client-candidates"),"tr");
+    const winner=trial.name===service.selected&&!trial.rejected.length;
+    if(winner)row.className="selected";
+    add(add(row,"td"),"code",trial.name);
+    const value=trial.candidate;
+    const ratio=value?fmt(value.total_ns/trial.serial.total_ns,3)+"×":"—";
+    const status=winner?"Selected":trial.rejected.length?trial.rejected.map(explain).join(" · "):"Passed";
+    for(const text of [value?fmt(value.requests_per_s,2):"—",ratio,ms(value?.p95_ms),status])add(row,"td",text);
+  }
+  const q=service.audit;
+  let note=service.grouped===service.selected?"The same plan qualified on grouped requests and in the queue.":"The initial grouped choice was "+service.grouped+". Only fresh caches were eligible in the queue.";
+  if(q)note+=" Final queue audit · "+fmt(q.candidate.requests)+" requests including repeats · "+fmt(q.candidate.requests_per_s,2)+" replies/s · "+ms(q.candidate.p95_ms)+" p95.";
+  if(q?.confirmation)note+=" Checked "+fmt(q.confirmation.values)+" vocabulary values on the observed groups.";
+  put("client-audit",note);
+  put("budget-note",http?"The HTTP replay timed complete replies. The queue trials below exclude HTTP transport.":"The first token time includes the queue delay. The server returns complete replies.");
+}
 function displayPhase(verify){
   by("screen").setAttribute("aria-pressed",String(!verify));
   by("verify").setAttribute("aria-pressed",String(verify));
@@ -849,7 +909,7 @@ function displayPhase(verify){
   trials.replaceChildren();
   const items=verify?D.verification:D.screen;
   const n=verify?D.verify.prompts:D.tune.prompts;
-  put("search-note",fmt(items.length)+" plans · "+fmt(n)+" distinct "+(verify?"verification":"tuning")+" prompts");
+  put("search-note",(service?"Grouped screening · ":"")+fmt(items.length)+" plans · "+fmt(n)+" distinct "+(verify?"verification":"tuning")+" prompts");
   if(!items.length)add(add(trials,"tr"),"td","No plans advanced to this stage.").colSpan=5;
   for(const item of items){
     const row=add(trials,"tr");

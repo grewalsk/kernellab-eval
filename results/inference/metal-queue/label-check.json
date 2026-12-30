@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "confusion": {
+        "negative": {
+          "negative": 63,
+          "other": 0,
+          "positive": 1
+        },
+        "positive": {
+          "negative": 24,
+          "other": 0,
+          "positive": 40
+        }
+      },
+      "correct": 103,
+      "correct_sha256": "f3502b7a872ec929b991c2b5b50ff84bf68a9dc25d5c605d0318d527ae407985",
+      "positive_sha256": "42679d5f8929914a141ae3809974fc6960baa3233eaafe299ba211a61a5e8c71",
+      "prompts": 128,
+      "tokens": 256,
+      "workload": "14664936574dc01ee4d9f1a8e4b76f27fa37dea4aef7deeda1465a753ef5d54d"
+    },
+    {
+      "confusion": {
+        "negative": {
+          "negative": 127,
+          "other": 0,
+          "positive": 1
+        },
+        "positive": {
+          "negative": 54,
+          "other": 0,
+          "positive": 74
+        }
+      },
+      "correct": 201,
+      "correct_sha256": "b2e2bf444cd3d95687a95e35d11808e5a18aef90c008c6dbc6b2d83894c8f01e",
+      "positive_sha256": "bb6f3e169f033f7dd4a89b5c8d6b1a1842e42d9aa4d53e298f919d664c8e3252",
+      "prompts": 256,
+      "tokens": 512,
+      "workload": "cb6e2925c595f504cb11c5c42491ba9833f5778d67efaf6db717de8cebc1b3d1"
+    }
+  ],
+  "source": "6183d7ba86dcba7823ee303604fb0212a372344e3bd7edfe7e9e558c1195c745"
+}

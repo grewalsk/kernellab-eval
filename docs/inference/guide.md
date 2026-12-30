@@ -205,6 +205,28 @@ When you specify a window, `kernellab-start` reports if the loaded plan has batc
 
 Queued `/generate` calls include `metrics.requests`, `queued_ns` and `elapsed_ns`. Generation time is shared by the batch. Do not add it across clients as if each used a separate GPU.
 
+### Selecting for a client load
+
+On Apple silicon, use `--clients` when each caller sends a single request, waits for its reply and sends the next one. The example selects a plan for eight concurrent callers. Supply a new state directory to keep that plan separate from other deployments.
+
+```sh
+python examples/inference/reviews.py --batch 1 --out local/arrivals
+kernellab-start --state local/arrivals/server --clients 8 --batch-window-ms 5 \
+  --model assets/Qwen2.5-0.5B-Instruct --gpu metal --precision q4 \
+  --workload local/arrivals/selection.jsonl --max-batch 4 --max-peak-mib 1024 \
+  --min-quality 0.75 --max-p95-ratio 1 --verify-all
+```
+
+Use 1 through 32 clients. Provide at least one prompt per client in each nonempty split. The launcher interprets every prompt as a separate request, including prompts in arrays. It preserves output caps, split boundaries and answer rules. Initial groups follow file order. Queue trials shuffle requests within each split. A batch window defaults to 5 ms in this mode. Set it to zero to use only requests already waiting. The window is an input to the search and remains fixed while serving.
+
+The [client tuner](../../kernellab_traffic.py) first tests representative groups up to the smaller of the client count and `--max-batch`. It can group adjacent prompts with the same token limit. It tests the fastest eligible plan at each batch size again through the [serving queue](../../kernellab/dispatch.py). It excludes plans that share a prompt prefix across requests. All optimized plans must pass exact answer and score checks. The queue tests include time waiting for a batch and time on the GPU. HTTP and JSON are measured separately in the [live comparison](queued.md).
+
+Choose `--max-p95-ms` to limit both grouped completion p95 and the queue’s per-request p95. `--max-first-token-ms` includes time in the queue during the client comparison. The API sends the complete response at once. Among plans that meet these constraints, KernelLab selects the one that finishes the same requests in the least time. It rechecks the observed dispatch groups. An optional final audit repeats both the grouped and queue checks without reranking.
+
+Stop with Ctrl-C and reopen with `kernellab-start --state local/arrivals/server`. It keeps the client count and window and repeats client selection on input changes. Repeat the complete command to change the target load or window. The setting calibrates the plan for one traffic pattern. It does not cap the number of actual connections or switch between plans as load changes.
+
+The inner `traffic/` directory contains a standard release for inspection with `kernellab status` or `kernellab check`. Use the parent directory and `kernellab-start` for serving or refreshing this deployment. The ordinary optimizer and `ensure` do not perform client selection. Keep a separate state directory for [paired profiles](#automatic-routing-on-apple-silicon).
+
 ### Automatic routing on Apple silicon
 
 For a mix of single requests and bursts, keep two validated plans for the same model. The server loads the model once. After grouping compatible arrivals, it runs full groups on the burst plan and smaller groups on the single-request plan. Larger arrays use the burst plan in chunks. A partial group on the single-request plan runs in caller order. The threshold is fixed at the burst plan’s batch size.

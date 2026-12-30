@@ -28,6 +28,7 @@ LABELS = {
     "cuda": "Qwen · T4 · 1 prompt",
     "metal-cache-single": "Qwen · M1 Pro · 1 prompt",
     "metal-reviews": "Qwen · M1 Pro · review labels",
+    "metal-queue": "Qwen · M1 Pro · eight clients",
     "metal": "Qwen · M1 Pro · previous batch plan",
     "metal-single": "Qwen · M1 Pro · previous single plan",
     "cuda-long": "Qwen · T4 · 96 token limit",
@@ -634,9 +635,13 @@ def checked_report(directory):
             )
     if plan.kernels:
         require(data["metrics"]["kernel_dispatches"] > 0, directory)
+    if directory.name == "metal-queue":
+        from scripts.queue_evidence import verify_choice
+
+        verify_choice(directory, data)
     if directory.name == "metal-reviews":
         deadline = review_deadline(directory, data)
-    if directory.name in ("metal-cache", "metal-cache-single", "metal-reviews"):
+    if directory.name in ("metal-cache", "metal-cache-single", "metal-reviews", "metal-queue"):
         limit = data["profile"]["model"]["default_cache_limit_bytes"]
         for key in ("tuning_control", "verification_control"):
             verify_buffers(data[key], limit, directory)
@@ -659,6 +664,18 @@ def checked_report(directory):
         data["audit"].pop("pairs", None)
     for key in ("tuning_control", "verification_control", "audit_control"):
         data.pop(key, None)
+    if directory.name == "metal-queue":
+        from scripts.queue_evidence import client_study
+
+        prior = load(RESULTS / "metal-reviews" / "selection.json")
+        clients = client_study(directory, data, prior)
+        clients["process_peak_mib"] = verify_footprint(
+            load(directory / "process.json"), directory / "requests.json"
+        )
+        data["study"] = dict(
+            key=directory.name, label=LABELS[directory.name], clients=clients, replays=[]
+        )
+        return data
     logs = (path for path in directory.glob("*.json") if path.name != "selection.json")
     study = collect_replays(data, logs, data["identity"]["workload"])
     study.update(key=directory.name, label=LABELS[directory.name])
@@ -899,7 +916,13 @@ def render():
         if folder == "cuda-tokens":
             require(data["study"]["excluded"] and not data["study"]["replays"], directory)
             continue
-        require(data["study"]["replays"], directory)
+        if folder == "metal-queue":
+            from scripts.queue_evidence import verify_labels
+
+            verify_labels(directory)
+            require(data["study"]["clients"] and data["service"]["audit"], directory)
+        else:
+            require(data["study"]["replays"], directory)
         reports.append(data)
     require(reports, RESULTS)
     lookup = {row["study"]["key"]: row for row in reports}

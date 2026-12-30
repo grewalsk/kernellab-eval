@@ -1,0 +1,4804 @@
+{
+  "audit": {
+    "candidate": {
+      "first_token_p95_ms": 416.603251,
+      "p95_ms": 437.839167,
+      "peak_mib": 708.111759185791,
+      "queue_p95_ms": 219.88325,
+      "requests": 64,
+      "requests_by_width": {
+        "4": 64
+      },
+      "requests_per_s": 18.70643537366282,
+      "total_ns": 3421282501
+    },
+    "confirmation": {
+      "frames": 144,
+      "groups": 18,
+      "values": 21878784
+    },
+    "name": "compiled-b4-indexed-kv128-gpu5-5d29dd",
+    "passes": {
+      "candidate": [
+        [
+          {
+            "case": 13,
+            "first_token_ns": 191491708,
+            "ns": 211179084,
+            "peak_bytes": 729549252,
+            "queued_ns": 62042,
+            "start": 35000,
+            "width": 4
+          },
+          {
+            "case": 23,
+            "first_token_ns": 397250208,
+            "ns": 419921375,
+            "peak_bytes": 729057700,
+            "queued_ns": 201443833,
+            "start": 211215459,
+            "width": 4
+          },
+          {
+            "case": 14,
+            "first_token_ns": 416215334,
+            "ns": 437341917,
+            "peak_bytes": 742508996,
+            "queued_ns": 219234709,
+            "start": 631139667,
+            "width": 4
+          },
+          {
+            "case": 9,
+            "first_token_ns": 400290875,
+            "ns": 422980125,
+            "peak_bytes": 722864552,
+            "queued_ns": 211043250,
+            "start": 1068486959,
+            "width": 4
+          },
+          {
+            "case": 21,
+            "first_token_ns": 389702667,
+            "ns": 412571209,
+            "peak_bytes": 727452084,
+            "queued_ns": 211051792,
+            "start": 122000,
+            "width": 4
+          },
+          {
+            "case": 31,
+            "first_token_ns": 416619876,
+            "ns": 437698834,
+            "peak_bytes": 733841868,
+            "queued_ns": 218405459,
+            "start": 412694625,
+            "width": 4
+          },
+          {
+            "case": 19,
+            "first_token_ns": 407307417,
+            "ns": 429227375,
+            "peak_bytes": 731416996,
+            "queued_ns": 218063417,
+            "start": 850398542,
+            "width": 4
+          },
+          {
+            "case": 22,
+            "first_token_ns": 411495958,
+            "ns": 430962583,
+            "peak_bytes": 734775712,
+            "queued_ns": 211813792,
+            "start": 1279630709,
+            "width": 4
+          },
+          {
+            "case": 20,
+            "first_token_ns": 389710334,
+            "ns": 412559041,
+            "peak_bytes": 727452084,
+            "queued_ns": 211059459,
+            "start": 114209,
+            "width": 4
+          },
+          {
+            "case": 15,
+            "first_token_ns": 416637501,
+            "ns": 437740625,
+            "peak_bytes": 733841868,
+            "queued_ns": 218423084,
+            "start": 412676834,
+            "width": 4
+          },
+          {
+            "case": 29,
+            "first_token_ns": 407286708,
+            "ns": 429139833,
+            "peak_bytes": 731416996,
+            "queued_ns": 218042708,
+            "start": 850419459,
+            "width": 4
+          },
+          {
+            "case": 18,
+            "first_token_ns": 411559958,
+            "ns": 431074500,
+            "peak_bytes": 734775712,
+            "queued_ns": 211877792,
+            "start": 1279566584,
+            "width": 4
+          },
+          {
+            "case": 3,
+            "first_token_ns": 191471416,
+            "ns": 211180708,
+            "peak_bytes": 729549252,
+            "queued_ns": 41750,
+            "start": 55292,
+            "width": 4
+          },
+          {
+            "case": 16,
+            "first_token_ns": 397228333,
+            "ns": 419923833,
+            "peak_bytes": 729057700,
+            "queued_ns": 201421958,
+            "start": 211237334,
+            "width": 4
+          },
+          {
+            "case": 0,
+            "first_token_ns": 416192334,
+            "ns": 437347750,
+            "peak_bytes": 742508996,
+            "queued_ns": 219211709,
+            "start": 631162709,
+            "width": 4
+          },
+          {
+            "case": 12,
+            "first_token_ns": 400265791,
+            "ns": 422987083,
+            "peak_bytes": 722864552,
+            "queued_ns": 211018166,
+            "start": 1068512459,
+            "width": 4
+          },
+          {
+            "case": 25,
+            "first_token_ns": 389687209,
+            "ns": 412565000,
+            "peak_bytes": 727452084,
+            "queued_ns": 211036334,
+            "start": 137417,
+            "width": 4
+          },
+          {
+            "case": 28,
+            "first_token_ns": 416610584,
+            "ns": 437756833,
+            "peak_bytes": 733841868,
+            "queued_ns": 218396167,
+            "start": 412704084,
+            "width": 4
+          },
+          {
+            "case": 26,
+            "first_token_ns": 407240042,
+            "ns": 429126625,
+            "peak_bytes": 731416996,
+            "queued_ns": 217996042,
+            "start": 850465709,
+            "width": 4
+          },
+          {
+            "case": 5,
+            "first_token_ns": 411532291,
+            "ns": 431068792,
+            "peak_bytes": 734775712,
+            "queued_ns": 211850125,
+            "start": 1279594667,
+            "width": 4
+          },
+          {
+            "case": 30,
+            "first_token_ns": 389696417,
+            "ns": 412582000,
+            "peak_bytes": 727452084,
+            "queued_ns": 211045542,
+            "start": 128250,
+            "width": 4
+          },
+          {
+            "case": 11,
+            "first_token_ns": 416603251,
+            "ns": 437725750,
+            "peak_bytes": 733841868,
+            "queued_ns": 218388834,
+            "start": 412711459,
+            "width": 4
+          },
+          {
+            "case": 27,
+            "first_token_ns": 407267208,
+            "ns": 429167250,
+            "peak_bytes": 731416996,
+            "queued_ns": 218023208,
+            "start": 850438959,
+            "width": 4
+          },
+          {
+            "case": 7,
+            "first_token_ns": 411519416,
+            "ns": 431014875,
+            "peak_bytes": 734775712,
+            "queued_ns": 211837250,
+            "start": 1279607500,
+            "width": 4
+          },
+          {
+            "case": 6,
+            "first_token_ns": 191454083,
+            "ns": 211174250,
+            "peak_bytes": 729549252,
+            "queued_ns": 24417,
+            "start": 72792,
+            "width": 4
+          },
+          {
+            "case": 2,
+            "first_token_ns": 397217500,
+            "ns": 419902833,
+            "peak_bytes": 729057700,
+            "queued_ns": 201411125,
+            "start": 211248084,
+            "width": 4
+          },
+          {
+            "case": 8,
+            "first_token_ns": 416202417,
+            "ns": 437371458,
+            "peak_bytes": 742508996,
+            "queued_ns": 219221792,
+            "start": 631152709,
+            "width": 4
+          },
+          {
+            "case": 10,
+            "first_token_ns": 400252750,
+            "ns": 423001292,
+            "peak_bytes": 722864552,
+            "queued_ns": 211005125,
+            "start": 1068525542,
+            "width": 4
+          },
+          {
+            "case": 1,
+            "first_token_ns": 191526499,
+            "ns": 211189709,
+            "peak_bytes": 729549252,
+            "queued_ns": 96833,
+            "start": 0,
+            "width": 4
+          },
+          {
+            "case": 4,
+            "first_token_ns": 397272208,
+            "ns": 419919250,
+            "peak_bytes": 729057700,
+            "queued_ns": 201465833,
+            "start": 211193209,
+            "width": 4
+          },
+          {
+            "case": 17,
+            "first_token_ns": 416237542,
+            "ns": 437418750,
+            "peak_bytes": 742508996,
+            "queued_ns": 219256917,
+            "start": 631117250,
+            "width": 4
+          },
+          {
+            "case": 24,
+            "first_token_ns": 400240833,
+            "ns": 422975833,
+            "peak_bytes": 722864552,
+            "queued_ns": 210993208,
+            "start": 1068537459,
+            "width": 4
+          }
+        ],
+        [
+          {
+            "case": 14,
+            "first_token_ns": 191989459,
+            "ns": 212220042,
+            "peak_bytes": 721619340,
+            "queued_ns": 45792,
+            "start": 52125,
+            "width": 4
+          },
+          {
+            "case": 11,
+            "first_token_ns": 415387791,
+            "ns": 437861833,
+            "peak_bytes": 737364440,
+            "queued_ns": 218998458,
+            "start": 212273417,
+            "width": 4
+          },
+          {
+            "case": 15,
+            "first_token_ns": 401407250,
+            "ns": 422825542,
+            "peak_bytes": 741755332,
+            "queued_ns": 211570541,
+            "start": 650136958,
+            "width": 4
+          },
+          {
+            "case": 27,
+            "first_token_ns": 407784208,
+            "ns": 429195875,
+            "peak_bytes": 729909640,
+            "queued_ns": 219895833,
+            "start": 1072965583,
+            "width": 4
+          },
+          {
+            "case": 7,
+            "first_token_ns": 191981792,
+            "ns": 212203458,
+            "peak_bytes": 721619340,
+            "queued_ns": 38125,
+            "start": 59917,
+            "width": 4
+          },
+          {
+            "case": 6,
+            "first_token_ns": 415396541,
+            "ns": 437881209,
+            "peak_bytes": 737364440,
+            "queued_ns": 219007208,
+            "start": 212264583,
+            "width": 4
+          },
+          {
+            "case": 23,
+            "first_token_ns": 401396625,
+            "ns": 422828917,
+            "peak_bytes": 741755332,
+            "queued_ns": 211559916,
+            "start": 650147708,
+            "width": 4
+          },
+          {
+            "case": 19,
+            "first_token_ns": 407771625,
+            "ns": 429204875,
+            "peak_bytes": 729909640,
+            "queued_ns": 219883250,
+            "start": 1072978250,
+            "width": 4
+          },
+          {
+            "case": 0,
+            "first_token_ns": 409036083,
+            "ns": 431194667,
+            "peak_bytes": 728828328,
+            "queued_ns": 212063291,
+            "start": 144750,
+            "width": 4
+          },
+          {
+            "case": 20,
+            "first_token_ns": 407994834,
+            "ns": 430407750,
+            "peak_bytes": 737692100,
+            "queued_ns": 218724584,
+            "start": 431340750,
+            "width": 4
+          },
+          {
+            "case": 21,
+            "first_token_ns": 408188334,
+            "ns": 431167458,
+            "peak_bytes": 737773984,
+            "queued_ns": 211161250,
+            "start": 861750625,
+            "width": 4
+          },
+          {
+            "case": 24,
+            "first_token_ns": 398658958,
+            "ns": 417681584,
+            "peak_bytes": 721570188,
+            "queued_ns": 209177500,
+            "start": 1292921458,
+            "width": 4
+          },
+          {
+            "case": 12,
+            "first_token_ns": 409044875,
+            "ns": 431193667,
+            "peak_bytes": 728828328,
+            "queued_ns": 212072083,
+            "start": 136000,
+            "width": 4
+          },
+          {
+            "case": 28,
+            "first_token_ns": 408004667,
+            "ns": 430434917,
+            "peak_bytes": 737692100,
+            "queued_ns": 218734417,
+            "start": 431330875,
+            "width": 4
+          },
+          {
+            "case": 30,
+            "first_token_ns": 408170584,
+            "ns": 431173041,
+            "peak_bytes": 737773984,
+            "queued_ns": 211143500,
+            "start": 861768417,
+            "width": 4
+          },
+          {
+            "case": 4,
+            "first_token_ns": 398636208,
+            "ns": 417674834,
+            "peak_bytes": 721570188,
+            "queued_ns": 209154750,
+            "start": 1292944208,
+            "width": 4
+          },
+          {
+            "case": 22,
+            "first_token_ns": 409115083,
+            "ns": 431249334,
+            "peak_bytes": 728828328,
+            "queued_ns": 212142291,
+            "start": 65833,
+            "width": 4
+          },
+          {
+            "case": 2,
+            "first_token_ns": 408017875,
+            "ns": 430404500,
+            "peak_bytes": 737692100,
+            "queued_ns": 218747625,
+            "start": 431317667,
+            "width": 4
+          },
+          {
+            "case": 18,
+            "first_token_ns": 408211376,
+            "ns": 431155041,
+            "peak_bytes": 737773984,
+            "queued_ns": 211184292,
+            "start": 861727292,
+            "width": 4
+          },
+          {
+            "case": 10,
+            "first_token_ns": 398690792,
+            "ns": 417692584,
+            "peak_bytes": 721570188,
+            "queued_ns": 209209334,
+            "start": 1292889208,
+            "width": 4
+          },
+          {
+            "case": 29,
+            "first_token_ns": 409109208,
+            "ns": 431214833,
+            "peak_bytes": 728828328,
+            "queued_ns": 212136416,
+            "start": 71750,
+            "width": 4
+          },
+          {
+            "case": 5,
+            "first_token_ns": 408044250,
+            "ns": 430505458,
+            "peak_bytes": 737692100,
+            "queued_ns": 218774000,
+            "start": 431291042,
+            "width": 4
+          },
+          {
+            "case": 8,
+            "first_token_ns": 408134668,
+            "ns": 431156709,
+            "peak_bytes": 737773984,
+            "queued_ns": 211107584,
+            "start": 861803708,
+            "width": 4
+          },
+          {
+            "case": 16,
+            "first_token_ns": 398617708,
+            "ns": 417648834,
+            "peak_bytes": 721570188,
+            "queued_ns": 209136250,
+            "start": 1292962708,
+            "width": 4
+          },
+          {
+            "case": 9,
+            "first_token_ns": 192000959,
+            "ns": 212213000,
+            "peak_bytes": 721619340,
+            "queued_ns": 57292,
+            "start": 40542,
+            "width": 4
+          },
+          {
+            "case": 31,
+            "first_token_ns": 415406083,
+            "ns": 437839167,
+            "peak_bytes": 737364440,
+            "queued_ns": 219016750,
+            "start": 212255083,
+            "width": 4
+          },
+          {
+            "case": 3,
+            "first_token_ns": 401444792,
+            "ns": 422825291,
+            "peak_bytes": 741755332,
+            "queued_ns": 211608083,
+            "start": 650099167,
+            "width": 4
+          },
+          {
+            "case": 17,
+            "first_token_ns": 407819875,
+            "ns": 429187958,
+            "peak_bytes": 729909640,
+            "queued_ns": 219931500,
+            "start": 1072929792,
+            "width": 4
+          },
+          {
+            "case": 26,
+            "first_token_ns": 192041167,
+            "ns": 212228625,
+            "peak_bytes": 721619340,
+            "queued_ns": 97500,
+            "start": 0,
+            "width": 4
+          },
+          {
+            "case": 1,
+            "first_token_ns": 415427374,
+            "ns": 437887708,
+            "peak_bytes": 737364440,
+            "queued_ns": 219038041,
+            "start": 212233667,
+            "width": 4
+          },
+          {
+            "case": 13,
+            "first_token_ns": 401419000,
+            "ns": 422823625,
+            "peak_bytes": 741755332,
+            "queued_ns": 211582291,
+            "start": 650125292,
+            "width": 4
+          },
+          {
+            "case": 25,
+            "first_token_ns": 407799042,
+            "ns": 429193083,
+            "peak_bytes": 729909640,
+            "queued_ns": 219910667,
+            "start": 1072950875,
+            "width": 4
+          }
+        ]
+      ],
+      "serial": [
+        [
+          {
+            "case": 13,
+            "first_token_ns": 185482251,
+            "ns": 193307667,
+            "peak_bytes": 694340000,
+            "queued_ns": 138559709,
+            "start": 50333,
+            "width": 1
+          },
+          {
+            "case": 23,
+            "first_token_ns": 484322833,
+            "ns": 490840292,
+            "peak_bytes": 705956276,
+            "queued_ns": 427389375,
+            "start": 193363708,
+            "width": 1
+          },
+          {
+            "case": 14,
+            "first_token_ns": 505781208,
+            "ns": 512480334,
+            "peak_bytes": 728582600,
+            "queued_ns": 449120750,
+            "start": 684209041,
+            "width": 1
+          },
+          {
+            "case": 9,
+            "first_token_ns": 492968084,
+            "ns": 500052333,
+            "peak_bytes": 722586036,
+            "queued_ns": 437135000,
+            "start": 1196694375,
+            "width": 1
+          },
+          {
+            "case": 21,
+            "first_token_ns": 251332250,
+            "ns": 257980542,
+            "peak_bytes": 730712524,
+            "queued_ns": 193271167,
+            "start": 59083,
+            "width": 1
+          },
+          {
+            "case": 31,
+            "first_token_ns": 482453417,
+            "ns": 488743083,
+            "peak_bytes": 715311540,
+            "queued_ns": 426148125,
+            "start": 258043625,
+            "width": 1
+          },
+          {
+            "case": 19,
+            "first_token_ns": 506201167,
+            "ns": 512960667,
+            "peak_bytes": 719292852,
+            "queued_ns": 449876083,
+            "start": 746790333,
+            "width": 1
+          },
+          {
+            "case": 22,
+            "first_token_ns": 493932042,
+            "ns": 500412792,
+            "peak_bytes": 712804788,
+            "queued_ns": 436981083,
+            "start": 1259755083,
+            "width": 1
+          },
+          {
+            "case": 20,
+            "first_token_ns": 425377041,
+            "ns": 431755792,
+            "peak_bytes": 695224736,
+            "queued_ns": 375775250,
+            "start": 88166,
+            "width": 1
+          },
+          {
+            "case": 15,
+            "first_token_ns": 503695292,
+            "ns": 510360542,
+            "peak_bytes": 734333392,
+            "queued_ns": 442628959,
+            "start": 431849291,
+            "width": 1
+          },
+          {
+            "case": 29,
+            "first_token_ns": 491549791,
+            "ns": 498260125,
+            "peak_bytes": 712231328,
+            "queued_ns": 434897208,
+            "start": 942214250,
+            "width": 1
+          },
+          {
+            "case": 18,
+            "first_token_ns": 503136167,
+            "ns": 509581791,
+            "peak_bytes": 728451508,
+            "queued_ns": 445124375,
+            "start": 1440479125,
+            "width": 1
+          },
+          {
+            "case": 3,
+            "first_token_ns": 131689541,
+            "ns": 138588291,
+            "peak_bytes": 728648144,
+            "queued_ns": 75123125,
+            "start": 37875,
+            "width": 1
+          },
+          {
+            "case": 16,
+            "first_token_ns": 475444583,
+            "ns": 482166125,
+            "peak_bytes": 716900788,
+            "queued_ns": 418987125,
+            "start": 138630333,
+            "width": 1
+          },
+          {
+            "case": 0,
+            "first_token_ns": 506521666,
+            "ns": 512543750,
+            "peak_bytes": 715409844,
+            "queued_ns": 448063333,
+            "start": 620801375,
+            "width": 1
+          },
+          {
+            "case": 12,
+            "first_token_ns": 493551708,
+            "ns": 500497375,
+            "peak_bytes": 721127852,
+            "queued_ns": 435860208,
+            "start": 1133348875,
+            "width": 1
+          },
+          {
+            "case": 25,
+            "first_token_ns": 305118668,
+            "ns": 311454083,
+            "peak_bytes": 695224736,
+            "queued_ns": 257960334,
+            "start": 69750,
+            "width": 1
+          },
+          {
+            "case": 28,
+            "first_token_ns": 491859166,
+            "ns": 499138667,
+            "peak_bytes": 731597260,
+            "queued_ns": 435242416,
+            "start": 311527291,
+            "width": 1
+          },
+          {
+            "case": 26,
+            "first_token_ns": 496285292,
+            "ns": 503216625,
+            "peak_bytes": 692881824,
+            "queued_ns": 449068000,
+            "start": 810670166,
+            "width": 1
+          },
+          {
+            "case": 5,
+            "first_token_ns": 502046291,
+            "ns": 508984750,
+            "peak_bytes": 729434536,
+            "queued_ns": 446263500,
+            "start": 1313890875,
+            "width": 1
+          },
+          {
+            "case": 30,
+            "first_token_ns": 368117208,
+            "ns": 375794958,
+            "peak_bytes": 730614200,
+            "queued_ns": 311424750,
+            "start": 80708,
+            "width": 1
+          },
+          {
+            "case": 11,
+            "first_token_ns": 492313667,
+            "ns": 498612625,
+            "peak_bytes": 712755636,
+            "queued_ns": 434771750,
+            "start": 375880083,
+            "width": 1
+          },
+          {
+            "case": 27,
+            "first_token_ns": 495922667,
+            "ns": 502637959,
+            "peak_bytes": 724650420,
+            "queued_ns": 439375667,
+            "start": 874497041,
+            "width": 1
+          },
+          {
+            "case": 7,
+            "first_token_ns": 501861167,
+            "ns": 508484417,
+            "peak_bytes": 720341428,
+            "queued_ns": 445721000,
+            "start": 1377139333,
+            "width": 1
+          },
+          {
+            "case": 6,
+            "first_token_ns": 488460709,
+            "ns": 495126458,
+            "peak_bytes": 697584052,
+            "queued_ns": 431683042,
+            "start": 143083,
+            "width": 1
+          },
+          {
+            "case": 2,
+            "first_token_ns": 504280667,
+            "ns": 510751500,
+            "peak_bytes": 726895056,
+            "queued_ns": 446923917,
+            "start": 495274625,
+            "width": 1
+          },
+          {
+            "case": 8,
+            "first_token_ns": 492243000,
+            "ns": 498575000,
+            "peak_bytes": 714410420,
+            "queued_ns": 434426625,
+            "start": 1006030791,
+            "width": 1
+          },
+          {
+            "case": 10,
+            "first_token_ns": 494676416,
+            "ns": 501036583,
+            "peak_bytes": 694340000,
+            "queued_ns": 445435083,
+            "start": 1504610625,
+            "width": 1
+          },
+          {
+            "case": 1,
+            "first_token_ns": 63938166,
+            "ns": 75172000,
+            "peak_bytes": 729549256,
+            "queued_ns": 24583,
+            "start": 0,
+            "width": 1
+          },
+          {
+            "case": 4,
+            "first_token_ns": 475451083,
+            "ns": 482452708,
+            "peak_bytes": 722553268,
+            "queued_ns": 420079042,
+            "start": 75177583,
+            "width": 1
+          },
+          {
+            "case": 17,
+            "first_token_ns": 504636624,
+            "ns": 511244084,
+            "peak_bytes": 721471924,
+            "queued_ns": 448374083,
+            "start": 557634791,
+            "width": 1
+          },
+          {
+            "case": 24,
+            "first_token_ns": 493890541,
+            "ns": 500340625,
+            "peak_bytes": 722635188,
+            "queued_ns": 435698708,
+            "start": 1068882875,
+            "width": 1
+          }
+        ],
+        [
+          {
+            "case": 14,
+            "first_token_ns": 112032875,
+            "ns": 118320916,
+            "peak_bytes": 728975816,
+            "queued_ns": 54295875,
+            "start": 43209,
+            "width": 1
+          },
+          {
+            "case": 11,
+            "first_token_ns": 500191874,
+            "ns": 506645542,
+            "peak_bytes": 714426804,
+            "queued_ns": 443829583,
+            "start": 118368667,
+            "width": 1
+          },
+          {
+            "case": 15,
+            "first_token_ns": 485744417,
+            "ns": 492482125,
+            "peak_bytes": 731646416,
+            "queued_ns": 427111084,
+            "start": 625018792,
+            "width": 1
+          },
+          {
+            "case": 27,
+            "first_token_ns": 490428083,
+            "ns": 496982625,
+            "peak_bytes": 724437428,
+            "queued_ns": 433719083,
+            "start": 1117506042,
+            "width": 1
+          },
+          {
+            "case": 7,
+            "first_token_ns": 176005917,
+            "ns": 182253958,
+            "peak_bytes": 726141364,
+            "queued_ns": 118283208,
+            "start": 69667,
+            "width": 1
+          },
+          {
+            "case": 6,
+            "first_token_ns": 499437458,
+            "ns": 505622041,
+            "peak_bytes": 711821748,
+            "queued_ns": 442675541,
+            "start": 182328334,
+            "width": 1
+          },
+          {
+            "case": 23,
+            "first_token_ns": 486024667,
+            "ns": 492204833,
+            "peak_bytes": 707643828,
+            "queued_ns": 429532625,
+            "start": 687954459,
+            "width": 1
+          },
+          {
+            "case": 19,
+            "first_token_ns": 490205751,
+            "ns": 496562500,
+            "peak_bytes": 719194548,
+            "queued_ns": 434300459,
+            "start": 1180166959,
+            "width": 1
+          },
+          {
+            "case": 0,
+            "first_token_ns": 237658126,
+            "ns": 244712250,
+            "peak_bytes": 715065780,
+            "queued_ns": 182218792,
+            "start": 90542,
+            "width": 1
+          },
+          {
+            "case": 20,
+            "first_token_ns": 490906875,
+            "ns": 497681042,
+            "peak_bytes": 695224736,
+            "queued_ns": 443132000,
+            "start": 244806542,
+            "width": 1
+          },
+          {
+            "case": 21,
+            "first_token_ns": 493748709,
+            "ns": 500603000,
+            "peak_bytes": 724257208,
+            "queued_ns": 437642792,
+            "start": 742492792,
+            "width": 1
+          },
+          {
+            "case": 24,
+            "first_token_ns": 490234792,
+            "ns": 496711250,
+            "peak_bytes": 725977524,
+            "queued_ns": 433601834,
+            "start": 1243101500,
+            "width": 1
+          },
+          {
+            "case": 12,
+            "first_token_ns": 301999584,
+            "ns": 309186708,
+            "peak_bytes": 728517056,
+            "queued_ns": 244682000,
+            "start": 106792,
+            "width": 1
+          },
+          {
+            "case": 28,
+            "first_token_ns": 489855708,
+            "ns": 496473958,
+            "peak_bytes": 741542368,
+            "queued_ns": 433173958,
+            "start": 309297542,
+            "width": 1
+          },
+          {
+            "case": 30,
+            "first_token_ns": 495280959,
+            "ns": 501687125,
+            "peak_bytes": 726763980,
+            "queued_ns": 437293917,
+            "start": 805776375,
+            "width": 1
+          },
+          {
+            "case": 4,
+            "first_token_ns": 488339250,
+            "ns": 495213166,
+            "peak_bytes": 722553268,
+            "queued_ns": 432329875,
+            "start": 1307467584,
+            "width": 1
+          },
+          {
+            "case": 22,
+            "first_token_ns": 364858000,
+            "ns": 371689709,
+            "peak_bytes": 712804788,
+            "queued_ns": 309160750,
+            "start": 118375,
+            "width": 1
+          },
+          {
+            "case": 2,
+            "first_token_ns": 491986292,
+            "ns": 498725166,
+            "peak_bytes": 730401248,
+            "queued_ns": 433948000,
+            "start": 371812459,
+            "width": 1
+          },
+          {
+            "case": 18,
+            "first_token_ns": 492941875,
+            "ns": 500169708,
+            "peak_bytes": 728648116,
+            "queued_ns": 436903042,
+            "start": 870541792,
+            "width": 1
+          },
+          {
+            "case": 10,
+            "first_token_ns": 482677542,
+            "ns": 490649458,
+            "peak_bytes": 694340000,
+            "queued_ns": 431944875,
+            "start": 1370717042,
+            "width": 1
+          },
+          {
+            "case": 29,
+            "first_token_ns": 493019126,
+            "ns": 499104583,
+            "peak_bytes": 721357236,
+            "queued_ns": 434869209,
+            "start": 137084,
+            "width": 1
+          },
+          {
+            "case": 5,
+            "first_token_ns": 490846375,
+            "ns": 497556250,
+            "peak_bytes": 722651572,
+            "queued_ns": 433974500,
+            "start": 499245417,
+            "width": 1
+          },
+          {
+            "case": 8,
+            "first_token_ns": 494782666,
+            "ns": 501730208,
+            "peak_bytes": 719374772,
+            "queued_ns": 439144916,
+            "start": 996806334,
+            "width": 1
+          },
+          {
+            "case": 16,
+            "first_token_ns": 481103417,
+            "ns": 487750500,
+            "peak_bytes": 720275892,
+            "queued_ns": 425307834,
+            "start": 1498540584,
+            "width": 1
+          },
+          {
+            "case": 9,
+            "first_token_ns": 428363959,
+            "ns": 434887417,
+            "peak_bytes": 723470772,
+            "queued_ns": 371652709,
+            "start": 129625,
+            "width": 1
+          },
+          {
+            "case": 31,
+            "first_token_ns": 491263750,
+            "ns": 498210458,
+            "peak_bytes": 710150580,
+            "queued_ns": 435504125,
+            "start": 435021417,
+            "width": 1
+          },
+          {
+            "case": 3,
+            "first_token_ns": 495177709,
+            "ns": 502732416,
+            "peak_bytes": 719686052,
+            "queued_ns": 437451209,
+            "start": 933236209,
+            "width": 1
+          },
+          {
+            "case": 17,
+            "first_token_ns": 480674917,
+            "ns": 487889167,
+            "peak_bytes": 721422760,
+            "queued_ns": 425378375,
+            "start": 1435972667,
+            "width": 1
+          },
+          {
+            "case": 26,
+            "first_token_ns": 47523583,
+            "ns": 54366709,
+            "peak_bytes": 694700376,
+            "queued_ns": 21833,
+            "start": 0,
+            "width": 1
+          },
+          {
+            "case": 1,
+            "first_token_ns": 500739083,
+            "ns": 507836208,
+            "peak_bytes": 743901660,
+            "queued_ns": 444857125,
+            "start": 54373709,
+            "width": 1
+          },
+          {
+            "case": 13,
+            "first_token_ns": 482527624,
+            "ns": 489936458,
+            "peak_bytes": 694340000,
+            "queued_ns": 434575166,
+            "start": 562214542,
+            "width": 1
+          },
+          {
+            "case": 25,
+            "first_token_ns": 492342251,
+            "ns": 499080166,
+            "peak_bytes": 695224736,
+            "queued_ns": 446364459,
+            "start": 1052156709,
+            "width": 1
+          }
+        ]
+      ]
+    },
+    "rejected": [],
+    "serial": {
+      "first_token_p95_ms": 504.636624,
+      "p95_ms": 511.244084,
+      "peak_mib": 709.4399070739746,
+      "queue_p95_ms": 448.374083,
+      "requests": 64,
+      "requests_by_width": {
+        "1": 64
+      },
+      "requests_per_s": 16.032311954385293,
+      "total_ns": 3991938292
+    }
+  },
+  "policy": {
+    "clients": 8,
+    "source": "52a71ebd538a6ffa66d2c102ff3e76cc0cf61818b1277e52690b0226c9b66e80",
+    "window_ms": 5.0
+  },
+  "selected": "compiled-b4-indexed-kv128-gpu5-5d29dd",
+  "verification": [
+    {
+      "candidate": {
+        "first_token_p95_ms": 468.266209,
+        "p95_ms": 488.543958,
+        "peak_mib": 708.9398651123047,
+        "queue_p95_ms": 252.846125,
+        "requests": 64,
+        "requests_by_width": {
+          "4": 64
+        },
+        "requests_per_s": 18.31147307674614,
+        "total_ns": 3495076542
+      },
+      "confirmation": {
+        "frames": 144,
+        "groups": 18,
+        "values": 21878784
+      },
+      "name": "compiled-b4-indexed-kv128-gpu5-5d29dd",
+      "passes": {
+        "candidate": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 196709749,
+              "ns": 218189208,
+              "peak_bytes": 730040720,
+              "queued_ns": 74958,
+              "start": 40042,
+              "width": 4
+            },
+            {
+              "case": 23,
+              "first_token_ns": 379269708,
+              "ns": 402386334,
+              "peak_bytes": 739740088,
+              "queued_ns": 199593458,
+              "start": 218231125,
+              "width": 4
+            },
+            {
+              "case": 14,
+              "first_token_ns": 407177625,
+              "ns": 428033083,
+              "peak_bytes": 743377328,
+              "queued_ns": 209994125,
+              "start": 620619042,
+              "width": 4
+            },
+            {
+              "case": 9,
+              "first_token_ns": 425111750,
+              "ns": 445113042,
+              "peak_bytes": 739477956,
+              "queued_ns": 206916750,
+              "start": 1048653542,
+              "width": 4
+            },
+            {
+              "case": 21,
+              "first_token_ns": 395481292,
+              "ns": 417830292,
+              "peak_bytes": 726239624,
+              "queued_ns": 218085583,
+              "start": 55917,
+              "width": 4
+            },
+            {
+              "case": 31,
+              "first_token_ns": 390570000,
+              "ns": 412755167,
+              "peak_bytes": 721947008,
+              "queued_ns": 202670166,
+              "start": 417887375,
+              "width": 4
+            },
+            {
+              "case": 19,
+              "first_token_ns": 403722333,
+              "ns": 424938500,
+              "peak_bytes": 725535104,
+              "queued_ns": 217943167,
+              "start": 830650209,
+              "width": 4
+            },
+            {
+              "case": 22,
+              "first_token_ns": 439832167,
+              "ns": 471224166,
+              "peak_bytes": 725780916,
+              "queued_ns": 238108417,
+              "start": 1255594959,
+              "width": 4
+            },
+            {
+              "case": 20,
+              "first_token_ns": 196717749,
+              "ns": 218131000,
+              "peak_bytes": 730040720,
+              "queued_ns": 82958,
+              "start": 32000,
+              "width": 4
+            },
+            {
+              "case": 15,
+              "first_token_ns": 379331083,
+              "ns": 402425166,
+              "peak_bytes": 739740088,
+              "queued_ns": 199654833,
+              "start": 218169459,
+              "width": 4
+            },
+            {
+              "case": 29,
+              "first_token_ns": 407200000,
+              "ns": 428013250,
+              "peak_bytes": 743377328,
+              "queued_ns": 210016500,
+              "start": 620596584,
+              "width": 4
+            },
+            {
+              "case": 18,
+              "first_token_ns": 425151083,
+              "ns": 445101666,
+              "peak_bytes": 739477956,
+              "queued_ns": 206956083,
+              "start": 1048613959,
+              "width": 4
+            },
+            {
+              "case": 3,
+              "first_token_ns": 395391084,
+              "ns": 417800333,
+              "peak_bytes": 726239624,
+              "queued_ns": 217995375,
+              "start": 145334,
+              "width": 4
+            },
+            {
+              "case": 16,
+              "first_token_ns": 390509625,
+              "ns": 412737292,
+              "peak_bytes": 721947008,
+              "queued_ns": 202609791,
+              "start": 417947625,
+              "width": 4
+            },
+            {
+              "case": 0,
+              "first_token_ns": 403683875,
+              "ns": 424930584,
+              "peak_bytes": 725535104,
+              "queued_ns": 217904709,
+              "start": 830689000,
+              "width": 4
+            },
+            {
+              "case": 12,
+              "first_token_ns": 439806084,
+              "ns": 471210792,
+              "peak_bytes": 725780916,
+              "queued_ns": 238082334,
+              "start": 1255621542,
+              "width": 4
+            },
+            {
+              "case": 25,
+              "first_token_ns": 395459542,
+              "ns": 417786250,
+              "peak_bytes": 726239624,
+              "queued_ns": 218063833,
+              "start": 77584,
+              "width": 4
+            },
+            {
+              "case": 28,
+              "first_token_ns": 390589250,
+              "ns": 412861000,
+              "peak_bytes": 721947008,
+              "queued_ns": 202689416,
+              "start": 417867875,
+              "width": 4
+            },
+            {
+              "case": 26,
+              "first_token_ns": 403642083,
+              "ns": 424904916,
+              "peak_bytes": 725535104,
+              "queued_ns": 217862917,
+              "start": 830730959,
+              "width": 4
+            },
+            {
+              "case": 5,
+              "first_token_ns": 439788125,
+              "ns": 471215000,
+              "peak_bytes": 725780916,
+              "queued_ns": 238064375,
+              "start": 1255639500,
+              "width": 4
+            },
+            {
+              "case": 30,
+              "first_token_ns": 395450001,
+              "ns": 417829458,
+              "peak_bytes": 726239624,
+              "queued_ns": 218054292,
+              "start": 87334,
+              "width": 4
+            },
+            {
+              "case": 11,
+              "first_token_ns": 390534417,
+              "ns": 412789208,
+              "peak_bytes": 721947008,
+              "queued_ns": 202634583,
+              "start": 417922542,
+              "width": 4
+            },
+            {
+              "case": 27,
+              "first_token_ns": 403657791,
+              "ns": 424937250,
+              "peak_bytes": 725535104,
+              "queued_ns": 217878625,
+              "start": 830714959,
+              "width": 4
+            },
+            {
+              "case": 7,
+              "first_token_ns": 439773959,
+              "ns": 471142375,
+              "peak_bytes": 725780916,
+              "queued_ns": 238050209,
+              "start": 1255653709,
+              "width": 4
+            },
+            {
+              "case": 6,
+              "first_token_ns": 196734458,
+              "ns": 218235416,
+              "peak_bytes": 730040720,
+              "queued_ns": 99667,
+              "start": 15084,
+              "width": 4
+            },
+            {
+              "case": 2,
+              "first_token_ns": 379246708,
+              "ns": 402352792,
+              "peak_bytes": 739740088,
+              "queued_ns": 199570458,
+              "start": 218254125,
+              "width": 4
+            },
+            {
+              "case": 8,
+              "first_token_ns": 407188333,
+              "ns": 428034750,
+              "peak_bytes": 743377328,
+              "queued_ns": 210004833,
+              "start": 620608334,
+              "width": 4
+            },
+            {
+              "case": 10,
+              "first_token_ns": 425120791,
+              "ns": 445109208,
+              "peak_bytes": 739477956,
+              "queued_ns": 206925791,
+              "start": 1048644542,
+              "width": 4
+            },
+            {
+              "case": 1,
+              "first_token_ns": 196749499,
+              "ns": 218203250,
+              "peak_bytes": 730040720,
+              "queued_ns": 114708,
+              "start": 0,
+              "width": 4
+            },
+            {
+              "case": 4,
+              "first_token_ns": 379293708,
+              "ns": 402363500,
+              "peak_bytes": 739740088,
+              "queued_ns": 199617458,
+              "start": 218207084,
+              "width": 4
+            },
+            {
+              "case": 17,
+              "first_token_ns": 407221166,
+              "ns": 428056584,
+              "peak_bytes": 743377328,
+              "queued_ns": 210037666,
+              "start": 620575250,
+              "width": 4
+            },
+            {
+              "case": 24,
+              "first_token_ns": 425131416,
+              "ns": 445103792,
+              "peak_bytes": 739477956,
+              "queued_ns": 206936416,
+              "start": 1048633750,
+              "width": 4
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 202126291,
+              "ns": 225304791,
+              "peak_bytes": 730548660,
+              "queued_ns": 70208,
+              "start": 41959,
+              "width": 4
+            },
+            {
+              "case": 11,
+              "first_token_ns": 397151958,
+              "ns": 417932917,
+              "peak_bytes": 733153680,
+              "queued_ns": 200809875,
+              "start": 225353875,
+              "width": 4
+            },
+            {
+              "case": 15,
+              "first_token_ns": 436135167,
+              "ns": 455909292,
+              "peak_bytes": 722700684,
+              "queued_ns": 220213917,
+              "start": 643291000,
+              "width": 4
+            },
+            {
+              "case": 27,
+              "first_token_ns": 437350499,
+              "ns": 456208000,
+              "peak_bytes": 690227552,
+              "queued_ns": 252878833,
+              "start": 1099204417,
+              "width": 4
+            },
+            {
+              "case": 7,
+              "first_token_ns": 202113291,
+              "ns": 225322208,
+              "peak_bytes": 730548660,
+              "queued_ns": 57208,
+              "start": 55334,
+              "width": 4
+            },
+            {
+              "case": 6,
+              "first_token_ns": 397127042,
+              "ns": 417932291,
+              "peak_bytes": 733153680,
+              "queued_ns": 200784959,
+              "start": 225379709,
+              "width": 4
+            },
+            {
+              "case": 23,
+              "first_token_ns": 436111458,
+              "ns": 455920083,
+              "peak_bytes": 722700684,
+              "queued_ns": 220190208,
+              "start": 643314709,
+              "width": 4
+            },
+            {
+              "case": 19,
+              "first_token_ns": 437317791,
+              "ns": 456257084,
+              "peak_bytes": 690227552,
+              "queued_ns": 252846125,
+              "start": 1099237250,
+              "width": 4
+            },
+            {
+              "case": 0,
+              "first_token_ns": 202105083,
+              "ns": 225326625,
+              "peak_bytes": 730548660,
+              "queued_ns": 49000,
+              "start": 63417,
+              "width": 4
+            },
+            {
+              "case": 20,
+              "first_token_ns": 397115250,
+              "ns": 417940167,
+              "peak_bytes": 733153680,
+              "queued_ns": 200773167,
+              "start": 225391542,
+              "width": 4
+            },
+            {
+              "case": 21,
+              "first_token_ns": 436090875,
+              "ns": 455887208,
+              "peak_bytes": 722700684,
+              "queued_ns": 220169625,
+              "start": 643333709,
+              "width": 4
+            },
+            {
+              "case": 24,
+              "first_token_ns": 437331916,
+              "ns": 456261125,
+              "peak_bytes": 690227552,
+              "queued_ns": 252860250,
+              "start": 1099223084,
+              "width": 4
+            },
+            {
+              "case": 12,
+              "first_token_ns": 403700625,
+              "ns": 426163875,
+              "peak_bytes": 723814816,
+              "queued_ns": 225209375,
+              "start": 72500,
+              "width": 4
+            },
+            {
+              "case": 28,
+              "first_token_ns": 412526375,
+              "ns": 437331792,
+              "peak_bytes": 732039572,
+              "queued_ns": 216992083,
+              "start": 426239667,
+              "width": 4
+            },
+            {
+              "case": 30,
+              "first_token_ns": 468278917,
+              "ns": 488577833,
+              "peak_bytes": 705268084,
+              "queued_ns": 235569500,
+              "start": 863573334,
+              "width": 4
+            },
+            {
+              "case": 4,
+              "first_token_ns": 394352208,
+              "ns": 416005750,
+              "peak_bytes": 708495762,
+              "queued_ns": 203239208,
+              "start": 1352156709,
+              "width": 4
+            },
+            {
+              "case": 22,
+              "first_token_ns": 403693833,
+              "ns": 426116666,
+              "peak_bytes": 723814816,
+              "queued_ns": 225202583,
+              "start": 79334,
+              "width": 4
+            },
+            {
+              "case": 2,
+              "first_token_ns": 412564584,
+              "ns": 437324042,
+              "peak_bytes": 732039572,
+              "queued_ns": 217030292,
+              "start": 426200042,
+              "width": 4
+            },
+            {
+              "case": 18,
+              "first_token_ns": 468323959,
+              "ns": 488572542,
+              "peak_bytes": 705268084,
+              "queued_ns": 235614542,
+              "start": 863527875,
+              "width": 4
+            },
+            {
+              "case": 10,
+              "first_token_ns": 394401041,
+              "ns": 416033875,
+              "peak_bytes": 708495762,
+              "queued_ns": 203288041,
+              "start": 1352107709,
+              "width": 4
+            },
+            {
+              "case": 29,
+              "first_token_ns": 403687250,
+              "ns": 426134834,
+              "peak_bytes": 723814816,
+              "queued_ns": 225196000,
+              "start": 85875,
+              "width": 4
+            },
+            {
+              "case": 5,
+              "first_token_ns": 412543625,
+              "ns": 437326667,
+              "peak_bytes": 732039572,
+              "queued_ns": 217009333,
+              "start": 426222542,
+              "width": 4
+            },
+            {
+              "case": 8,
+              "first_token_ns": 468299125,
+              "ns": 488943750,
+              "peak_bytes": 705268084,
+              "queued_ns": 235589708,
+              "start": 863552875,
+              "width": 4
+            },
+            {
+              "case": 16,
+              "first_token_ns": 394009416,
+              "ns": 415722417,
+              "peak_bytes": 708495762,
+              "queued_ns": 202896416,
+              "start": 1352499625,
+              "width": 4
+            },
+            {
+              "case": 9,
+              "first_token_ns": 403679542,
+              "ns": 426164042,
+              "peak_bytes": 723814816,
+              "queued_ns": 225188292,
+              "start": 93625,
+              "width": 4
+            },
+            {
+              "case": 31,
+              "first_token_ns": 412506750,
+              "ns": 437324875,
+              "peak_bytes": 732039572,
+              "queued_ns": 216972458,
+              "start": 426259417,
+              "width": 4
+            },
+            {
+              "case": 3,
+              "first_token_ns": 468266209,
+              "ns": 488543958,
+              "peak_bytes": 705268084,
+              "queued_ns": 235556792,
+              "start": 863585959,
+              "width": 4
+            },
+            {
+              "case": 17,
+              "first_token_ns": 394376291,
+              "ns": 416061250,
+              "peak_bytes": 708495762,
+              "queued_ns": 203263291,
+              "start": 1352132875,
+              "width": 4
+            },
+            {
+              "case": 26,
+              "first_token_ns": 202168083,
+              "ns": 225304042,
+              "peak_bytes": 730548660,
+              "queued_ns": 112000,
+              "start": 0,
+              "width": 4
+            },
+            {
+              "case": 1,
+              "first_token_ns": 397195125,
+              "ns": 417945083,
+              "peak_bytes": 733153680,
+              "queued_ns": 200853042,
+              "start": 225307917,
+              "width": 4
+            },
+            {
+              "case": 13,
+              "first_token_ns": 436166250,
+              "ns": 455908292,
+              "peak_bytes": 722700684,
+              "queued_ns": 220245000,
+              "start": 643259375,
+              "width": 4
+            },
+            {
+              "case": 25,
+              "first_token_ns": 437381916,
+              "ns": 456300000,
+              "peak_bytes": 690227552,
+              "queued_ns": 252910250,
+              "start": 1099172750,
+              "width": 4
+            }
+          ]
+        ],
+        "serial": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 122025792,
+              "ns": 130983083,
+              "peak_bytes": 688392570,
+              "queued_ns": 65506125,
+              "start": 54500,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 481423459,
+              "ns": 488072542,
+              "peak_bytes": 691997088,
+              "queued_ns": 433353250,
+              "start": 131041541,
+              "width": 1
+            },
+            {
+              "case": 14,
+              "first_token_ns": 487441167,
+              "ns": 494604459,
+              "peak_bytes": 709265824,
+              "queued_ns": 430919833,
+              "start": 619117416,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 484652376,
+              "ns": 491598708,
+              "peak_bytes": 695224736,
+              "queued_ns": 437620709,
+              "start": 1113726500,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 190398626,
+              "ns": 196569292,
+              "peak_bytes": 673384804,
+              "queued_ns": 130953542,
+              "start": 63833,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 479446458,
+              "ns": 486000417,
+              "peak_bytes": 712935860,
+              "queued_ns": 422461958,
+              "start": 196638083,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 489133000,
+              "ns": 495846417,
+              "peak_bytes": 718047668,
+              "queued_ns": 431064583,
+              "start": 682642458,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 483555000,
+              "ns": 490022416,
+              "peak_bytes": 706709940,
+              "queued_ns": 426815875,
+              "start": 1178493750,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 255222958,
+              "ns": 262330084,
+              "peak_bytes": 703728012,
+              "queued_ns": 196540708,
+              "start": 79666,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 467586584,
+              "ns": 475110500,
+              "peak_bytes": 691997088,
+              "queued_ns": 420211625,
+              "start": 262413041,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 496646416,
+              "ns": 503799459,
+              "peak_bytes": 726763960,
+              "queued_ns": 440930291,
+              "start": 737527541,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 484524666,
+              "ns": 490861708,
+              "peak_bytes": 727321020,
+              "queued_ns": 427168958,
+              "start": 1241331833,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 493177792,
+              "ns": 499918958,
+              "peak_bytes": 694339980,
+              "queued_ns": 444057875,
+              "start": 136000,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 478285792,
+              "ns": 484711917,
+              "peak_bytes": 720275892,
+              "queued_ns": 422017875,
+              "start": 500061416,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 494179624,
+              "ns": 501699834,
+              "peak_bytes": 719292852,
+              "queued_ns": 436083458,
+              "start": 984777541,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 482035126,
+              "ns": 488888000,
+              "peak_bytes": 696043936,
+              "queued_ns": 434394334,
+              "start": 1486483500,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 308557000,
+              "ns": 315985208,
+              "peak_bytes": 695224716,
+              "queued_ns": 262303500,
+              "start": 90958,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 471735083,
+              "ns": 479128708,
+              "peak_bytes": 694340000,
+              "queued_ns": 421429833,
+              "start": 316080208,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 502265000,
+              "ns": 508868625,
+              "peak_bytes": 719292852,
+              "queued_ns": 446102459,
+              "start": 795213291,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 484455999,
+              "ns": 491770083,
+              "peak_bytes": 712083880,
+              "queued_ns": 428094041,
+              "start": 1304085625,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 373275417,
+              "ns": 380086958,
+              "peak_bytes": 704022924,
+              "queued_ns": 315952625,
+              "start": 98083,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 472349625,
+              "ns": 478651125,
+              "peak_bytes": 714426804,
+              "queued_ns": 415007250,
+              "start": 380189541,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 493169167,
+              "ns": 499334459,
+              "peak_bytes": 695224736,
+              "queued_ns": 445222292,
+              "start": 858845916,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 494432416,
+              "ns": 502835959,
+              "peak_bytes": 733399500,
+              "queued_ns": 437649541,
+              "start": 1358184666,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 437392000,
+              "ns": 444116500,
+              "peak_bytes": 691898764,
+              "queued_ns": 380063542,
+              "start": 104041,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 471688000,
+              "ns": 477866125,
+              "peak_bytes": 716147124,
+              "queued_ns": 414601709,
+              "start": 444224916,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 491835833,
+              "ns": 498779791,
+              "peak_bytes": 715934132,
+              "queued_ns": 436073666,
+              "start": 922095625,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 493249916,
+              "ns": 500017250,
+              "peak_bytes": 695224736,
+              "queued_ns": 440109791,
+              "start": 1420879958,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 57958417,
+              "ns": 65577791,
+              "peak_bytes": 661489996,
+              "queued_ns": 25417,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 491672625,
+              "ns": 498829500,
+              "peak_bytes": 719571368,
+              "queued_ns": 434447875,
+              "start": 65580833,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 478162958,
+              "ns": 485638292,
+              "peak_bytes": 716933536,
+              "queued_ns": 420332000,
+              "start": 564414666,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 494955375,
+              "ns": 501302083,
+              "peak_bytes": 712804788,
+              "queued_ns": 436393000,
+              "start": 1050056583,
+              "width": 1
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 124059959,
+              "ns": 130602500,
+              "peak_bytes": 690375054,
+              "queued_ns": 66584709,
+              "start": 49417,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 483626791,
+              "ns": 490182333,
+              "peak_bytes": 714426804,
+              "queued_ns": 427265958,
+              "start": 130657542,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 483314667,
+              "ns": 489976000,
+              "peak_bytes": 695814568,
+              "queued_ns": 432862917,
+              "start": 620844500,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 463523250,
+              "ns": 470016708,
+              "peak_bytes": 695224736,
+              "queued_ns": 416106417,
+              "start": 1110827792,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 187882249,
+              "ns": 194889250,
+              "peak_bytes": 724257208,
+              "queued_ns": 130571833,
+              "start": 66584,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 481688084,
+              "ns": 488460084,
+              "peak_bytes": 712395188,
+              "queued_ns": 425861292,
+              "start": 194960125,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 475432541,
+              "ns": 482158458,
+              "peak_bytes": 693963170,
+              "queued_ns": 427373000,
+              "start": 683426084,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 475358709,
+              "ns": 482466625,
+              "peak_bytes": 713198004,
+              "queued_ns": 415238667,
+              "start": 1165589375,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 370746917,
+              "ns": 377926833,
+              "peak_bytes": 719129012,
+              "queued_ns": 313069792,
+              "start": 103084,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 479831333,
+              "ns": 486237292,
+              "peak_bytes": 721602996,
+              "queued_ns": 422603625,
+              "start": 378034125,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 483780417,
+              "ns": 490423125,
+              "peak_bytes": 704907680,
+              "queued_ns": 427561250,
+              "start": 864275250,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 484444583,
+              "ns": 491202833,
+              "peak_bytes": 711543220,
+              "queued_ns": 428813250,
+              "start": 1354703084,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 243002958,
+              "ns": 249694333,
+              "peak_bytes": 697436584,
+              "queued_ns": 194856208,
+              "start": 83042,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 481806041,
+              "ns": 488330459,
+              "peak_bytes": 694340000,
+              "queued_ns": 433624708,
+              "start": 249783500,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 483099251,
+              "ns": 490554417,
+              "peak_bytes": 711346612,
+              "queued_ns": 427448167,
+              "start": 738118292,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 481442126,
+              "ns": 488613541,
+              "peak_bytes": 719571368,
+              "queued_ns": 419352834,
+              "start": 1228677459,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 487124208,
+              "ns": 494435125,
+              "peak_bytes": 705989044,
+              "queued_ns": 431211833,
+              "start": 132834,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 489640833,
+              "ns": 496231917,
+              "peak_bytes": 722553268,
+              "queued_ns": 431933792,
+              "start": 494572750,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 476347333,
+              "ns": 482932500,
+              "peak_bytes": 727894460,
+              "queued_ns": 418857958,
+              "start": 990809167,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 484296792,
+              "ns": 490667833,
+              "peak_bytes": 695224736,
+              "queued_ns": 435600250,
+              "start": 1473747584,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 306674458,
+              "ns": 313102625,
+              "peak_bytes": 717523364,
+              "queued_ns": 249655000,
+              "start": 93875,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 480353500,
+              "ns": 487450708,
+              "peak_bytes": 710838702,
+              "queued_ns": 424900000,
+              "start": 313200584,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 484593957,
+              "ns": 491196916,
+              "peak_bytes": 704858548,
+              "queued_ns": 428001416,
+              "start": 800654834,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 484088209,
+              "ns": 491672125,
+              "peak_bytes": 704907680,
+              "queued_ns": 425378709,
+              "start": 1291856375,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 424495875,
+              "ns": 431242500,
+              "peak_bytes": 695224736,
+              "queued_ns": 377892250,
+              "start": 119959,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 487790833,
+              "ns": 495153667,
+              "peak_bytes": 722553268,
+              "queued_ns": 432889666,
+              "start": 431366542,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 476339584,
+              "ns": 483165542,
+              "peak_bytes": 694340000,
+              "queued_ns": 428157917,
+              "start": 926524292,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 493284417,
+              "ns": 499667875,
+              "peak_bytes": 733448628,
+              "queued_ns": 436189125,
+              "start": 1409694542,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 59570332,
+              "ns": 66646209,
+              "peak_bytes": 704072056,
+              "queued_ns": 33916,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 484918749,
+              "ns": 491290125,
+              "peak_bytes": 709609908,
+              "queued_ns": 427889708,
+              "start": 66650875,
+              "width": 1
+            },
+            {
+              "case": 13,
+              "first_token_ns": 489397875,
+              "ns": 495777333,
+              "peak_bytes": 715540916,
+              "queued_ns": 432845042,
+              "start": 557945292,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 465983084,
+              "ns": 473217208,
+              "peak_bytes": 695224736,
+              "queued_ns": 419988709,
+              "start": 1053727084,
+              "width": 1
+            }
+          ]
+        ]
+      },
+      "rejected": [],
+      "serial": {
+        "first_token_p95_ms": 494.432416,
+        "p95_ms": 501.699834,
+        "peak_mib": 699.471118927002,
+        "queue_p95_ms": 440.930291,
+        "requests": 64,
+        "requests_by_width": {
+          "1": 64
+        },
+        "requests_per_s": 16.244533358858302,
+        "total_ns": 3939786917
+      }
+    },
+    {
+      "candidate": {
+        "first_token_p95_ms": 444.098792,
+        "p95_ms": 458.239833,
+        "peak_mib": 703.252368927002,
+        "queue_p95_ms": 348.17125,
+        "requests": 64,
+        "requests_by_width": {
+          "2": 64
+        },
+        "requests_per_s": 18.086416190055452,
+        "total_ns": 3538567250
+      },
+      "confirmation": {
+        "frames": 140,
+        "groups": 35,
+        "values": 21271040
+      },
+      "name": "compiled-b2-indexed-kv64-gpu5-5d29dd",
+      "passes": {
+        "candidate": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 425742291,
+              "ns": 440037625,
+              "peak_bytes": 717244840,
+              "queued_ns": 325269166,
+              "start": 153583,
+              "width": 2
+            },
+            {
+              "case": 23,
+              "first_token_ns": 420444083,
+              "ns": 435039333,
+              "peak_bytes": 712001908,
+              "queued_ns": 337063041,
+              "start": 440193833,
+              "width": 2
+            },
+            {
+              "case": 14,
+              "first_token_ns": 443340667,
+              "ns": 457802417,
+              "peak_bytes": 737413556,
+              "queued_ns": 337765083,
+              "start": 875237333,
+              "width": 2
+            },
+            {
+              "case": 9,
+              "first_token_ns": 419402875,
+              "ns": 433950208,
+              "peak_bytes": 725404080,
+              "queued_ns": 329063292,
+              "start": 1333044708,
+              "width": 2
+            },
+            {
+              "case": 21,
+              "first_token_ns": 215190583,
+              "ns": 229568875,
+              "peak_bytes": 729729440,
+              "queued_ns": 115085125,
+              "start": 94125,
+              "width": 2
+            },
+            {
+              "case": 31,
+              "first_token_ns": 427208833,
+              "ns": 440849250,
+              "peak_bytes": 724142464,
+              "queued_ns": 326425000,
+              "start": 229667041,
+              "width": 2
+            },
+            {
+              "case": 19,
+              "first_token_ns": 412077208,
+              "ns": 426764042,
+              "peak_bytes": 712395144,
+              "queued_ns": 321044250,
+              "start": 670522333,
+              "width": 2
+            },
+            {
+              "case": 22,
+              "first_token_ns": 444098792,
+              "ns": 458239833,
+              "peak_bytes": 732694984,
+              "queued_ns": 342264583,
+              "start": 1097289000,
+              "width": 2
+            },
+            {
+              "case": 20,
+              "first_token_ns": 425728750,
+              "ns": 439996500,
+              "peak_bytes": 717244840,
+              "queued_ns": 325255625,
+              "start": 167458,
+              "width": 2
+            },
+            {
+              "case": 15,
+              "first_token_ns": 420469417,
+              "ns": 435091583,
+              "peak_bytes": 712001908,
+              "queued_ns": 337088375,
+              "start": 440168333,
+              "width": 2
+            },
+            {
+              "case": 29,
+              "first_token_ns": 443315001,
+              "ns": 457805958,
+              "peak_bytes": 737413556,
+              "queued_ns": 337739417,
+              "start": 875263083,
+              "width": 2
+            },
+            {
+              "case": 18,
+              "first_token_ns": 419376875,
+              "ns": 433891583,
+              "peak_bytes": 725404080,
+              "queued_ns": 329037292,
+              "start": 1333071125,
+              "width": 2
+            },
+            {
+              "case": 3,
+              "first_token_ns": 311461208,
+              "ns": 325322000,
+              "peak_bytes": 712739188,
+              "queued_ns": 229534541,
+              "start": 116250,
+              "width": 2
+            },
+            {
+              "case": 16,
+              "first_token_ns": 437653041,
+              "ns": 451866958,
+              "peak_bytes": 718588300,
+              "queued_ns": 345017583,
+              "start": 325442375,
+              "width": 2
+            },
+            {
+              "case": 0,
+              "first_token_ns": 421179999,
+              "ns": 435755792,
+              "peak_bytes": 730401184,
+              "queued_ns": 319925958,
+              "start": 777311583,
+              "width": 2
+            },
+            {
+              "case": 12,
+              "first_token_ns": 434860626,
+              "ns": 449056667,
+              "peak_bytes": 715295108,
+              "queued_ns": 342422292,
+              "start": 1213070291,
+              "width": 2
+            },
+            {
+              "case": 25,
+              "first_token_ns": 311443083,
+              "ns": 325326292,
+              "peak_bytes": 712739188,
+              "queued_ns": 229516416,
+              "start": 134083,
+              "width": 2
+            },
+            {
+              "case": 28,
+              "first_token_ns": 437633499,
+              "ns": 451816625,
+              "peak_bytes": 718588300,
+              "queued_ns": 344998041,
+              "start": 325462083,
+              "width": 2
+            },
+            {
+              "case": 26,
+              "first_token_ns": 421206374,
+              "ns": 435742334,
+              "peak_bytes": 730401184,
+              "queued_ns": 319952333,
+              "start": 777284916,
+              "width": 2
+            },
+            {
+              "case": 5,
+              "first_token_ns": 434897209,
+              "ns": 449122667,
+              "peak_bytes": 715295108,
+              "queued_ns": 342458875,
+              "start": 1213033291,
+              "width": 2
+            },
+            {
+              "case": 30,
+              "first_token_ns": 215177083,
+              "ns": 229577000,
+              "peak_bytes": 729729440,
+              "queued_ns": 115071625,
+              "start": 107916,
+              "width": 2
+            },
+            {
+              "case": 11,
+              "first_token_ns": 427189499,
+              "ns": 440790125,
+              "peak_bytes": 724142464,
+              "queued_ns": 326405666,
+              "start": 229686666,
+              "width": 2
+            },
+            {
+              "case": 27,
+              "first_token_ns": 412119208,
+              "ns": 426776375,
+              "peak_bytes": 712395144,
+              "queued_ns": 321086250,
+              "start": 670480416,
+              "width": 2
+            },
+            {
+              "case": 7,
+              "first_token_ns": 444125084,
+              "ns": 458243792,
+              "peak_bytes": 732694984,
+              "queued_ns": 342290875,
+              "start": 1097262416,
+              "width": 2
+            },
+            {
+              "case": 6,
+              "first_token_ns": 101019583,
+              "ns": 115147458,
+              "peak_bytes": 718244276,
+              "queued_ns": 24208,
+              "start": 48250,
+              "width": 2
+            },
+            {
+              "case": 2,
+              "first_token_ns": 426215000,
+              "ns": 440964459,
+              "peak_bytes": 722766244,
+              "queued_ns": 324953458,
+              "start": 115198916,
+              "width": 2
+            },
+            {
+              "case": 8,
+              "first_token_ns": 421079083,
+              "ns": 435416667,
+              "peak_bytes": 723913136,
+              "queued_ns": 319054583,
+              "start": 556167666,
+              "width": 2
+            },
+            {
+              "case": 10,
+              "first_token_ns": 433695792,
+              "ns": 447975667,
+              "peak_bytes": 701352296,
+              "queued_ns": 341433334,
+              "start": 991588208,
+              "width": 2
+            },
+            {
+              "case": 1,
+              "first_token_ns": 101067416,
+              "ns": 115236708,
+              "peak_bytes": 718244276,
+              "queued_ns": 72041,
+              "start": 0,
+              "width": 2
+            },
+            {
+              "case": 4,
+              "first_token_ns": 426170792,
+              "ns": 440871125,
+              "peak_bytes": 722766244,
+              "queued_ns": 324909250,
+              "start": 115242833,
+              "width": 2
+            },
+            {
+              "case": 17,
+              "first_token_ns": 421122875,
+              "ns": 435485833,
+              "peak_bytes": 723913136,
+              "queued_ns": 319098375,
+              "start": 556123458,
+              "width": 2
+            },
+            {
+              "case": 24,
+              "first_token_ns": 433672583,
+              "ns": 447973750,
+              "peak_bytes": 701352296,
+              "queued_ns": 341410125,
+              "start": 991611708,
+              "width": 2
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 206798959,
+              "ns": 221874708,
+              "peak_bytes": 737413556,
+              "queued_ns": 106283625,
+              "start": 79959,
+              "width": 2
+            },
+            {
+              "case": 11,
+              "first_token_ns": 433347833,
+              "ns": 445101167,
+              "peak_bytes": 711199104,
+              "queued_ns": 327248833,
+              "start": 221959042,
+              "width": 2
+            },
+            {
+              "case": 15,
+              "first_token_ns": 440096458,
+              "ns": 454495416,
+              "peak_bytes": 692046160,
+              "queued_ns": 348191125,
+              "start": 667065709,
+              "width": 2
+            },
+            {
+              "case": 27,
+              "first_token_ns": 413115375,
+              "ns": 427144959,
+              "peak_bytes": 716654976,
+              "queued_ns": 322091209,
+              "start": 1121565500,
+              "width": 2
+            },
+            {
+              "case": 7,
+              "first_token_ns": 322979249,
+              "ns": 337385833,
+              "peak_bytes": 730745280,
+              "queued_ns": 221840208,
+              "start": 101334,
+              "width": 2
+            },
+            {
+              "case": 6,
+              "first_token_ns": 430879167,
+              "ns": 445560667,
+              "peak_bytes": 714279296,
+              "queued_ns": 329553500,
+              "start": 337491792,
+              "width": 2
+            },
+            {
+              "case": 23,
+              "first_token_ns": 431245333,
+              "ns": 446532500,
+              "peak_bytes": 708069752,
+              "queued_ns": 338457375,
+              "start": 783057500,
+              "width": 2
+            },
+            {
+              "case": 19,
+              "first_token_ns": 419535958,
+              "ns": 434161708,
+              "peak_bytes": 714819976,
+              "queued_ns": 319101583,
+              "start": 1229591792,
+              "width": 2
+            },
+            {
+              "case": 0,
+              "first_token_ns": 322968791,
+              "ns": 337431000,
+              "peak_bytes": 730745280,
+              "queued_ns": 221829750,
+              "start": 111750,
+              "width": 2
+            },
+            {
+              "case": 20,
+              "first_token_ns": 430822292,
+              "ns": 445533375,
+              "peak_bytes": 714279296,
+              "queued_ns": 329496625,
+              "start": 337548459,
+              "width": 2
+            },
+            {
+              "case": 21,
+              "first_token_ns": 431219125,
+              "ns": 446479625,
+              "peak_bytes": 708069752,
+              "queued_ns": 338431167,
+              "start": 783084292,
+              "width": 2
+            },
+            {
+              "case": 24,
+              "first_token_ns": 419558375,
+              "ns": 434207375,
+              "peak_bytes": 714819976,
+              "queued_ns": 319124000,
+              "start": 1229569292,
+              "width": 2
+            },
+            {
+              "case": 12,
+              "first_token_ns": 93092333,
+              "ns": 106348334,
+              "peak_bytes": 714344816,
+              "queued_ns": 18708,
+              "start": 33500,
+              "width": 2
+            },
+            {
+              "case": 28,
+              "first_token_ns": 428572042,
+              "ns": 442841166,
+              "peak_bytes": 703449480,
+              "queued_ns": 336208875,
+              "start": 106385709,
+              "width": 2
+            },
+            {
+              "case": 30,
+              "first_token_ns": 451612667,
+              "ns": 466066667,
+              "peak_bytes": 722487688,
+              "queued_ns": 350699542,
+              "start": 549231417,
+              "width": 2
+            },
+            {
+              "case": 4,
+              "first_token_ns": 414111041,
+              "ns": 428368917,
+              "peak_bytes": 722733476,
+              "queued_ns": 322283250,
+              "start": 1015301750,
+              "width": 2
+            },
+            {
+              "case": 22,
+              "first_token_ns": 429168750,
+              "ns": 442468917,
+              "peak_bytes": 715950464,
+              "queued_ns": 337326958,
+              "start": 145500,
+              "width": 2
+            },
+            {
+              "case": 2,
+              "first_token_ns": 443280750,
+              "ns": 457330542,
+              "peak_bytes": 725748116,
+              "queued_ns": 340416125,
+              "start": 442618375,
+              "width": 2
+            },
+            {
+              "case": 18,
+              "first_token_ns": 423867626,
+              "ns": 437647208,
+              "peak_bytes": 729876932,
+              "queued_ns": 329588292,
+              "start": 899955584,
+              "width": 2
+            },
+            {
+              "case": 10,
+              "first_token_ns": 419514666,
+              "ns": 433963334,
+              "peak_bytes": 720079260,
+              "queued_ns": 326078000,
+              "start": 1337609000,
+              "width": 2
+            },
+            {
+              "case": 29,
+              "first_token_ns": 206787292,
+              "ns": 221889708,
+              "peak_bytes": 737413556,
+              "queued_ns": 106271958,
+              "start": 91834,
+              "width": 2
+            },
+            {
+              "case": 5,
+              "first_token_ns": 433322291,
+              "ns": 445099208,
+              "peak_bytes": 711199104,
+              "queued_ns": 327223291,
+              "start": 221984709,
+              "width": 2
+            },
+            {
+              "case": 8,
+              "first_token_ns": 440076583,
+              "ns": 454446334,
+              "peak_bytes": 692046160,
+              "queued_ns": 348171250,
+              "start": 667085875,
+              "width": 2
+            },
+            {
+              "case": 16,
+              "first_token_ns": 413144916,
+              "ns": 427201084,
+              "peak_bytes": 716654976,
+              "queued_ns": 322120750,
+              "start": 1121535875,
+              "width": 2
+            },
+            {
+              "case": 9,
+              "first_token_ns": 429192375,
+              "ns": 442522125,
+              "peak_bytes": 715950464,
+              "queued_ns": 337350583,
+              "start": 122375,
+              "width": 2
+            },
+            {
+              "case": 31,
+              "first_token_ns": 443251375,
+              "ns": 457339166,
+              "peak_bytes": 725748116,
+              "queued_ns": 340386750,
+              "start": 442647709,
+              "width": 2
+            },
+            {
+              "case": 3,
+              "first_token_ns": 423831334,
+              "ns": 437652542,
+              "peak_bytes": 729876932,
+              "queued_ns": 329552000,
+              "start": 899992000,
+              "width": 2
+            },
+            {
+              "case": 17,
+              "first_token_ns": 419473916,
+              "ns": 433901709,
+              "peak_bytes": 720079260,
+              "queued_ns": 326037250,
+              "start": 1337650625,
+              "width": 2
+            },
+            {
+              "case": 26,
+              "first_token_ns": 93125166,
+              "ns": 106407834,
+              "peak_bytes": 714344816,
+              "queued_ns": 51541,
+              "start": 0,
+              "width": 2
+            },
+            {
+              "case": 1,
+              "first_token_ns": 428546959,
+              "ns": 442841667,
+              "peak_bytes": 703449480,
+              "queued_ns": 336183792,
+              "start": 106410750,
+              "width": 2
+            },
+            {
+              "case": 13,
+              "first_token_ns": 451590167,
+              "ns": 466016792,
+              "peak_bytes": 722487688,
+              "queued_ns": 350677042,
+              "start": 549254042,
+              "width": 2
+            },
+            {
+              "case": 25,
+              "first_token_ns": 414136916,
+              "ns": 428422375,
+              "peak_bytes": 722733476,
+              "queued_ns": 322309125,
+              "start": 1015275709,
+              "width": 2
+            }
+          ]
+        ],
+        "serial": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 120141250,
+              "ns": 126543583,
+              "peak_bytes": 718358944,
+              "queued_ns": 63183417,
+              "start": 51375,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 488971666,
+              "ns": 499498542,
+              "peak_bytes": 691997088,
+              "queued_ns": 431984416,
+              "start": 126598458,
+              "width": 1
+            },
+            {
+              "case": 14,
+              "first_token_ns": 500758459,
+              "ns": 508149666,
+              "peak_bytes": 733612468,
+              "queued_ns": 444757250,
+              "start": 626103042,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 478646542,
+              "ns": 484706250,
+              "peak_bytes": 695224736,
+              "queued_ns": 430286667,
+              "start": 1134260333,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 428656209,
+              "ns": 435911042,
+              "peak_bytes": 720275872,
+              "queued_ns": 371221417,
+              "start": 148833,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 508253625,
+              "ns": 515317250,
+              "peak_bytes": 722553268,
+              "queued_ns": 452590166,
+              "start": 436064958,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 479446291,
+              "ns": 486277625,
+              "peak_bytes": 725158324,
+              "queued_ns": 423274541,
+              "start": 951386250,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 475975750,
+              "ns": 482613041,
+              "peak_bytes": 700221876,
+              "queued_ns": 418379542,
+              "start": 1437668042,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 183028334,
+              "ns": 189637958,
+              "peak_bytes": 722553248,
+              "queued_ns": 126501542,
+              "start": 74625,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 493754376,
+              "ns": 503408833,
+              "peak_bytes": 691997088,
+              "queued_ns": 436356084,
+              "start": 189717417,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 497618833,
+              "ns": 504278791,
+              "peak_bytes": 727779768,
+              "queued_ns": 441100708,
+              "start": 693131167,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 478734083,
+              "ns": 485356916,
+              "peak_bytes": 730106312,
+              "queued_ns": 421537667,
+              "start": 1197414667,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 237363500,
+              "ns": 244367167,
+              "peak_bytes": 694339980,
+              "queued_ns": 189608833,
+              "start": 92083,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 511469833,
+              "ns": 518241292,
+              "peak_bytes": 704907680,
+              "queued_ns": 448643917,
+              "start": 244462708,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 489519251,
+              "ns": 496626917,
+              "peak_bytes": 719292852,
+              "queued_ns": 434667084,
+              "start": 762708083,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 471743625,
+              "ns": 479055458,
+              "peak_bytes": 695224736,
+              "queued_ns": 423417625,
+              "start": 1259338875,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 484219833,
+              "ns": 490795750,
+              "peak_bytes": 695224716,
+              "queued_ns": 435753041,
+              "start": 287583,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 508179041,
+              "ns": 515717583,
+              "peak_bytes": 696388000,
+              "queued_ns": 460276875,
+              "start": 491086917,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 488132792,
+              "ns": 494800625,
+              "peak_bytes": 716130740,
+              "queued_ns": 430839458,
+              "start": 1006808708,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 475942333,
+              "ns": 482749375,
+              "peak_bytes": 714885556,
+              "queued_ns": 418652625,
+              "start": 1501613500,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 299997376,
+              "ns": 307340875,
+              "peak_bytes": 719292832,
+              "queued_ns": 244333209,
+              "start": 111875,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 511295084,
+              "ns": 518191458,
+              "peak_bytes": 714426804,
+              "queued_ns": 455229667,
+              "start": 307457000,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 479228375,
+              "ns": 486384000,
+              "peak_bytes": 695224736,
+              "queued_ns": 433666625,
+              "start": 825653458,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 482615291,
+              "ns": 489259333,
+              "peak_bytes": 729024972,
+              "queued_ns": 426335958,
+              "start": 1312042042,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 364567250,
+              "ns": 371249208,
+              "peak_bytes": 714426784,
+              "queued_ns": 307305583,
+              "start": 131417,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 509916333,
+              "ns": 517285875,
+              "peak_bytes": 718113204,
+              "queued_ns": 454252042,
+              "start": 371385458,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 478620499,
+              "ns": 485994750,
+              "peak_bytes": 718801332,
+              "queued_ns": 423352333,
+              "start": 888675542,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 474298541,
+              "ns": 481388375,
+              "peak_bytes": 695224736,
+              "queued_ns": 426613166,
+              "start": 1374674917,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 56792667,
+              "ns": 63245708,
+              "peak_bytes": 719653280,
+              "queued_ns": 34084,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 483813583,
+              "ns": 495354042,
+              "peak_bytes": 726895036,
+              "queued_ns": 427817875,
+              "start": 63249583,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 505612292,
+              "ns": 512270917,
+              "peak_bytes": 723290548,
+              "queued_ns": 448175375,
+              "start": 558608583,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 486982666,
+              "ns": 493677125,
+              "peak_bytes": 712526260,
+              "queued_ns": 430708958,
+              "start": 1070884042,
+              "width": 1
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 119017083,
+              "ns": 126226791,
+              "peak_bytes": 731597236,
+              "queued_ns": 63237875,
+              "start": 39584,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 482182209,
+              "ns": 489335417,
+              "peak_bytes": 714426804,
+              "queued_ns": 425697209,
+              "start": 126269875,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 483700792,
+              "ns": 490992708,
+              "peak_bytes": 691997088,
+              "queued_ns": 435756875,
+              "start": 615609167,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 464973582,
+              "ns": 471951834,
+              "peak_bytes": 695224736,
+              "queued_ns": 418357041,
+              "start": 1106606125,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 182387292,
+              "ns": 189125708,
+              "peak_bytes": 738232772,
+              "queued_ns": 126205125,
+              "start": 50667,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 482590584,
+              "ns": 489874625,
+              "peak_bytes": 712755636,
+              "queued_ns": 426411375,
+              "start": 189179417,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 475449625,
+              "ns": 482839459,
+              "peak_bytes": 691997088,
+              "queued_ns": 427529000,
+              "start": 679059125,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 472946584,
+              "ns": 479834000,
+              "peak_bytes": 725158324,
+              "queued_ns": 416637542,
+              "start": 1161902334,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 363198667,
+              "ns": 370273584,
+              "peak_bytes": 719292852,
+              "queued_ns": 307113833,
+              "start": 71875,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 482832708,
+              "ns": 489898417,
+              "peak_bytes": 722553268,
+              "queued_ns": 427791208,
+              "start": 370349375,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 485657000,
+              "ns": 493521333,
+              "peak_bytes": 712886708,
+              "queued_ns": 428138083,
+              "start": 860252209,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 469099541,
+              "ns": 476212834,
+              "peak_bytes": 712804788,
+              "queued_ns": 413564458,
+              "start": 1353777125,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 237024875,
+              "ns": 243648500,
+              "peak_bytes": 695224736,
+              "queued_ns": 189103417,
+              "start": 57459,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 484280709,
+              "ns": 491376875,
+              "peak_bytes": 694340000,
+              "queued_ns": 435333209,
+              "start": 243709667,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 483644959,
+              "ns": 490119916,
+              "peak_bytes": 709609908,
+              "queued_ns": 426790375,
+              "start": 735091584,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 472697334,
+              "ns": 479312000,
+              "peak_bytes": 736545212,
+              "queued_ns": 416508334,
+              "start": 1225215709,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 482444834,
+              "ns": 488738916,
+              "peak_bytes": 714426804,
+              "queued_ns": 423295125,
+              "start": 100834,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 491881791,
+              "ns": 498930083,
+              "peak_bytes": 722389428,
+              "queued_ns": 435855958,
+              "start": 488843292,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 477537376,
+              "ns": 484083542,
+              "peak_bytes": 731744712,
+              "queued_ns": 420218709,
+              "start": 987778417,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 468910792,
+              "ns": 475634208,
+              "peak_bytes": 695224736,
+              "queued_ns": 420688834,
+              "start": 1471866417,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 299769667,
+              "ns": 307136875,
+              "peak_bytes": 730974640,
+              "queued_ns": 243630459,
+              "start": 65917,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 484526042,
+              "ns": 490946583,
+              "peak_bytes": 715409844,
+              "queued_ns": 427870292,
+              "start": 307206459,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 483415208,
+              "ns": 490248125,
+              "peak_bytes": 717195700,
+              "queued_ns": 427034708,
+              "start": 798157500,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 472288333,
+              "ns": 478955583,
+              "peak_bytes": 710740404,
+              "queued_ns": 416104083,
+              "start": 1288409459,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 416126500,
+              "ns": 423319125,
+              "peak_bytes": 695224736,
+              "queued_ns": 370246375,
+              "start": 85625,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 494543293,
+              "ns": 501304209,
+              "peak_bytes": 722487732,
+              "queued_ns": 436821459,
+              "start": 423408875,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 475898541,
+              "ns": 483295500,
+              "peak_bytes": 694340000,
+              "queued_ns": 429040916,
+              "start": 924717125,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 477641584,
+              "ns": 484557416,
+              "peak_bytes": 723077556,
+              "queued_ns": 421960084,
+              "start": 1408016209,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 56610042,
+              "ns": 63301542,
+              "peak_bytes": 713230732,
+              "queued_ns": 21292,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 481981876,
+              "ns": 488675541,
+              "peak_bytes": 725158324,
+              "queued_ns": 425518042,
+              "start": 63306709,
+              "width": 1
+            },
+            {
+              "case": 13,
+              "first_token_ns": 492508917,
+              "ns": 499406208,
+              "peak_bytes": 719292852,
+              "queued_ns": 435778000,
+              "start": 551986042,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 467100292,
+              "ns": 473581750,
+              "peak_bytes": 695224736,
+              "queued_ns": 420450542,
+              "start": 1051397584,
+              "width": 1
+            }
+          ]
+        ]
+      },
+      "rejected": [],
+      "serial": {
+        "first_token_p95_ms": 508.253625,
+        "p95_ms": 515.717583,
+        "peak_mib": 704.033634185791,
+        "queue_p95_ms": 452.590166,
+        "requests": 64,
+        "requests_by_width": {
+          "1": 64
+        },
+        "requests_per_s": 16.277269035407766,
+        "total_ns": 3931863500
+      }
+    },
+    {
+      "candidate": {
+        "first_token_p95_ms": 555.4695,
+        "p95_ms": 564.124458,
+        "peak_mib": 551.0648880004883,
+        "queue_p95_ms": 500.693541,
+        "requests": 64,
+        "requests_by_width": {
+          "1": 64
+        },
+        "requests_per_s": 16.14431368503603,
+        "total_ns": 3964244083
+      },
+      "name": "compiled-b1-masked-kv256",
+      "passes": {
+        "candidate": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 257887666,
+              "ns": 266247000,
+              "peak_bytes": 557091188,
+              "queued_ns": 202864083,
+              "start": 46958,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 459811584,
+              "ns": 468968709,
+              "peak_bytes": 545065296,
+              "queued_ns": 414934459,
+              "start": 266298458,
+              "width": 1
+            },
+            {
+              "case": 14,
+              "first_token_ns": 486562625,
+              "ns": 495374250,
+              "peak_bytes": 570460592,
+              "queued_ns": 433206666,
+              "start": 735272792,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 470656959,
+              "ns": 479093583,
+              "peak_bytes": 548260192,
+              "queued_ns": 425213084,
+              "start": 1230651417,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 128210625,
+              "ns": 137399667,
+              "peak_bytes": 542214502,
+              "queued_ns": 70409625,
+              "start": 18125,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 481527292,
+              "ns": 489794208,
+              "peak_bytes": 570165652,
+              "queued_ns": 427119292,
+              "start": 137423500,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 470493709,
+              "ns": 478894209,
+              "peak_bytes": 568379804,
+              "queued_ns": 416045542,
+              "start": 627221708,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 478627084,
+              "ns": 486825000,
+              "peak_bytes": 567462272,
+              "queued_ns": 425089667,
+              "start": 1106122917,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 194561750,
+              "ns": 202927500,
+              "peak_bytes": 544065898,
+              "queued_ns": 137359958,
+              "start": 29667,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 468983875,
+              "ns": 478290042,
+              "peak_bytes": 545032528,
+              "queued_ns": 424238000,
+              "start": 202963625,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 478720708,
+              "ns": 487234000,
+              "peak_bytes": 570886580,
+              "queued_ns": 424827916,
+              "start": 681258292,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 480130333,
+              "ns": 487401250,
+              "peak_bytes": 577456580,
+              "queued_ns": 424440000,
+              "start": 1168496917,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 314531917,
+              "ns": 323201958,
+              "peak_bytes": 547408216,
+              "queued_ns": 266169833,
+              "start": 110292,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 465852042,
+              "ns": 474521250,
+              "peak_bytes": 573344140,
+              "queued_ns": 411924750,
+              "start": 323317000,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 486383583,
+              "ns": 495001875,
+              "peak_bytes": 572164488,
+              "queued_ns": 432786583,
+              "start": 797844583,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 462946626,
+              "ns": 471969000,
+              "peak_bytes": 548292956,
+              "queued_ns": 416882167,
+              "start": 1292850958,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 366986875,
+              "ns": 375510500,
+              "peak_bytes": 537643360,
+              "queued_ns": 323143083,
+              "start": 155583,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 468800251,
+              "ns": 476893542,
+              "peak_bytes": 547375448,
+              "queued_ns": 422138584,
+              "start": 375670750,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 493997458,
+              "ns": 502409000,
+              "peak_bytes": 565873032,
+              "queued_ns": 440262375,
+              "start": 852569667,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 462768625,
+              "ns": 472039083,
+              "peak_bytes": 567527812,
+              "queued_ns": 409813542,
+              "start": 1354984292,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 493525041,
+              "ns": 501461750,
+              "peak_bytes": 557091188,
+              "queued_ns": 438185166,
+              "start": 247333,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 469659750,
+              "ns": 479126542,
+              "peak_bytes": 558057856,
+              "queued_ns": 414655625,
+              "start": 501713875,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 479943583,
+              "ns": 488462083,
+              "peak_bytes": 548292960,
+              "queued_ns": 435771083,
+              "start": 980845917,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 465984542,
+              "ns": 474689084,
+              "peak_bytes": 577833416,
+              "queued_ns": 412392000,
+              "start": 1469313458,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 429577500,
+              "ns": 438235042,
+              "peak_bytes": 545884524,
+              "queued_ns": 375442209,
+              "start": 211208,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 468756500,
+              "ns": 477964916,
+              "peak_bytes": 560023932,
+              "queued_ns": 414101708,
+              "start": 438451042,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 491503625,
+              "ns": 500204625,
+              "peak_bytes": 557091188,
+              "queued_ns": 438536875,
+              "start": 916423625,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 456435209,
+              "ns": 465092167,
+              "peak_bytes": 548292956,
+              "queued_ns": 410376042,
+              "start": 1416635125,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 57520000,
+              "ns": 70549417,
+              "peak_bytes": 514492768,
+              "queued_ns": 180291,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 485189501,
+              "ns": 494007750,
+              "peak_bytes": 572950968,
+              "queued_ns": 431139459,
+              "start": 70557667,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 469775959,
+              "ns": 478717416,
+              "peak_bytes": 569952668,
+              "queued_ns": 416244000,
+              "start": 564570542,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 478925167,
+              "ns": 487935333,
+              "peak_bytes": 559122812,
+              "queued_ns": 425997625,
+              "start": 1043292542,
+              "width": 1
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 121381083,
+              "ns": 128708167,
+              "peak_bytes": 569952668,
+              "queued_ns": 65027791,
+              "start": 17916,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 475733250,
+              "ns": 483623792,
+              "peak_bytes": 559778176,
+              "queued_ns": 419900917,
+              "start": 128730708,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 473644041,
+              "ns": 483470500,
+              "peak_bytes": 545065296,
+              "queued_ns": 428536916,
+              "start": 612359708,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 545851875,
+              "ns": 554635917,
+              "peak_bytes": 545753436,
+              "queued_ns": 500693541,
+              "start": 1095836791,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 183221375,
+              "ns": 191580958,
+              "peak_bytes": 577276340,
+              "queued_ns": 128591208,
+              "start": 122583,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 474211458,
+              "ns": 482916375,
+              "peak_bytes": 552651116,
+              "queued_ns": 420631958,
+              "start": 191708750,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 466835917,
+              "ns": 476130125,
+              "peak_bytes": 545032528,
+              "queued_ns": 421142542,
+              "start": 674630458,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 555786041,
+              "ns": 564124458,
+              "peak_bytes": 562366856,
+              "queued_ns": 499678458,
+              "start": 1150768708,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 424814250,
+              "ns": 433818042,
+              "peak_bytes": 566249864,
+              "queued_ns": 371999541,
+              "start": 198916,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 473181875,
+              "ns": 481627334,
+              "peak_bytes": 568789392,
+              "queued_ns": 419704666,
+              "start": 434023291,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 558097751,
+              "ns": 566271209,
+              "peak_bytes": 526420304,
+              "queued_ns": 497577959,
+              "start": 915655166,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 466378083,
+              "ns": 475374041,
+              "peak_bytes": 554994044,
+              "queued_ns": 413371250,
+              "start": 1481936250,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 237651999,
+              "ns": 246516583,
+              "peak_bytes": 548292956,
+              "queued_ns": 191515708,
+              "start": 169125,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 473114417,
+              "ns": 481828250,
+              "peak_bytes": 547408216,
+              "queued_ns": 427921375,
+              "start": 246690708,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 476443333,
+              "ns": 485603916,
+              "peak_bytes": 557091188,
+              "queued_ns": 422218708,
+              "start": 728523250,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 555469500,
+              "ns": 564197708,
+              "peak_bytes": 563792292,
+              "queued_ns": 500746167,
+              "start": 1214132625,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 301082209,
+              "ns": 309701042,
+              "peak_bytes": 552683884,
+              "queued_ns": 246491250,
+              "start": 181083,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 472122875,
+              "ns": 481236917,
+              "peak_bytes": 560023932,
+              "queued_ns": 418618958,
+              "start": 309887458,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 519330375,
+              "ns": 535314375,
+              "peak_bytes": 575228336,
+              "queued_ns": 422982875,
+              "start": 791129250,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 497608958,
+              "ns": 506765708,
+              "peak_bytes": 548260188,
+              "queued_ns": 451860875,
+              "start": 1326448875,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 363541375,
+              "ns": 372022375,
+              "peak_bytes": 570542496,
+              "queued_ns": 309665542,
+              "start": 190041,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 473141249,
+              "ns": 481530458,
+              "peak_bytes": 568478084,
+              "queued_ns": 418897708,
+              "start": 372216208,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 543010917,
+              "ns": 559493541,
+              "peak_bytes": 525977944,
+              "queued_ns": 472669250,
+              "start": 853752625,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 473807917,
+              "ns": 482065459,
+              "peak_bytes": 557975928,
+              "queued_ns": 419925875,
+              "start": 1413252416,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 477193626,
+              "ns": 486196042,
+              "peak_bytes": 548260192,
+              "queued_ns": 433792959,
+              "start": 210958,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 483681459,
+              "ns": 491834875,
+              "peak_bytes": 565905812,
+              "queued_ns": 429229167,
+              "start": 486410833,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 555813208,
+              "ns": 564817584,
+              "peak_bytes": 532859206,
+              "queued_ns": 503645750,
+              "start": 978250291,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 467877666,
+              "ns": 477059125,
+              "peak_bytes": 569952668,
+              "queued_ns": 414117166,
+              "start": 1543182416,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 57483583,
+              "ns": 65055750,
+              "peak_bytes": 557369736,
+              "queued_ns": 80125,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 475548500,
+              "ns": 483599500,
+              "peak_bytes": 563038620,
+              "queued_ns": 421335417,
+              "start": 65059958,
+              "width": 1
+            },
+            {
+              "case": 13,
+              "first_token_ns": 484124500,
+              "ns": 492241291,
+              "peak_bytes": 560630152,
+              "queued_ns": 429568500,
+              "start": 548666625,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 546886708,
+              "ns": 555629041,
+              "peak_bytes": 539380064,
+              "queued_ns": 502043208,
+              "start": 1040912875,
+              "width": 1
+            }
+          ]
+        ],
+        "serial": [
+          [
+            {
+              "case": 13,
+              "first_token_ns": 121475416,
+              "ns": 128313209,
+              "peak_bytes": 566987168,
+              "queued_ns": 64650583,
+              "start": 60125,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 491599666,
+              "ns": 498045291,
+              "peak_bytes": 545016224,
+              "queued_ns": 443013916,
+              "start": 128378209,
+              "width": 1
+            },
+            {
+              "case": 14,
+              "first_token_ns": 491671625,
+              "ns": 498288291,
+              "peak_bytes": 569952672,
+              "queued_ns": 434925416,
+              "start": 626429084,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 492707499,
+              "ns": 498963042,
+              "peak_bytes": 548243872,
+              "queued_ns": 444046583,
+              "start": 1124724375,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 184486042,
+              "ns": 190825042,
+              "peak_bytes": 573131168,
+              "queued_ns": 128234959,
+              "start": 125542,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 492229833,
+              "ns": 498815917,
+              "peak_bytes": 567462324,
+              "queued_ns": 435446500,
+              "start": 190954750,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 496965542,
+              "ns": 504489209,
+              "peak_bytes": 562317728,
+              "queued_ns": 434902417,
+              "start": 689777750,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 486974334,
+              "ns": 494010750,
+              "peak_bytes": 556435892,
+              "queued_ns": 429406084,
+              "start": 1194271542,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 249604084,
+              "ns": 256267625,
+              "peak_bytes": 566675872,
+              "queued_ns": 190775292,
+              "start": 161709,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 481775207,
+              "ns": 488612292,
+              "peak_bytes": 546736544,
+              "queued_ns": 433319666,
+              "start": 256433750,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 508731499,
+              "ns": 515673459,
+              "peak_bytes": 553404818,
+              "queued_ns": 449142708,
+              "start": 745051250,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 485679375,
+              "ns": 493195166,
+              "peak_bytes": 562448820,
+              "queued_ns": 427497625,
+              "start": 1260729709,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 310498124,
+              "ns": 317458000,
+              "peak_bytes": 542542216,
+              "queued_ns": 256215791,
+              "start": 193167,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 482862417,
+              "ns": 489823334,
+              "peak_bytes": 565299636,
+              "queued_ns": 427364167,
+              "start": 317656125,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 510735375,
+              "ns": 517349000,
+              "peak_bytes": 557124020,
+              "queued_ns": 453219292,
+              "start": 807486334,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 479570042,
+              "ns": 486921875,
+              "peak_bytes": 548243872,
+              "queued_ns": 429063958,
+              "start": 1324840709,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 367537001,
+              "ns": 374377792,
+              "peak_bytes": 543033740,
+              "queued_ns": 317423667,
+              "start": 215125,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 484321875,
+              "ns": 491836250,
+              "peak_bytes": 547359136,
+              "queued_ns": 432857250,
+              "start": 374598000,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 515908042,
+              "ns": 522338791,
+              "peak_bytes": 557042080,
+              "queued_ns": 458377709,
+              "start": 866438709,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 481973041,
+              "ns": 488989334,
+              "peak_bytes": 553519520,
+              "queued_ns": 422963958,
+              "start": 1388782250,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 435092000,
+              "ns": 443491958,
+              "peak_bytes": 557042060,
+              "queued_ns": 374343084,
+              "start": 225917,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 480370667,
+              "ns": 487424500,
+              "peak_bytes": 552634784,
+              "queued_ns": 422668750,
+              "start": 443722875,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 504262833,
+              "ns": 512110291,
+              "peak_bytes": 548243872,
+              "queued_ns": 457612125,
+              "start": 931154584,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 497735000,
+              "ns": 505050667,
+              "peak_bytes": 541428112,
+              "queued_ns": 434475792,
+              "start": 1443270167,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 499373875,
+              "ns": 505959750,
+              "peak_bytes": 552896928,
+              "queued_ns": 443463792,
+              "start": 239167,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 483661083,
+              "ns": 491208250,
+              "peak_bytes": 559974816,
+              "queued_ns": 424909625,
+              "start": 506203459,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 502249500,
+              "ns": 508576750,
+              "peak_bytes": 557042080,
+              "queued_ns": 445836458,
+              "start": 997417167,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 493319167,
+              "ns": 501012667,
+              "peak_bytes": 533596558,
+              "queued_ns": 442309917,
+              "start": 1505998292,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 58416709,
+              "ns": 64722917,
+              "peak_bytes": 561400204,
+              "queued_ns": 28042,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 499437000,
+              "ns": 506685417,
+              "peak_bytes": 579094972,
+              "queued_ns": 441445208,
+              "start": 64732667,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 483087376,
+              "ns": 489944833,
+              "peak_bytes": 543902112,
+              "queued_ns": 425962167,
+              "start": 571423709,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 500576708,
+              "ns": 507409459,
+              "peak_bytes": 552126900,
+              "queued_ns": 444610708,
+              "start": 1061373000,
+              "width": 1
+            }
+          ],
+          [
+            {
+              "case": 14,
+              "first_token_ns": 416997791,
+              "ns": 423309583,
+              "peak_bytes": 575670708,
+              "queued_ns": 360620083,
+              "start": 223083,
+              "width": 1
+            },
+            {
+              "case": 11,
+              "first_token_ns": 491080084,
+              "ns": 498177000,
+              "peak_bytes": 552634784,
+              "queued_ns": 435397167,
+              "start": 423536458,
+              "width": 1
+            },
+            {
+              "case": 15,
+              "first_token_ns": 475425458,
+              "ns": 482276917,
+              "peak_bytes": 545016224,
+              "queued_ns": 427658667,
+              "start": 921719916,
+              "width": 1
+            },
+            {
+              "case": 27,
+              "first_token_ns": 472632875,
+              "ns": 478769917,
+              "peak_bytes": 548243872,
+              "queued_ns": 424600875,
+              "start": 1404001791,
+              "width": 1
+            },
+            {
+              "case": 7,
+              "first_token_ns": 174219500,
+              "ns": 180609208,
+              "peak_bytes": 576227768,
+              "queued_ns": 116867458,
+              "start": 92333,
+              "width": 1
+            },
+            {
+              "case": 6,
+              "first_token_ns": 489741042,
+              "ns": 496827292,
+              "peak_bytes": 564267444,
+              "queued_ns": 433956667,
+              "start": 180705541,
+              "width": 1
+            },
+            {
+              "case": 23,
+              "first_token_ns": 474190208,
+              "ns": 481489834,
+              "peak_bytes": 545016224,
+              "queued_ns": 426331333,
+              "start": 677537666,
+              "width": 1
+            },
+            {
+              "case": 19,
+              "first_token_ns": 484260084,
+              "ns": 490647250,
+              "peak_bytes": 573262260,
+              "queued_ns": 426647250,
+              "start": 1159031708,
+              "width": 1
+            },
+            {
+              "case": 0,
+              "first_token_ns": 237025666,
+              "ns": 243252875,
+              "peak_bytes": 570640820,
+              "queued_ns": 180566833,
+              "start": 120875,
+              "width": 1
+            },
+            {
+              "case": 20,
+              "first_token_ns": 491279167,
+              "ns": 498131750,
+              "peak_bytes": 559974816,
+              "queued_ns": 434141292,
+              "start": 243377875,
+              "width": 1
+            },
+            {
+              "case": 21,
+              "first_token_ns": 473673084,
+              "ns": 480455250,
+              "peak_bytes": 563759540,
+              "queued_ns": 417502334,
+              "start": 741514041,
+              "width": 1
+            },
+            {
+              "case": 24,
+              "first_token_ns": 482874626,
+              "ns": 489856208,
+              "peak_bytes": 565823924,
+              "queued_ns": 427693792,
+              "start": 1221974083,
+              "width": 1
+            },
+            {
+              "case": 12,
+              "first_token_ns": 354188333,
+              "ns": 360653333,
+              "peak_bytes": 548243872,
+              "queued_ns": 306631125,
+              "start": 208583,
+              "width": 1
+            },
+            {
+              "case": 28,
+              "first_token_ns": 490991833,
+              "ns": 498080584,
+              "peak_bytes": 547359136,
+              "queued_ns": 443571375,
+              "start": 360866291,
+              "width": 1
+            },
+            {
+              "case": 30,
+              "first_token_ns": 483557125,
+              "ns": 490447333,
+              "peak_bytes": 572246452,
+              "queued_ns": 426618542,
+              "start": 858951583,
+              "width": 1
+            },
+            {
+              "case": 4,
+              "first_token_ns": 472351042,
+              "ns": 479208875,
+              "peak_bytes": 577014204,
+              "queued_ns": 416976875,
+              "start": 1349404541,
+              "width": 1
+            },
+            {
+              "case": 22,
+              "first_token_ns": 300423083,
+              "ns": 306674042,
+              "peak_bytes": 567445940,
+              "queued_ns": 243184958,
+              "start": 176791,
+              "width": 1
+            },
+            {
+              "case": 2,
+              "first_token_ns": 490364333,
+              "ns": 497593750,
+              "peak_bytes": 568773044,
+              "queued_ns": 434643250,
+              "start": 306854375,
+              "width": 1
+            },
+            {
+              "case": 18,
+              "first_token_ns": 474596875,
+              "ns": 481128084,
+              "peak_bytes": 575605192,
+              "queued_ns": 417503000,
+              "start": 804452541,
+              "width": 1
+            },
+            {
+              "case": 10,
+              "first_token_ns": 473695292,
+              "ns": 480807125,
+              "peak_bytes": 548243872,
+              "queued_ns": 426235084,
+              "start": 1285585166,
+              "width": 1
+            },
+            {
+              "case": 29,
+              "first_token_ns": 479216542,
+              "ns": 486411541,
+              "peak_bytes": 587123128,
+              "queued_ns": 423288209,
+              "start": 233125,
+              "width": 1
+            },
+            {
+              "case": 5,
+              "first_token_ns": 493881416,
+              "ns": 500045667,
+              "peak_bytes": 568428980,
+              "queued_ns": 435046333,
+              "start": 486649958,
+              "width": 1
+            },
+            {
+              "case": 8,
+              "first_token_ns": 474352624,
+              "ns": 481138667,
+              "peak_bytes": 561170868,
+              "queued_ns": 417285083,
+              "start": 986700166,
+              "width": 1
+            },
+            {
+              "case": 16,
+              "first_token_ns": 471948042,
+              "ns": 478809209,
+              "peak_bytes": 573295028,
+              "queued_ns": 414918250,
+              "start": 1467843541,
+              "width": 1
+            },
+            {
+              "case": 9,
+              "first_token_ns": 110623875,
+              "ns": 116945541,
+              "peak_bytes": 538757492,
+              "queued_ns": 63057708,
+              "start": 26875,
+              "width": 1
+            },
+            {
+              "case": 31,
+              "first_token_ns": 491173333,
+              "ns": 497694541,
+              "peak_bytes": 575408564,
+              "queued_ns": 434544250,
+              "start": 116977750,
+              "width": 1
+            },
+            {
+              "case": 3,
+              "first_token_ns": 482487751,
+              "ns": 489203916,
+              "peak_bytes": 547588532,
+              "queued_ns": 434715417,
+              "start": 614676750,
+              "width": 1
+            },
+            {
+              "case": 17,
+              "first_token_ns": 474720834,
+              "ns": 481818125,
+              "peak_bytes": 569952672,
+              "queued_ns": 417433292,
+              "start": 1103884708,
+              "width": 1
+            },
+            {
+              "case": 26,
+              "first_token_ns": 55746333,
+              "ns": 63095541,
+              "peak_bytes": 557091192,
+              "queued_ns": 53833,
+              "start": 0,
+              "width": 1
+            },
+            {
+              "case": 1,
+              "first_token_ns": 481834958,
+              "ns": 488433041,
+              "peak_bytes": 578177460,
+              "queued_ns": 423527875,
+              "start": 63100000,
+              "width": 1
+            },
+            {
+              "case": 13,
+              "first_token_ns": 491330792,
+              "ns": 497869750,
+              "peak_bytes": 566397364,
+              "queued_ns": 435146083,
+              "start": 551537458,
+              "width": 1
+            },
+            {
+              "case": 25,
+              "first_token_ns": 464765750,
+              "ns": 471931750,
+              "peak_bytes": 546638240,
+              "queued_ns": 418412250,
+              "start": 1049411791,
+              "width": 1
+            }
+          ]
+        ]
+      },
+      "rejected": [
+        "p95_regression",
+        "gain_below_floor"
+      ],
+      "serial": {
+        "first_token_p95_ms": 504.262833,
+        "p95_ms": 512.110291,
+        "peak_mib": 559.9242477416992,
+        "queue_p95_ms": 449.142708,
+        "requests": 64,
+        "requests_by_width": {
+          "1": 64
+        },
+        "requests_per_s": 16.187517378959758,
+        "total_ns": 3953663709
+      }
+    }
+  ]
+}

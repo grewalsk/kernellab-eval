@@ -104,6 +104,8 @@ The [closed-loop review experiment](clients.md) compared two saved deployments w
 
 Only the second deployment could group independent arrivals. Total wall time rose 8.7% for the first plan and fell 16.3% for the second. With **one client**, both were slower than their own serial controls. The plans differ in their generated kernels and cache handling. Their measurements came from separate processes.
 
+A [follow-up with automated client selection](queued.md) used **256 additional reviews**. The `--clients 8` search tried each eligible batch width in the request queue before choosing a configuration. Compared with serial MLX-LM, it used 18.6% less wall time and request p95 went from 612.5 to 448.4 ms. Versus the original array plan, it used 24.9% less wall time. All three configurations passed 201 labels. At one client the plan used 19.3% more time than serial.
+
 ## What the search selected
 
 | | Apple M1 Pro | NVIDIA Tesla T4 |
@@ -145,6 +147,8 @@ The [independent check](../../results/inference/metal-retarget/independent.json)
 ### Updating a running deployment
 
 The [earlier M1 Pro](../../results/inference/metal/runtime/reload.txt) and [T4](../../results/inference/cuda/runtime/reload.txt) integration tests each started with Qwen and swapped the checkpoint symlink to SmolLM2. The next call required a fresh search and the same answer as the new model’s own serial implementation. A deliberately impossible quality rule blocked the next update. Each test then refused a stale rollback, revalidated a compatible configuration and rolled back successfully. A [second Mac test](../../results/inference/metal/runtime/launch.txt) verified automatic retuning after a workload change with no incoming requests. An invalid update blocked inference with HTTP 503. Restoring the valid workload restored the same answer. These tests use temporary state. [Run the same checks](architecture.md#testing-a-deployment) on a supported device.
+
+The [two-client launcher test](../../tests/test_start_live.py) on the M1 Pro also changed the checkpoint while the service was idle. Before the next request, the server selected a new release for SmolLM2 and kept the same queue settings. It returned HTTP 503 on a subsequent invalid workload, then served the same answer after the workload was restored.
 
 ## Correctness and task quality
 
@@ -464,6 +468,6 @@ All 2,302 token IDs and 349,756,672 vocabulary values matched the reference for 
 
 ## Inputs and credits
 
-The [public workload builder](../../examples/inference/public_workload.py) selects context-free questions in fixed hash order from [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k), distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The [routing builder](../../examples/inference/routing.py) selects and formats a four-category subset of [PolyAI BANKING77](https://huggingface.co/datasets/PolyAI/banking77), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The builders pin source revisions and verify file digests. The [review workload](reviews.md) uses the Yelp subset of UCI Sentiment Labelled Sentences under CC BY 4.0. The repository includes builders, measurements and the 128 binary review labels in replay order. It omits downloaded text corpora and model weights.
+The [public workload builder](../../examples/inference/public_workload.py) selects context-free questions in fixed hash order from [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k), distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The [routing builder](../../examples/inference/routing.py) selects and formats a four-category subset of [PolyAI BANKING77](https://huggingface.co/datasets/PolyAI/banking77), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The builders pin source revisions and verify file digests. The [review workload](reviews.md) uses the Yelp subset of UCI Sentiment Labelled Sentences under CC BY 4.0. The repository includes builders, measurements and the binary labels of 128 original and 256 additional reviews in replay order. It omits downloaded text corpora and model weights.
 
 The experiment design used the experimental-design skill described by T. Kassis, V. Agarwal, Y. He, D. Patel and A. M. Brueckner in [Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents](https://doi.org/10.48550/arXiv.2609.00065). The measurements are from the runs recorded here.
