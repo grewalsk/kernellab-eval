@@ -37,7 +37,7 @@ def _rank(tag, text):
     return sha256(("kernellab-reviews-v1/" + tag + "/" + text).encode()).digest()
 
 
-def partition(lines, *, extra=False):
+def partition(lines, *, extra=False, varying=False):
     """Deduplicate first. Balance each split and shuffle its rows independently."""
     records = {}
     for line in lines:
@@ -54,7 +54,11 @@ def partition(lines, *, extra=False):
         review, label = records[key]
         pools[label].append((review, LABELS[label]))
     offset = 0
-    splits = SPLITS + (("clients", 256),) if extra else SPLITS
+    splits = SPLITS
+    if extra or varying:
+        splits += (("clients", 256),)
+    if varying:
+        splits += (("varying", 256),)
     for name, n in splits:
         rows = [row for pool in pools.values() for row in pool[offset : offset + n // 2]]
         if len(rows) != n:
@@ -63,13 +67,13 @@ def partition(lines, *, extra=False):
         offset += n // 2
 
 
-def build(lines, batch=4, *, extra=False):
+def build(lines, batch=4, *, extra=False, varying=False):
     if batch not in (1, 4):
         raise ValueError("Choose one or four reviews per call")
     files = {"selection": [], "replay": []}
-    if extra:
-        files["clients"] = []
-    for split, items in partition(lines, extra=extra):
+    for split, items in partition(lines, extra=extra, varying=varying):
+        target = "selection" if split in ("tune", "verify", "audit") else split
+        files.setdefault(target, [])
         for start in range(0, len(items), batch):
             group = items[start : start + batch]
             call = {
@@ -77,9 +81,9 @@ def build(lines, batch=4, *, extra=False):
                 "checks": [{"exact": label} for _, label in group],
                 "max_tokens": 6,
             }
-            if split not in ("replay", "clients"):
+            if target == "selection":
                 call["split"] = split
-            files[split if split in ("replay", "clients") else "selection"].append(call)
+            files[target].append(call)
     return {
         name: "".join(json.dumps(row) + "\n" for row in rows).encode()
         for name, rows in files.items()
@@ -96,11 +100,18 @@ def main():
         action="store_true",
         help="Also write clients.jsonl with the next 256 disjoint reviews",
     )
+    cli.add_argument(
+        "--varying",
+        action="store_true",
+        help="Include clients.jsonl and another 256 disjoint reviews in varying.jsonl",
+    )
     args = cli.parse_args()
     fetch(args.data, "sentiment.zip", SOURCE)
     with ZipFile(args.data / "sentiment.zip") as archive:
         raw = archive.read("sentiment labelled sentences/yelp_labelled.txt")
-    files = build(raw.decode("utf-8").splitlines(), args.batch, extra=args.extra)
+    files = build(
+        raw.decode("utf-8").splitlines(), args.batch, extra=args.extra, varying=args.varying
+    )
     args.out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         path = args.out / f"{name}.jsonl"

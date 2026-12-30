@@ -35,6 +35,17 @@ class ReviewWorkloadTests(unittest.TestCase):
         self.assertFalse(previous & subset)
         self.assertEqual(sum(c.checks[0].value == "positive" for c in clients.calls), 128)
 
+    def test_varying_load_preserves_all_prior_samples(self):
+        rows = [f"Review {j} {i}\t{j}" for j in (0, 1) for i in range(400)]
+        docs = reviews.build(rows, 1, varying=True)
+        fresh = Workload.parse(docs.pop("varying"), require_checks=True)
+        self.assertEqual(docs, reviews.build(rows, 1, extra=True))
+        seen = {p for d in docs.values() for c in Workload.parse(d).calls for p in c.prompts}
+        held_out = {c.prompts[0] for c in fresh.calls}
+        self.assertEqual((len(seen), len(held_out)), (480, 256))
+        self.assertFalse(seen & held_out)
+        self.assertEqual(sum(c.checks[0].value == "positive" for c in fresh.calls), 128)
+
     def test_order_and_normalized_duplicates(self):
         expected = reviews.build(self.rows)
         self.assertEqual(expected, reviews.build(reversed(self.rows)))
