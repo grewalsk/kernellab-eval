@@ -1,0 +1,14 @@
+[KernelLab](../../README.md) / Inference / Client load
+
+# Individual clients on a shared server
+
+This is an exploratory follow-up to the [review experiment](reviews.md). The independently loaded reference and selected model have already matched all 128 answers, with **103 correct labels**. Keep the same checkpoint, prompts, labels, release and output limits. This test does not contribute any new independent labels or affect plan selection.
+
+## Test design
+
+- Use the Apple M1 Pro with Qwen2.5-0.5B-Instruct Q4 and the review plan that passed the selection audit. Every client sends one review at a time to `POST /generate` on loopback. Each client waits for its entire answer before sending the next review. Use eight clients as the main case. Run one client separately to measure the cost at low concurrency.
+- Compare the active release with stock serial MLX-LM. Also test the same plan with its generated kernels disabled. Run the same HTTP queue for all three, with a five millisecond window. Stock has batch size one and never waits for additional requests. Only the server may form batches. Reuse the weights and runners in one process. Exclude loading, client setup, warming, shutdown and offline checks from the timers.
+- Use seed 443. Give each client a fixed slice of the shuffled reviews for each pass. Use equal slices and the same per-client order across controls in one pass. Let the real arrival order vary. Rotate the order of the three configurations across three passes so each runs first, second and third once. Use a warmup of one request per client and configuration before timing. Do not discard slow requests.
+- Count every HTTP request from connection through JSON decoding. Measure each run from first send to last response. The **primary metric** is correct responses within **500 ms** per wall second, including time spent on incorrect and late replies. This deadline is illustrative. Compare p95 response time, total throughput, correct replies, late replies and observed batch sizes as well. Use nearest-rank p95 over all requests at each setting. Show the individual passes. A higher rate with worse p95 is a tradeoff.
+- Require the timed token IDs, text, prompt lengths and stop reasons to match serial generation. After timing, rerun every distinct ordered group actually formed by each compiled plan, including partial batches, against reference vocabulary scores. Require exact matches. Enforce the saved 1,024 MiB allocation limit during inference and monitor the process with a 2,400 MiB stop threshold. Preserve failures. Do not report passing performance from a control with any incomplete or invalid schedule.
+- These are short, closed-loop runs. They measure how fast a fixed set of clients can complete jobs. They do not model an independent arrival process, external transport, continuous production load, billing or an optimized third-party serving framework.
