@@ -34,6 +34,8 @@ def summarize(docs, *, seed=20261230, resamples=10000):
     rows = []
     seeds = set()
     scores = None
+    previous_cases = None
+    score_shape = None
     for doc in docs:
         _require(doc["accepted"], "Cannot pool a failed replay")
         _require(doc["seed"] not in seeds, "Repeated process seed")
@@ -54,6 +56,11 @@ def summarize(docs, *, seed=20261230, resamples=10000):
         rounds = doc["rounds"]
         _require(rounds % 2 == 0 and rounds > 0, "Use complete, counterbalanced passes")
         cases = {r["case"] for r in doc["reference"]["rows"]}
+        _require(
+            cases and len(cases) == len(doc["reference"]["rows"]), "Duplicate or missing case"
+        )
+        _require(previous_cases is None or cases == previous_cases, "Inconsistent call IDs")
+        previous_cases = cases
         expected = {(i, c) for i in range(rounds) for c in cases}
         order = defaultdict(list)
         for pair in trial["pairs"]:
@@ -72,24 +79,41 @@ def summarize(docs, *, seed=20261230, resamples=10000):
         for role in ROLES:
             total = sum(p[role]["ns"] for p in trial["pairs"])
             _require(total == trial[role]["total_ns"], "Time total disagrees with raw pairs")
-        confirmation = doc["candidate_confirmation"]
-        _require(confirmation["tokens"] == ref["emitted_tokens"], "Incomplete token replay")
-        _require(confirmation["prompts"] == ref["prompts"], "Incomplete prompt replay")
-        _require(confirmation["checks_passed"] == ref["passed"], "Answer checks changed")
-        _require(confirmation["checks_run"] == ref["checked"], "Missing answer checks")
-        traces = confirmation["score_replays"]
-        if doc["equivalence"] == "scores":
-            _require(len(traces) == len(cases), "Missing score trace")
-            _require(
-                sum(t["frames"] for t in traces) == confirmation["tokens"], "Missing frames"
-            )
-            _require(
-                all(not t["different_frames"] and t["values"] > 0 for t in traces),
-                "Score drift",
-            )
-        count = sum(t["values"] for t in traces)
-        _require(scores in (None, count), "Inconsistent score count")
-        scores = count
+        _require(not any(doc.get("changed_score_frames", {}).values()), "Reported score drift")
+        roles = ["candidate"] if doc["against"] == "serial" else ["candidate", "control"]
+        for role in roles:
+            confirmation = doc.get(role + "_confirmation")
+            _require(confirmation, f"Missing {role} confirmation")
+            _require(confirmation["calls"] == len(cases), "Incomplete call replay")
+            _require(confirmation["tokens"] == ref["emitted_tokens"], "Incomplete token replay")
+            _require(confirmation["prompts"] == ref["prompts"], "Incomplete prompt replay")
+            _require(confirmation["checks_passed"] == ref["passed"], "Answer checks changed")
+            _require(confirmation["checks_run"] == ref["checked"], "Missing answer checks")
+            traces = confirmation["score_replays"]
+            if doc["equivalence"] == "scores":
+                _require(len(traces) == len(cases), "Missing score trace")
+                _require(
+                    sum(t["frames"] for t in traces) == confirmation["tokens"], "Missing frames"
+                )
+                _require(
+                    all(
+                        not t["different_frames"]
+                        and t["frames"] > 0
+                        and t["values"] > 0
+                        and t["values"] % t["frames"] == 0
+                        for t in traces
+                    ),
+                    "Score drift or invalid shape",
+                )
+                shape = tuple((t["frames"], t["values"]) for t in traces)
+                _require(len({n // f for f, n in shape}) == 1, "Inconsistent vocabulary size")
+                _require(
+                    score_shape is None or score_shape == shape, "Inconsistent score shape"
+                )
+                score_shape = shape
+            count = sum(t["values"] for t in traces)
+            _require(scores in (None, count), "Inconsistent score count")
+            scores = count
 
     clusters = [tuple(map(sum, zip(*by_case[k]))) for k in sorted(by_case)]
     cluster_count = len(clusters)

@@ -1,0 +1,6 @@
+test_start_refresh_failure_and_recovery (tests.test_start_live.LaunchTests.test_start_refresh_failure_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 29.902s
+
+OK

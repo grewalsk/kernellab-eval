@@ -1,0 +1,246 @@
+{
+  "accepted": false,
+  "against": "compile",
+  "comparison": {
+    "build_ns": 13458651,
+    "failure": {
+      "case": 12,
+      "fields": [
+        "token_ids",
+        "text"
+      ]
+    },
+    "name": "graph-b1-grouped-kv64-pack-all-gpu2-3c588a",
+    "pairs": [],
+    "plan": {
+      "attention": "grouped",
+      "batch": 1,
+      "cache": "fresh",
+      "engine": "graph",
+      "kernels": [
+        {
+          "family": "triton",
+          "group": 4,
+          "mode": "float16",
+          "op": "rotary",
+          "rows": 16,
+          "source_hash": "bd4b8aaad895b3abe684053dfca703cab2f7014aeb86ff9655b446ead3a5cf84",
+          "unroll": false,
+          "vectors": 1024,
+          "width": 64
+        },
+        {
+          "family": "triton",
+          "group": 2,
+          "mode": "float16",
+          "op": "rms_scale",
+          "rows": 1,
+          "source_hash": "ffc56803b69acb4db87344f077a178a288adbdd2a1c70b53aee040b74d62629a",
+          "unroll": false,
+          "vectors": 256,
+          "width": 896
+        }
+      ],
+      "pack": "all",
+      "page": 64,
+      "prefill": 2048
+    },
+    "rejected": [
+      "control_mismatch"
+    ],
+    "warmup": {
+      "stock": {
+        "batched_prompts": 0,
+        "batches": 1,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 36447736759,
+        "peak_bytes": 1480037888,
+        "steps": 0
+      }
+    },
+    "warmup_case": 12
+  },
+  "control_plan": {
+    "attention": "native",
+    "batch": 1,
+    "cache": "fresh",
+    "engine": "torch-compile",
+    "kernels": [],
+    "pack": "none",
+    "page": 256,
+    "prefill": 2048
+  },
+  "created": "2026-12-30T20:26:00+00:00",
+  "equivalence": "scores",
+  "fingerprint": "3a2404d43c45f68ba3b36c9580f1df5c729927f5e3808308f6c01c3134f75eae",
+  "paired_outputs_matched": false,
+  "reference": {
+    "metrics": {
+      "batched_prompts": 0,
+      "calls": 12,
+      "emitted_tokens": 1038,
+      "first_token_p95_ms": null,
+      "graph_replays": 0,
+      "kernel_dispatches": 0,
+      "median_ms": 2360.277458,
+      "p95_ms": 2844.686365,
+      "peak_mib": 961.4599609375,
+      "prompts": 12,
+      "prompts_per_second": 0.44105410906026526,
+      "retargeted": 0,
+      "reused_tokens": 0,
+      "steps": 0,
+      "tokens_per_second": 38.151180433712945,
+      "total_ns": 27207546089
+    },
+    "quality": {
+      "accepted": true,
+      "checked": 0,
+      "emitted_tokens": 1038,
+      "failed_items": [],
+      "passed": 0,
+      "prompts": 12,
+      "score": null
+    },
+    "rows": [
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 1,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2781853301,
+        "peak_bytes": 1008040960,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 2,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2844686365,
+        "peak_bytes": 1007917056,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 3,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 216531427,
+        "peak_bytes": 1006982144,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 4,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2344962414,
+        "peak_bytes": 1008016384,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 5,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2311394231,
+        "peak_bytes": 1007991808,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 6,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2349693203,
+        "peak_bytes": 1008016384,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 7,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 1874071719,
+        "peak_bytes": 1007769600,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 8,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2823357707,
+        "peak_bytes": 1008065536,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 9,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2535354688,
+        "peak_bytes": 1008040960,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 10,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2369594424,
+        "peak_bytes": 1008040960,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 11,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2405086118,
+        "peak_bytes": 1008040960,
+        "steps": 0
+      },
+      {
+        "batched_prompts": 0,
+        "batches": 1,
+        "case": 12,
+        "first_token_ns": null,
+        "graph_replays": 0,
+        "kernel_dispatches": 0,
+        "ns": 2350960492,
+        "peak_bytes": 1008163840,
+        "steps": 0
+      }
+    ]
+  },
+  "release": "21162b2ee78e4182ab44b56c519b9049",
+  "rounds": 2,
+  "seed": 73,
+  "workload": "9036555817f561f79a65ed00fcc0fd7b8e687eea98863a37d6310f7bd2d5cf8b"
+}

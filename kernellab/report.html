@@ -11,7 +11,7 @@ html{scroll-padding-top:24px}
 body{margin:0;background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
 a{color:var(--dark);text-decoration-color:#7eaca0;text-underline-offset:4px}
 a:hover{color:var(--pine)}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e69b49;outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e69b49;outline-offset:4px}
 h1,h2,h3,p{margin:0}
 h1,h2,.feature{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}
 h1{font-size:clamp(34px,4.1vw,53px);margin:11px 0 13px;overflow-wrap:anywhere}
@@ -68,6 +68,14 @@ section{margin:0 0 34px}
 #evidence .line{padding:8px 0;border-top:1px solid #ffffff26;gap:4px 9px;font-size:14px}
 #evidence .num{color:#f3fdf6}
 #evidence p{margin-top:14px}
+#first{padding-top:12px;font-size:13px}
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.cost-grid h3{margin:0 0 6px}
+.cost-grid .right{margin:16px 0 10px}
+.cost-grid input{width:132px}
+.cost-grid .detail{margin:3px 0 8px}
+#net{font-size:18px;color:var(--dark);font-weight:550;letter-spacing:-.02em}
+#net.loss,#first.loss{color:#8d5119}
 #planline{padding:15px 3px 0;font-size:13px;gap:7px 18px}
 #planline code{color:var(--dark);font-size:12px}
 .head{margin:0 0 18px}
@@ -114,6 +122,30 @@ form .line{margin-top:13px}
 #answers article{padding:14px 0;border-top:1px solid var(--lines)}
 #answers small{display:block;margin-bottom:5px}
 #warning{margin-bottom:20px;padding:12px 16px;border-radius:8px}
+select{font:inherit;font-size:14px;color:var(--dark);padding:9px 28px 9px 12px;border:1px solid #bccdc5;border-radius:7px;max-width:100%;background:white}
+#jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%}
+#jump label{font-size:12px;color:var(--dim)}
+#jump button{font-size:13px}
+#study .head{margin-bottom:12px}
+#study .table{margin-top:13px}
+#study .table td:last-child,#study .table th:last-child{text-align:right}
+.study-grid{display:grid;gap:9px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:20px}
+.dots{display:grid;grid-template-columns:34px 1fr 97px;align-items:center;gap:8px}
+.dots .num{font-size:11px}
+.dots .num:last-child{text-align:right}
+.dots .scale{border-radius:3px;background:#eff2ee;height:17px}
+.dots .fill{height:7px}
+.dots .fill+div{margin-top:3px}
+#study>p{margin-top:10px;font-size:14px}
+#study .panel{padding:16px 20px}
+#excluded{background:#f9efdc;padding:10px 15px;border-radius:8px;color:#704b1d;white-space:pre-line}
+@media(max-width:760px){
+.study-grid{grid-template-columns:1fr}
+#jump{gap:8px}
+#jump select{font-size:13px}
+#jump label{display:none}
+#study .panel{padding:14px}
+}
 @media (max-width:950px){
 .wide{grid-template-columns:minmax(0,1.45fr) minmax(275px,1fr)}
 .panel{padding:21px}
@@ -122,7 +154,7 @@ nav{gap:15px}
 .metric strong{font-size:20px}
 }
 @media (max-width:760px){
-.wide,.split{grid-template-columns:1fr;gap:12px}
+.wide,.split,.cost-grid{grid-template-columns:1fr;gap:12px}
 header .wrap{gap:14px}
 nav{order:3;width:100%;overflow:auto;gap:19px;white-space:nowrap}
 nav a{font-size:13px}
@@ -152,23 +184,43 @@ td,th{padding:12px}
 <a class="brand" href="#top" aria-label="KernelLab home">
 <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>
 KernelLab</a>
-<nav aria-label="Sections"><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
+<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
 <span class="tag dot" id="badge">Offline report</span></div></header>
 <main class="wrap">
 <div id="top"><div class="line">
 <div><div class="micro" id="stamp">Inference report</div><h1 id="model"></h1><div class="sub" id="sub"></div></div>
-<button type="button" id="download">Save evidence ↓</button></div></div>
+<div id="jump"><label for="pick" id="pick-label" hidden>Run</label><select id="pick" hidden aria-label="Benchmark run"></select>
+<button type="button" id="download">Save evidence ↓</button></div></div></div>
 <noscript>This local report needs JavaScript to display the embedded replay data.</noscript>
 <div id="warning" class="warn" role="status" hidden></div>
 <section aria-label="Release overview">
 <div class="wide">
-<div class="panel" id="timing"><div class="micro">Verification calls · wall time</div>
+<div class="panel" id="timing"><div class="micro" id="measure">Verification calls · wall time</div>
 <h2 id="headline" class="feature"></h2><p id="subtiming"></p>
-<div id="bars"></div><div class="line" id="through"></div></div>
-<div class="panel" id="evidence"><div><div class="micro">Rebuilt configuration</div>
+<div id="bars"></div><div class="line" id="through"></div><p id="first" hidden></p></div>
+<div class="panel" id="evidence"><div><div class="micro" id="scope">Rebuilt configuration</div>
 <h2 id="matches"></h2></div><div id="matches-list"></div><p id="quality" class="hint"></p></div>
 </div>
 <div class="line" id="planline"><code id="plan"></code><span class="muted" id="setup"></span></div>
+</section>
+<section id="study" hidden>
+<div class="head"><h2>Paired replays</h2><p id="fresh"></p></div>
+<div class="table" tabindex="0" role="region" aria-label="Independent control comparisons"><table><thead><tr>
+<th>Control</th><th>Control mean</th><th>Plan mean</th><th>Control p95</th><th>Plan p95</th><th>Time saved</th>
+</tr></thead><tbody id="results"></tbody></table></div>
+<div id="studies"></div>
+<p id="independence" hidden></p><p id="http-data" hidden></p><p id="excluded" hidden></p>
+</section>
+<section id="cost" class="panel cost-grid" hidden>
+<div><h3>When does tuning pay off?</h3><p id="threshold"></p>
+<div class="right"><label for="volume">Similar calls</label><input id="volume" type="number" min="1" max="100000000" step="1" value="1000"></div>
+<p id="net" aria-live="polite"></p></div>
+<div><div class="detail"><span>Serial generation</span><span id="serial-cost"></span><span>Optimized generation</span><span id="warm-cost"></span><span>One tuning run</span><span id="tune-cost"></span><span>Optimized total</span><span id="total-cost"></span></div>
+<p class="hint border">A projection from mean time per call. It charges the full tuning run once and assumes a warm reference. It excludes idle time, serving startup, scheduling and subsequent checks.</p></div>
+</section>
+<section id="routing" class="panel" hidden>
+<div class="line"><h3>Support routing</h3><span class="tag">Four classes · BANKING77</span></div>
+<div id="routing-results"></div>
 </section>
 <section id="audit" class="panel" hidden>
 <div class="line"><h3>Final audit</h3><span class="tag">Passed</span></div>
@@ -206,7 +258,9 @@ KernelLab</a>
 <script>
 "use strict";
 const by=id=>document.getElementById(id);
-const D=JSON.parse(by("data").textContent);
+const library=JSON.parse(by("data").textContent);
+const target=new URLSearchParams(location.search).get("run");
+const D=library.reports?(library.reports.find(x=>x.study.key===target)||library.reports[0]):library;
 const add=(parent,tag,text,cls)=>{
   const node=document.createElement(tag);
   if(text!=null)node.textContent=String(text);
@@ -230,7 +284,29 @@ function detail(id,label,value){
   add(parent,"span",label);
   add(parent,"span",value);
 }
-const p=D.plan,m=D.metrics,c=D.control,e=D.evidence;
+const replay=D.study?.replays.find(g=>g.control==="serial");
+const p=D.plan,m=replay?.candidate||D.metrics,c=replay?.stock||D.control,e=replay?.confirmation||D.evidence;
+if(library.reports){
+  const pick=by("pick");
+  pick.hidden=by("pick-label").hidden=library.reports.length===1;
+  by("study-link").hidden=false;
+  for(const item of library.reports){
+    const o=add(pick,"option",item.study.label);
+    o.value=item.study.key;
+    o.selected=item.id===D.id;
+  }
+  pick.onchange=()=>{
+    const url=new URL(location.href);
+    url.searchParams.set("run",pick.value);
+    url.hash="";
+    location.href=url.href;
+  };
+  put("badge","Offline explorer");
+  if(replay){
+    put("measure","Independent replay · wall time");
+    put("scope","Fresh prompts · fixed plan");
+  }
+}
 const ref=D.device.backend==="cuda"?"Transformers":"MLX-LM";
 const active=c?"KernelLab":"Reference retained";
 const pct=100*(1-m.total_ns/(c||m).total_ns);
@@ -239,7 +315,7 @@ const model=D.profile.model;
 document.title="KernelLab · "+D.model;
 put("model",D.model);
 put("stamp","Inference report   /   "+D.id.slice(0,10));
-for(const value of [D.device.name,model.backend==="cuda"?"CUDA":"Metal",String(model.precision).toUpperCase(),fmt(model.layers)+" layers","Greedy decoding"])add(by("sub"),"span",value);
+for(const value of [D.device.name,model.backend==="cuda"?"CUDA":"Metal",({float16:"FP16",bfloat16:"BF16",float32:"FP32"})[model.precision]||String(model.precision).toUpperCase(),fmt(model.layers)+" layers","Greedy decoding"])add(by("sub"),"span",value);
 put("headline",c?(pct>=0?nf(pct)+"% less time":nf(-pct)+"% more time"):"Reference retained");
 put("subtiming",fmt(m.calls)+" warm calls · "+fmt(m.prompts)+" prompts including repeats · "+fmt(m.emitted_tokens)+" tokens");
 function bar(label,item,max,muted){
@@ -254,10 +330,36 @@ function bar(label,item,max,muted){
 const max=Math.max((c||m).total_ns/(c||m).calls,m.total_ns/m.calls);
 if(c)bar(ref+" · serial",c,max,true);
 bar(active+" · mean per call",m,max,false);
-for(const [label,value] of [["p95 per call",ms(m.p95_ms)],["tokens / second",nf(m.tokens_per_second)],["peak allocated",fmt(m.peak_mib)+" MiB"]]){
+for(const [label,value] of [["p95 per call",ms(m.p95_ms)],["tokens / second",nf(m.tokens_per_second??m.tokens_per_s)],["peak allocated",fmt(m.peak_mib)+" MiB"]]){
   const cell=add(by("through"),"div",null,"metric");
   add(cell,"strong",value);
   add(cell,"small",label);
+}
+if(c){
+  const before=c.first_token_p95_ms,after=m.first_token_p95_ms;
+  by("first").hidden=false;
+  put("first",before&&after?"First token p95 per call · "+ms(before)+" → "+ms(after):"First token timing was unavailable for a paired comparison.");
+  if(before&&after>before)by("first").classList.add("loss");
+  const perCall=c.total_ns/c.calls,planCall=m.total_ns/m.calls;
+  const delta=perCall-planCall;
+  if(delta>0&&D.tune_ns>0){
+    by("cost").hidden=false;
+    const even=Math.ceil(D.tune_ns/delta);
+    put("threshold","At the measured rate, "+fmt(even)+" calls would offset "+seconds(D.tune_ns)+" of tuning time.");
+    const volume=by("volume");
+    const estimate=()=>{
+      const n=volume.valueAsNumber,ok=volume.validity.valid&&Number.isInteger(n)&&n>0;
+      const diff=n*delta-D.tune_ns;
+      put("serial-cost",ok?seconds(n*perCall):"—");
+      put("warm-cost",ok?seconds(n*planCall):"—");
+      put("tune-cost",seconds(D.tune_ns));
+      put("total-cost",ok?seconds(n*planCall+D.tune_ns):"—");
+      put("net",ok?seconds(Math.abs(diff))+(diff>=0?" saved":" longer with tuning"):"Enter a whole number from 1 to 100,000,000.");
+      by("net").classList.toggle("loss",!ok||diff<0);
+    };
+    volume.addEventListener("input",estimate);
+    estimate();
+  }
 }
 put("matches",fmt(e.tokens)+" matching tokens");
 const coverage=[
@@ -269,15 +371,85 @@ for(const [label,value] of coverage){
   const row=add(by("matches-list"),"div",null,"line");
   add(row,"span",label);add(row,"span",value,"num");
 }
-put("quality","Checks cover the tuning and verification calls. "+(e.checks_run?"Answer checks use the supplied rules.":"Matching outputs alone cannot establish task accuracy."));
+put("quality",(replay?"Counts cover distinct prompts once. ":"Checks cover the tuning and verification calls. ")+(e.checks_run?"Answer checks use the supplied rules.":"Matching outputs alone cannot establish task accuracy."));
 put("plan",D.name);
 put("setup",seconds(D.tune_ns)+" to tune, including "+seconds(D.load_ns)+" to load");
+if(D.study){
+  by("study").hidden=false;
+  const study=D.study;
+  const refReplay=study.replays[0];
+  put("fresh",fmt(refReplay.distinct_calls)+" distinct calls · "+fmt(refReplay.prompts)+" prompts · "+fmt(refReplay.processes)+" process"+(refReplay.processes===1?"":"es")+". Each pair uses the same input and output limit.");
+  for(const group of study.replays){
+    const t=add(by("results"),"tr");
+    const c=group.stock,a=group.candidate;
+    for(const cell of [group.title,ms(c.mean_ms),ms(a.mean_ms),ms(c.p95_ms),ms(a.p95_ms),nf(group.time_reduction_pct)+"%"]){
+      add(t,"td",cell);
+    }
+    const more=add(by("studies"),"details",null,"panel");
+    const summary=add(more,"summary");
+    add(summary,"span",group.title+" · per call");
+    add(summary,"small",fmt(group.faster_pairs)+" / "+fmt(group.pairs)+" pairs faster");
+    const [lo,hi]=group.percentile_interval_pct;
+    add(more,"p",fmt(group.processes)+" process"+(group.processes===1?"":"es")+" · "+fmt(group.pairs)+" timed pairs. Mean wall time in milliseconds. The gray bar shows the control and the green bar shows the selected plan.","hint");
+    if(group.compiler){
+      const extra=group.compiler.filter(v=>v.probe_replays);
+      add(more,"p","Transformers used the nondefault CUDA Graphs backend. Each process recorded a compiled graph and no reported skips. "+
+        (extra.length?fmt(extra.length)+" extra checks recorded "+fmt(sum(extra,"probe_replays"))+" graph replays across "+fmt(sum(extra,"probe_generated_tokens"))+" generated IDs. The first ID in each call came from prefill.":""),"hint");
+    }
+    const grid=add(more,"div",null,"study-grid");
+    const ceiling=Math.max(...group.means.flatMap(v=>v.slice(1)));
+    for(const [n,base,fast] of group.means){
+      const node=add(grid,"div",null,"dots");
+      add(node,"span","#"+fmt(n),"num");
+      const scale=add(node,"div",null,"scale");
+      const upper=add(scale,"div",null,"fill");
+      upper.style.background="#8ca39a";upper.style.width=100*base/ceiling+"%";
+      add(scale,"div",null,"fill").style.width=100*fast/ceiling+"%";
+      add(node,"span",fmt(base)+" → "+fmt(fast),"num");
+    }
+    add(more,"p","The 95% bootstrap interval for time saved is "+nf(lo)+"% to "+nf(hi)+"%. Each draw resamples whole calls with their repeats. This interval describes this workload on this device.","hint border");
+  }
+  const independent=study.independent;
+  if(independent){
+    by("independence").hidden=false;
+    put("independence","A separate "+independent.reference+" load "+(independent.matched?"matched all "+fmt(independent.prompts)+" responses, including "+fmt(independent.tokens)+" token IDs, text, prompt lengths and stop reasons.":"produced differing responses."));
+  }
+  if(study.facts){
+    const f=study.facts;
+    add(by("study"),"p","On "+fmt(f.prompts)+" other questions, the reference and selected model each passed "+fmt(f.reference_passed)+" keyword checks. All "+fmt(f.tokens)+" token IDs matched. A keyword can appear in an incorrect answer.","hint");
+  }
+  for(const [route,name] of [[study.routing,"Single-letter labels · test messages"],[study.followup,"Queue names with examples · exploratory sample"]]){
+    if(!route)continue;
+    by("routing").hidden=false;
+    const root=by("routing-results"),q=route.direct,info=route.stats;
+    const row=add(root,"div",null,"line border");
+    add(row,"strong",name);
+    add(row,"span",route.quality.accepted?"75% floor passed":"Below 75% floor",route.quality.accepted?"tag":"tag warn");
+    add(root,"p","On "+fmt(q.checks)+" messages, "+fmt(q.reference_passed)+" reference answers and "+fmt(q.candidate_passed)+" plan answers had the correct label. "+(q.matched?"All "+fmt(q.tokens)+" generated token IDs and all replies matched the reference.":"The independent check detected an output difference."));
+    add(root,"p",info?"Mean time per call changed from "+ms(info.stock.mean_ms)+" to "+ms(info.candidate.mean_ms)+". All "+fmt(info.score_values)+" vocabulary values matched.":"This comparison did not pass its checks. No time saving is reported.","hint");
+    if(route===study.followup)add(root,"p","The follow-up was designed after the first result. It uses different messages from the training partition.","hint");
+  }
+  if(study.one_shadow){
+    const obs=study.one_shadow;
+    const note=add(by("study"),"p","One additional T4 request in shadow mode took "+ms(obs.candidate_ns/1e6)+" for the optimized route and "+ms(obs.shadow_ns/1e6)+" for the reference. Both returned the same answer. This request is outside the timed pairs.");
+    note.classList.add("hint");
+  }
+  const h=study.http;
+  if(h){
+    by("http-data").hidden=false;
+    put("http-data","Loopback HTTP · "+fmt(h.single.requests)+" client requests in "+fmt(h.single.bursts)+" bursts of "+fmt(h.single.requests/h.single.bursts)+" concurrent clients. Queuing for up to "+fmt(h.window_ms,1)+" ms changed p95 per request from "+ms(h.single.p95_request_ms)+" to "+ms(h.queued.p95_request_ms)+".");
+  }
+  if(study.excluded.length){
+    by("excluded").hidden=false;
+    put("excluded",study.excluded.map(x=>"Excluded · "+x).join("\n"));
+  }
+}
 if (D.audit&&D.audit_check) {
   by("audit").hidden=false;
   const a=D.audit_check;
   const scores=a.score_replays.length?fmt(sum(a.score_replays,"values"))+" score values matched":"Scores were skipped";
   const checks=a.checks_run?" · "+fmt(a.checks_passed)+" / "+fmt(a.checks_run)+" task checks passed":" · no task labels";
-  put("audit-results","The fixed plan ran on "+fmt(a.prompts)+" additional prompts after selection. "+fmt(a.tokens)+" tokens and "+scores+checks+". "+fmt(D.audit.relative_time,3)+"× serial time · p95 "+ms(D.audit.candidate.p95_ms)+".");
+  put("audit-results","Before activation, the fixed plan ran on "+fmt(a.prompts)+" additional prompts. "+fmt(a.tokens)+" tokens matched · "+scores+checks+". "+fmt(D.audit.relative_time,3)+"× serial time · p95 "+ms(D.audit.candidate.p95_ms)+".");
 }
 const samples=D.profile.samples;
 put("samples",samples.length+" sample"+(samples.length===1?"":"s"));

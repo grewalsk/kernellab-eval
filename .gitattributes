@@ -6,3 +6,5 @@ studies/prompts/** linguist-vendored=true
 results/*.json linguist-generated=true
 studies/gate/** linguist-vendored=true
 docs/explorer.html linguist-generated=true
+results/inference/** linguist-generated=true
+docs/inference/explorer.html linguist-generated=true

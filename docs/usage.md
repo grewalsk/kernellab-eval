@@ -1,4 +1,4 @@
-[KernelLab Eval](../README.md) / Usage
+[KernelLab Eval](evaluation.md) / Usage
 
 # Using KernelLab Eval
 

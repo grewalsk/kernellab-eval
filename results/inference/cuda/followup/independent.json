@@ -1,0 +1,13 @@
+{
+  "calls": 64,
+  "candidate_passed": 27,
+  "checks": 64,
+  "different": [],
+  "matched": true,
+  "prompts": 64,
+  "reference": "transformers.generate",
+  "reference_passed": 27,
+  "release": "7f0f3674d81f43e4a52a16a281626d88",
+  "tokens": 128,
+  "workload": "2bb6da4dc0ba3b9cf43d51557796579a96a6a407c69e4ffb0815c7cfd74b24a8"
+}

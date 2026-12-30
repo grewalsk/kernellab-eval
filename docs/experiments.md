@@ -1,4 +1,4 @@
-[KernelLab Eval](../README.md) / Experiments
+[KernelLab Eval](evaluation.md) / Experiments
 
 # What changes when a test can stop early?
 
@@ -75,4 +75,4 @@ The [original run](../studies/prompts/prompt_ci/numbers.json) and the [repeat](.
 
 This small panel does not estimate how often a new prompt fails. No results here establish a change in online generation speed, production latency or dollars per request.
 
-[Run the checks](reproduction.md) · [Use your scores](usage.md#score-files) · [Back to the README](../README.md)
+[Run the checks](reproduction.md) · [Use your scores](usage.md#score-files) · [Back to evaluation](evaluation.md)

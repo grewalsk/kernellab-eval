@@ -1,0 +1,9 @@
+# KernelLab swiglu width=4864 rows=1 dtype=float16
+# BLOCK=128 num_warps=1 enable_fp_fusion=False
+@triton.jit
+def _swiglu(G, U, OUT, N: tl.constexpr, BLOCK: tl.constexpr):
+    i = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    x = tl.load(G + i, mask=i < N, other=0).to(tl.float32)
+    up = tl.load(U + i, mask=i < N, other=0)
+    act = (x / (1.0 + tl.exp(-x))).to(U.dtype.element_ty)
+    tl.store(OUT + i, act * up, mask=i < N)

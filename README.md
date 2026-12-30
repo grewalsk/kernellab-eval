@@ -1,104 +1,115 @@
 <div align="center">
 
-# KernelLab Eval
+<h1><img src="figures/kernellab.svg" width="34" height="34" align="absmiddle" alt=""/> KernelLab</h1>
 
-### Make the same LLM release decision with fewer evaluation calls.
+**Local inference optimization for Apple silicon and NVIDIA GPUs**
 
-[![Python 3.11+](figures/badges/python.svg)](pyproject.toml)
-[![Standard library runtime](figures/badges/runtime.svg)](kernellab_eval/core.py)
-[![DataDecide](figures/badges/data.svg)](kernellab_eval/data/README.md)
-
-[**Quickstart**](#quickstart) · [**Explorer**](docs/usage.md#checkpoint-explorer) · [**Live evaluation**](#live-evaluation) · [**Saved scores**](#saved-scores) · [**Experiments**](#experiments) · [**Reproduce**](docs/reproduction.md)
+[Quickstart](#quickstart) · [Colab](examples/inference/colab.ipynb) · [Design](docs/inference/architecture.md) · [Results](docs/inference/benchmarks.md) · [Guide](docs/inference/guide.md)
 
 </div>
 
-**KernelLab Eval is a Python release gate for teams testing prompt changes and model checkpoints in CI.** It wraps your existing scorer and requests one batch at a time. It stops as soon as even a perfect finish would miss a required accuracy threshold. Passing versions still complete every test.
-
-In the example below, the candidate needs **1,968** correct answers on BoolQ. After 2,800 questions it can reach at most **1,963**. That one calculation lets the runner skip **15,327 of 18,127** questions across the suite and explain the rejection.
+Give KernelLab a model directory, a GPU and a sample of your requests. It profiles generation, builds and tests GPU kernels, then serves the fastest configuration that passes your checks. It retunes when the model, hardware or workload changes.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="figures/checkpoint-replay-mobile.png"/>
-  <img src="figures/checkpoint-replay.png" alt="On BoolQ, the best reachable score drops from 1,973 to 1,963 against a minimum of 1,968. Across 1,008 runs, ordering by prior scores skips 43.5% of questions with all checkpoints and 4.9% with just the final pair." width="100%"/>
+  <source media="(max-width: 640px)" srcset="figures/inference-mobile.png"/>
+  <img src="figures/inference.png" width="100%" alt="KernelLab replay for a Qwen model on an Apple M1 Pro. The report compares time per call and shows how many token IDs and vocabulary scores matched."/>
 </picture>
 
-## What the framework adds
-
-| Stage | What you get |
-|---|---|
-| Before a run | [Replay past scores](#saved-scores) to see which test order would have avoided the most work. |
-| During a run | [Request batches from your scorer](#live-evaluation) and stop inside a failing task. In a [60-decision replay](docs/experiments.md#stopping-inside-a-task), batch checks saved another 11,567 questions compared with waiting for each task to finish. |
-| After a run | Inspect the failing task, required score and best possible finish. Only a full approval can supply the next baseline. |
-
-**History changes the order. It never decides the outcome.** With fixed binary results and a minimum accuracy for every task, the pass/fail decision matches a full run. A rejected candidate gets one conclusive reason. Run the whole suite if you need every regression.
-
-In a [replay of 18,576 checkpoint decisions](docs/experiments.md#training-checkpoints), ordering by prior scores skipped **43.53%** of questions. A simple BoolQ-first order skipped **43.44%**. On the final pair of checkpoints alone, the history-based saving fell to **4.92%**. Replay your own history to see whether early exits are worth adding to CI.
+Open [the offline explorer](docs/inference/explorer.html) from your checkout to inspect each run, including rejected configurations. The [raw timings and generated kernels](results/inference/) are in the repository.
 
 ## Quickstart
 
-Run the included example with Python 3.11 or newer. It uses saved scores and needs no packages, model weights or network access after cloning.
+Use Python 3.11 or newer. The example downloads a pinned copy of Qwen2.5-0.5B-Instruct. You can also point `--model` at a [supported local checkpoint](docs/inference/guide.md#models-and-precision).
 
 ```sh
 gh repo clone grewalsk/kernellab-eval
 cd kernellab-eval
-python3 -m kernellab_eval demo
+python3 -m venv .venv
+source .venv/bin/activate
+python examples/inference/fetch.py qwen
 ```
 
-The demo compares two checkpoints on five required tasks. The earlier checkpoint answered 2,033 of 3,270 BoolQ questions correctly. A two-percentage-point tolerance sets the minimum at 1,968.
+Choose your GPU below. `kernellab-start` tunes the model, saves the selected configuration under `.kernellab/` and opens a local dashboard where you can send prompts.
 
-| Questions scored | Correct so far | Still to score | Best possible | Decision |
-|---:|---:|---:|---:|:---|
-| 2,784 | 1,487 | 486 | 1,973 | Continue |
-| 2,800 | 1,493 | 470 | 1,963 | Reject |
-
-The first batch shown still leaves a path to passing. The candidate then misses 10 of the next 16 questions, putting the minimum out of reach. The remaining 470 BoolQ questions and four other tasks can be skipped.
-
-To step through the batches yourself, open [`docs/explorer.html`](docs/explorer.html) in a browser after cloning. Move back one batch or change the test order. The [explorer](docs/usage.md#checkpoint-explorer) runs offline.
-
-## Live evaluation
-
-Put the gate **before** your model calls. Your callback runs inference only on the requested slice and returns the number correct. Here the callback uses a list so you can try it offline.
-
-```python
-from kernellab_eval import evaluate_release
-
-baseline = {"routing": (9, 10), "extraction": (90, 100)}
-answers = {"routing": [0, 0] + [1] * 8, "extraction": [1] * 95 + [0] * 5}
-
-def score(task, start, stop):
-    return sum(answers[task][start:stop])
-
-decision = evaluate_release(baseline, score, width=2, drop_points=2)
-print(decision["approved"], decision["ran"], decision["skipped"])
-# False 2 108
-```
-
-The first two routing errors make 9 out of 10 unreachable. The callback never receives an extraction request. Replace the toy answers with your scorer and keep the same examples, order and scoring rules for both versions.
-
-Run the [callback example](examples/callback.py) with `python3 -m examples.callback`. The [Python guide](docs/usage.md#python-callback) describes the return fields and when early stopping is valid.
-
-## Saved scores
+**Apple silicon** · MLX, four-bit weights, four prompts per call
 
 ```sh
-python3 -m kernellab_eval check examples/passing.jsonl
-python3 -m kernellab_eval replay examples/reports.jsonl --profile examples/profile.jsonl --first boolq
+python -m pip install -e '.[metal]'
+kernellab-start --model assets/Qwen2.5-0.5B-Instruct \
+  --gpu metal --precision q4 --workload examples/inference/questions.jsonl
 ```
 
-`check` compares two reports and returns exit code `0` for approval, `1` for rejection and `2` for invalid input. `replay` compares test orders across a history of reports. Both read [local JSON Lines files](docs/usage.md#score-files). Only a live callback can save inference work.
-
-## Experiments
-
-| Experiment | What was measured | What happened |
-|:---|:---|:---|
-| [Training checkpoints](docs/experiments.md#training-checkpoints) | Questions needed to reproduce 18,576 decisions on saved scores | Ordering by prior scores skipped 43.53%. Starting with BoolQ skipped 43.44%. |
-| [Late checkpoints](docs/experiments.md#checkpoint-selection) | Each run starts again with a full baseline | The prior-score order skipped 21.73% in the last quarter and 4.92% on the final pair. |
-| [Prompt edits](docs/experiments.md#prompt-edits) | Combined CPU time for two edits in two local runs | Both edits failed the first alphabetical task. The full suite took 75.17 s and 43.97 s. Early stopping took 10.56 s and 5.91 s. |
-
-The checkpoint policy is hypothetical. The prompt timings come from a small local experiment. Neither measures production serving latency or cost per request. Run the full evaluation when you need a breakdown of every failure.
+**NVIDIA** · PyTorch, FP16 weights, one prompt per call
 
 ```sh
-python3 -m kernellab_eval benchmark
-python3 -m unittest discover -s tests
-python3 -m scripts.verify
+python -m pip install -e '.[cuda]'
+kernellab-start --model assets/Qwen2.5-0.5B-Instruct \
+  --gpu cuda:0 --precision fp16 --workload examples/inference/checked.jsonl \
+  --min-quality 0.75 --include-compile
 ```
 
-[Command reference](docs/usage.md) · [Methods and results](docs/experiments.md) · [Reproduction guide](docs/reproduction.md) · [AI2 DataDecide attribution](kernellab_eval/data/README.md)
+Keep the terminal open while you generate. Stop with Ctrl-C and run `kernellab-start` to reopen the saved deployment. Add `--batch-window-ms 5` to group compatible arrivals or `--shadow` to compare live answers with the reference.
+
+For a headless workflow, use `kernellab optimize` with the same tuning options. Then run any of these commands.
+
+```sh
+kernellab run --prompt "Why do stars twinkle?" --max-tokens 48
+kernellab report --output inference.html
+kernellab serve --port 8765
+```
+
+The [local API](docs/inference/guide.md#local-server) keeps the model warm and serves the dashboard at [127.0.0.1:8765](http://127.0.0.1:8765/).
+
+## From input to deployment
+
+| Step | What happens |
+|---|---|
+| [Profile](docs/inference/architecture.md) | Measure tokenization, prompt processing, decoding and text assembly using the supplied requests. |
+| [Generate kernels](docs/inference/architecture.md#apple-silicon) | Specialize Metal or Triton programs to the model’s tensor shapes. Test their numerical output and time them on the device. |
+| [Tune generation](docs/inference/guide.md#selection) | Try batch sizes, cache layouts, attention implementations, weight packing and decoding strategies supported by the backend. |
+| [Check outputs](docs/inference/architecture.md#correctness-boundary) | Compare tokens, text, stop reasons, prompt lengths and every vocabulary score. Test supplied answer rules and enforce latency and memory limits. |
+| [Activate](docs/inference/architecture.md#saved-deployment-and-lifecycle) | Rebuild the winner, run the final audit and switch releases atomically. Keep the reference if it passes and no improvement qualifies. |
+| [Retune](docs/inference/guide.md#updates-and-rollback) | The running server detects changes to the checkpoint, workload or device. `kernellab ensure` also checks for changes on demand. |
+
+### Bring your own workload
+
+Use one JSON object per line. An array of prompts represents simultaneous requests. Separate tuning and verification calls let you see whether the improvement holds up on new inputs. An optional `audit` split checks the selected configuration once more before activation.
+
+```jsonl
+{"split":"tune","prompt":"Why is ice less dense than water?","max_tokens":48}
+{"split":"verify","prompt":"How does a thermometer work?","max_tokens":48}
+{"split":"audit","prompt":"Which planet has the Great Red Spot?","max_tokens":24,"check":{"contains":"Jupiter"}}
+```
+
+This is a format example. Use [representative requests](docs/inference/guide.md#workloads) for tuning. Set `--max-p95-ms` for complete calls, `--max-first-token-ms` for the first generated ID and `--max-peak-mib` for measured allocator memory.
+
+## Measurements
+
+<!-- measured:start -->
+
+The same Qwen2.5-0.5B checkpoint ran with Q4 weights on the M1 Pro and FP16 weights on the T4. Each row compares warm calls at one precision on one device. The 12 calls per device were held out from tuning.
+
+| Device and call | Serial mean | Selected mean | Time saved | Saved by generated kernels¹ |
+|---|---:|---:|---:|---:|
+| [M1 Pro](results/inference/metal/) · 4 prompts | 2,165.4 ms | 1,087.8 ms | 49.8% | 19.9% |
+| [T4](results/inference/cuda/) · 1 prompt | 1,214.1 ms | 341.5 ms | 71.9% | 13.0% |
+
+¹ This column compares the selected plan against the same engine with generated kernels disabled. The two savings columns have different baselines.
+
+All 2,304 generated IDs on the Mac and 551 on the T4 matched independent framework loads. The Mac’s p95 time to the first token rose from **111.1 ms to 276.6 ms**. The T4 comparison against Inductor failed the strict score check.
+
+The separate `torch.compile(backend='cudagraphs')` control passed. The selected T4 plan used 63.5% less time than that backend. On both devices, the reference and optimized versions missed the 75% accuracy floor on a four-class support task, so those requests are excluded from the speed comparisons.
+
+<!-- measured:end -->
+
+On a different [single-request Mac workload](docs/inference/benchmarks.md#single-requests-on-the-m1-pro), the selected configuration used 8.8% less time. First-token p95 fell from 50.5 to 34.5 ms.
+
+See [method, controls and failures](docs/inference/benchmarks.md) for the time spent tuning, first-token latency, quality checks and reproduction commands.
+
+## Scope
+
+KernelLab runs greedy, single-turn generation on one local GPU. The tested models are Qwen2.5-0.5B-Instruct and SmolLM2-135M-Instruct. The search specializes a bounded set of operators. Model coverage, request shapes and supported precision depend on the backend. Retuning can pause serving.
+
+Matching the reference establishes equivalence on the requests that ran. A reference can give wrong answers. Use task labels, a disjoint [replay](docs/inference/guide.md#independent-checks) and shadow checks before relying on a new workload.
+
+For the earlier checkpoint and prompt evaluation tools, see [KernelLab Eval](docs/evaluation.md). Its `kernellab-eval` command and Python API remain available.

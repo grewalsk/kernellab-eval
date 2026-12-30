@@ -9,7 +9,7 @@ description = "Profile, tune, validate and serve local LLM inference. Includes K
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
-keywords = ["evaluation", "inference", "regression-testing", "checkpoints"]
+keywords = ["inference", "llm", "gpu", "metal", "cuda", "triton", "evaluation"]
 
 [project.optional-dependencies]
 cuda = [
@@ -22,12 +22,16 @@ metal = [
 
 [project.scripts]
 kernellab = "kernellab.cli:main"
+kernellab-start = "kernellab_start:main"
 kernellab-eval = "kernellab_eval.cli:main"
 
 [project.urls]
 Repository = "https://github.com/grewalsk/kernellab-eval"
+Documentation = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/inference/guide.md"
+Benchmarks = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/inference/benchmarks.md"
 
 [tool.setuptools]
+py-modules = ["kernellab_start"]
 packages = ["kernellab", "kernellab.metal", "kernellab.cuda", "kernellab_eval"]
 
 [tool.setuptools.package-data]

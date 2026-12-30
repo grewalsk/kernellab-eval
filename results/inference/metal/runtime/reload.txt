@@ -1,0 +1,50 @@
+test_live_checkpoint_swap_and_rollback (tests.test_accelerator.ReloadTests.test_live_checkpoint_swap_and_rollback) ... Load · Apple M1 Pro · q4
+Profile · decode 56% of synchronized model time
+Kernels · 30 of 30 passed the operator checks
+Screen 1/5 · compiled-b1-masked-kv256 · 0.846× stock time
+Screen 2/5 · compiled-b1-grouped-kv64 · 0.814× stock time
+Screen 3/5 · compiled-b1-masked-kv256-gpu6-6c2c0f · 0.817× stock time
+Screen 4/5 · compiled-b1-masked-kv64-gpu6-6c2c0f · 0.823× stock time
+Screen 5/5 · compiled-b1-masked-kv256-gpu1-984294 · 0.840× stock time
+Verify 1/3 · compiled-b1-grouped-kv64 · 0.835× stock time
+Verify 2/3 · compiled-b1-masked-kv256-gpu6-6c2c0f · 0.826× stock time
+Verify 3/3 · compiled-b1-masked-kv64-gpu6-6c2c0f · 0.800× stock time
+Rebuild · compiled-b1-masked-kv256-gpu6-6c2c0f · scores check
+Active · compiled-b1-masked-kv256-gpu6-6c2c0f · 7f7668b13a
+Inputs changed · reoptimizing before serving
+Load · Apple M1 Pro · q4
+Profile · decode 65% of synchronized model time
+Kernels · 22 of 26 passed the operator checks
+Screen 1/5 · compiled-b1-masked-kv256 · 0.759× stock time
+Screen 2/5 · compiled-b1-grouped-kv64 · 0.706× stock time
+Screen 3/5 · compiled-b1-masked-kv256-gpu5-d2d833 · 0.677× stock time
+Screen 4/5 · compiled-b1-masked-kv64-gpu5-d2d833 · 0.508× stock time
+Screen 5/5 · compiled-b1-masked-kv256-gpu1-98d58e · 0.708× stock time
+Verify 1/3 · compiled-b1-masked-kv64-gpu5-d2d833 · 0.737× stock time
+Verify 2/3 · compiled-b1-masked-kv256-gpu5-d2d833 · 0.719× stock time
+Verify 3/3 · compiled-b1-grouped-kv64 · 0.778× stock time
+Rebuild · compiled-b1-masked-kv64-gpu5-d2d833 · scores check
+Active · compiled-b1-masked-kv64-gpu5-d2d833 · 1506dc1e53
+Inputs changed · reoptimizing before serving
+Load · Apple M1 Pro · q4
+Profile · decode 64% of synchronized model time
+tune_reference · 0 of 1 answer checks passed
+Load · Apple M1 Pro · q4
+Profile · decode 64% of synchronized model time
+Kernels · 22 of 26 passed the operator checks
+Screen 1/5 · compiled-b1-masked-kv256 · 0.754× stock time
+Screen 2/5 · compiled-b1-grouped-kv64 · 0.756× stock time
+Screen 3/5 · compiled-b1-masked-kv256-gpu5-13b1c5 · 0.730× stock time
+Screen 4/5 · compiled-b1-masked-kv64-gpu3-42da99 · 0.672× stock time
+Screen 5/5 · compiled-b1-masked-kv256-gpu1-98d58e · 0.652× stock time
+Verify 1/3 · compiled-b1-masked-kv256-gpu1-98d58e · 0.743× stock time
+Verify 2/3 · compiled-b1-masked-kv64-gpu3-42da99 · 0.691× stock time
+Verify 3/3 · compiled-b1-masked-kv256-gpu5-13b1c5 · 0.636× stock time
+Rebuild · compiled-b1-masked-kv64-gpu3-42da99 · scores check
+Active · compiled-b1-masked-kv64-gpu3-42da99 · bec8d61776
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 20.488s
+
+OK

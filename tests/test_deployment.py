@@ -264,6 +264,49 @@ class DeploymentTests(unittest.TestCase):
         self.assertFalse(check(path, state=self.state)["accepted"])
         self.assertEqual(self.reg.active(), d)
 
+    def test_session_report_consistency_and_privacy(self):
+        from scripts.replay_report import build_report
+
+        release = self.deploy()
+        trace = self.base / "private.jsonl"
+        trace.write_text(self.work.read_text().replace("sensitive", "unseen"))
+        primary = self.base / "serial.json"
+        removal = self.base / "no-kernels.json"
+        good = check(trace, state=self.state)
+        alt = check(trace, state=self.state, against="no-kernels")
+        primary.write_text(json.dumps(good))
+        removal.write_text(json.dumps(alt))
+        with patch.object(identity, "make_backend", side_effect=AssertionError):
+            page = build_report(self.state, [removal, primary])
+            self.assertIn("Serial generation", page)
+            self.assertIn("without generated kernels", page)
+            self.assertNotIn("sensitive-a", page)
+            self.assertNotIn("unseen-a", page)
+            self.assertNotIn(str(self.base), page)
+            self.assertNotIn("/*DATA*/", page)
+            self.assertEqual(self.reg.active(), release)
+            with self.assertRaisesRegex(ValueError, "serial"):
+                build_report(self.state, [removal])
+            with self.assertRaisesRegex(ValueError, "Repeated"):
+                build_report(self.state, [primary, primary])
+            for key in ("workload", "release", "fingerprint"):
+                removal.write_text(json.dumps(dict(alt, **{key: "different"})))
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    build_report(self.state, [primary, removal])
+
+    def test_report_refuses_a_failed_quality_check(self):
+        from scripts.replay_report import build_report
+
+        self.deploy()
+        trace = self.base / "private.jsonl"
+        trace.write_text(
+            self.work.read_text().replace("sensitive", "unseen").replace("ok", "other")
+        )
+        file = self.base / "one.json"
+        file.write_text(json.dumps(check(trace, state=self.state, min_quality=0.75)))
+        with self.assertRaisesRegex(ValueError, "Reference failed"):
+            build_report(self.state, [file])
+
     def test_concurrent_writers_share_the_winner(self):
         results = []
         threads = [

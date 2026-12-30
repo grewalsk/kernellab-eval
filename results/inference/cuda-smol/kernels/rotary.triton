@@ -1,0 +1,49 @@
+# KernelLab rotary width=64 rows=12 dtype=float16
+# BLOCK=512 num_warps=4 enable_fp_fusion=False
+@triton.jit
+def _rotary(
+    Q,
+    K,
+    V,
+    COS,
+    SIN,
+    SLOT,
+    OUT,
+    KC,
+    VC,
+    H: tl.constexpr,
+    KV: tl.constexpr,
+    D: tl.constexpr,
+    CAP: tl.constexpr,
+    BLOCK: tl.constexpr,
+):
+    # Flatten the query and key vectors for one token. Only the key lanes write
+    # to the K and V caches. Cosines are shared by the heads of the same row.
+    b = tl.program_id(1)
+    idx = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    d = idx % D
+    other = idx + tl.where(d < D // 2, D // 2, -D // 2)
+    isq = idx < H * D
+    isk = (idx >= H * D) & (idx < (H + KV) * D)
+    qi = b * H * D
+    ki = b * KV * D - H * D
+    x = tl.where(
+        isq, tl.load(Q + qi + idx, mask=isq, other=0), tl.load(K + ki + idx, mask=isk, other=0)
+    )
+    r = tl.where(
+        isq,
+        tl.load(Q + qi + other, mask=isq, other=0),
+        tl.load(K + ki + other, mask=isk, other=0),
+    )
+    c = tl.load(COS + b * D + d)
+    s = tl.load(SIN + b * D + d)
+    # Match the two rounding points of the eager products.
+    a = (x.to(tl.float32) * c.to(tl.float32)).to(Q.dtype.element_ty)
+    rot = tl.where(d < D // 2, -r, r)
+    z = (rot.to(tl.float32) * s.to(tl.float32)).to(Q.dtype.element_ty)
+    y = a + z
+    slot = tl.load(SLOT)
+    dest = ((b * KV + idx // D - H) * CAP + slot) * D + d
+    tl.store(OUT + qi + idx, y, mask=isq)
+    tl.store(KC + dest, y, mask=isk)
+    tl.store(VC + dest, tl.load(V + ki + idx, mask=isk, other=0), mask=isk)

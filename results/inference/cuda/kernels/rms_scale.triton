@@ -1,0 +1,13 @@
+# KernelLab rms_scale width=896 rows=1 dtype=float16
+# BLOCK=256 num_warps=2 enable_fp_fusion=False
+@triton.jit
+def _rms_scale(X, W, MS, OUT, EPS: tl.constexpr, D: tl.constexpr, BLOCK: tl.constexpr):
+    # Preserve PyTorch's reduction tree. Fuse only the post-reduction operations.
+    i = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    row = tl.program_id(1)
+    pos = row * D + i
+    x = tl.load(X + pos, mask=i < D, other=0).to(tl.float32)
+    weight = tl.load(W + i, mask=i < D, other=0)
+    variance = tl.load(MS + row)
+    normalized = (x * tl.rsqrt(variance + EPS)).to(X.dtype.element_ty)
+    tl.store(OUT + pos, normalized * weight, mask=i < D)

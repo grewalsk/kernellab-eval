@@ -1,4 +1,4 @@
-[KernelLab Eval](../../README.md) / Data
+[KernelLab Eval](../../docs/evaluation.md) / Data
 
 # Checkpoint data
 

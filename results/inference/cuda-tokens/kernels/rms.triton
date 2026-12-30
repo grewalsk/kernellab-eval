@@ -1,0 +1,11 @@
+# KernelLab rms width=896 rows=1 dtype=float16
+# BLOCK=1024 num_warps=4 enable_fp_fusion=False
+@triton.jit
+def _rms(X, W, OUT, EPS: tl.constexpr, D: tl.constexpr, BLOCK: tl.constexpr):
+    row = tl.program_id(0)
+    i = tl.arange(0, BLOCK)
+    x = tl.load(X + row * D + i, mask=i < D, other=0).to(tl.float32)
+    weight = tl.load(W + i, mask=i < D, other=0)
+    variance = tl.sum(x * x, axis=0) / D
+    normalized = (x * tl.rsqrt(variance + EPS)).to(X.dtype.element_ty)
+    tl.store(OUT + row * D + i, normalized * weight, mask=i < D)

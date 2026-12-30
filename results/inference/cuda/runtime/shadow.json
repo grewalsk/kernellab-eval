@@ -1,0 +1,37 @@
+{
+  "release": "7f0f3674d81f43e4a52a16a281626d88",
+  "plan": "graph-b1-grouped-kv64-pack-all-gpu2-3c588a",
+  "shadow": {
+    "ns": 580304828,
+    "peak_bytes": 1495358976,
+    "steps": 10,
+    "batched_prompts": 0,
+    "batches": 1,
+    "graph_replays": 10,
+    "kernel_dispatches": 730,
+    "first_token_ns": 230896939,
+    "candidate_ns": 300185593,
+    "shadow_ns": 280119235,
+    "matched": true
+  },
+  "first_stock": {
+    "ns": 190272304,
+    "peak_bytes": 1007088640,
+    "steps": 0,
+    "batched_prompts": 0,
+    "batches": 1,
+    "graph_replays": 0,
+    "kernel_dispatches": 0,
+    "first_token_ns": 48186563
+  },
+  "first_candidate": {
+    "ns": 82380731,
+    "peak_bytes": 1484972032,
+    "steps": 4,
+    "batched_prompts": 0,
+    "batches": 1,
+    "graph_replays": 4,
+    "kernel_dispatches": 292,
+    "first_token_ns": 43437637
+  }
+}

@@ -1,0 +1,962 @@
+{
+  "matched": true,
+  "pairs": [
+    {
+      "case": 8,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 5032667,
+        "ns": 1260906459,
+        "request_ns": [
+          1259215375,
+          1258449917,
+          1255873792,
+          1260298250
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 113958,
+        "ns": 3166898333,
+        "request_ns": [
+          801342042,
+          2374588250,
+          3166784375,
+          1578497292
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 344208,
+        "ns": 1195461500,
+        "request_ns": [
+          1194861834,
+          1195109000,
+          1194880000,
+          1195461500
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 224125,
+        "ns": 3167552083,
+        "request_ns": [
+          2374833833,
+          794965416,
+          3167327958,
+          1578890875
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 9,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 462875,
+        "ns": 1226598583,
+        "request_ns": [
+          1226309417,
+          1225822084,
+          1225784083,
+          1225843750
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 192750,
+        "ns": 3159802667,
+        "request_ns": [
+          792857417,
+          3159609917,
+          1573516333,
+          2362749334
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 310792,
+        "ns": 1247813625,
+        "request_ns": [
+          1247735667,
+          1247439916,
+          1247653375,
+          1247634083
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 183792,
+        "ns": 3453929000,
+        "request_ns": [
+          1869161042,
+          799798583,
+          2669342000,
+          3453929000
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 144500,
+        "ns": 1203969041,
+        "request_ns": [
+          1203831500,
+          1203722833,
+          1203824541,
+          1203738916
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 550959,
+        "ns": 3169621167,
+        "request_ns": [
+          3169070208,
+          2387926125,
+          1614961167,
+          804462375
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 11,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 233667,
+        "ns": 1252636209,
+        "request_ns": [
+          1252571625,
+          1252191708,
+          1252241125,
+          1251893875
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 369042,
+        "ns": 3214544750,
+        "request_ns": [
+          3214175708,
+          1587468542,
+          2408466500,
+          802939833
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 3337291,
+        "ns": 1233091125,
+        "request_ns": [
+          1229753834,
+          1230404000,
+          1232256708,
+          1232410791
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 1746625,
+        "ns": 2929179708,
+        "request_ns": [
+          873953042,
+          2172485666,
+          2927433083,
+          1564560750
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 402750,
+        "ns": 1211671166,
+        "request_ns": [
+          1211268416,
+          1211239000,
+          1211369583,
+          1210818208
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 259125,
+        "ns": 3106154292,
+        "request_ns": [
+          3105895167,
+          1547504750,
+          2329420417,
+          772894000
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 7,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 99333,
+        "ns": 1167080167,
+        "request_ns": [
+          1166554125,
+          1164066333,
+          1166766334,
+          1167080167
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 1012542,
+        "ns": 3100362625,
+        "request_ns": [
+          3099350083,
+          790220833,
+          2330521458,
+          1558113000
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 10,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 197417,
+        "ns": 1175914209,
+        "request_ns": [
+          1175856875,
+          1175594000,
+          1175634667,
+          1175749084
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 378125,
+        "ns": 3048697833,
+        "request_ns": [
+          1504980917,
+          778943167,
+          3048319708,
+          2267424792
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 346584,
+        "ns": 1265181084,
+        "request_ns": [
+          1265097334,
+          1262657208,
+          1264044875,
+          1263539959
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 136417,
+        "ns": 3299360000,
+        "request_ns": [
+          3299321083,
+          1649666375,
+          2474952416,
+          766484125
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 12,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 142083,
+        "ns": 1176231375,
+        "request_ns": [
+          1175695084,
+          1175955042,
+          1176033708,
+          1176231375
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 0,
+      "single": {
+        "arrival_spread_ns": 493416,
+        "ns": 3201386833,
+        "request_ns": [
+          3201203667,
+          1591563375,
+          797959209,
+          2416985333
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 7,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 179583,
+        "ns": 1198540208,
+        "request_ns": [
+          1198071833,
+          1198449625,
+          1198170875,
+          1198429458
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 959000,
+        "ns": 3152766333,
+        "request_ns": [
+          781272542,
+          1560637167,
+          2344922083,
+          3152766333
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 192291,
+        "ns": 1265869250,
+        "request_ns": [
+          1264194833,
+          1265330042,
+          1265600709,
+          1265869250
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 679042,
+        "ns": 3274462958,
+        "request_ns": [
+          891624791,
+          2497706541,
+          3273783916,
+          1708241750
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 9,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 465959,
+        "ns": 1219943459,
+        "request_ns": [
+          1219640459,
+          1219477500,
+          1219360209,
+          1219249417
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 157417,
+        "ns": 3196542625,
+        "request_ns": [
+          1628830334,
+          3196450125,
+          2403637833,
+          786954542
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 1799333,
+        "ns": 1239854125,
+        "request_ns": [
+          1239073125,
+          1239053125,
+          1238054792,
+          1239673125
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 223833,
+        "ns": 3536746250,
+        "request_ns": [
+          1717151834,
+          856916083,
+          2712972083,
+          3536746250
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 292583,
+        "ns": 1175978916,
+        "request_ns": [
+          1175696083,
+          1175853541,
+          1175661250,
+          1175904750
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 1445875,
+        "ns": 3257325542,
+        "request_ns": [
+          2466637542,
+          823900292,
+          1667118041,
+          3257325542
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 12,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 232250,
+        "ns": 1214892709,
+        "request_ns": [
+          1214777709,
+          1214597625,
+          1213728500,
+          1214541792
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 255416,
+        "ns": 3194162208,
+        "request_ns": [
+          818796208,
+          3193906792,
+          1601604958,
+          2387237000
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 10,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 222500,
+        "ns": 1211977541,
+        "request_ns": [
+          1211785334,
+          1209936000,
+          1211755041,
+          1208441458
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 319292,
+        "ns": 3204668917,
+        "request_ns": [
+          3204349625,
+          1636790708,
+          2426379084,
+          837521084
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "first": "queued",
+      "queued": {
+        "arrival_spread_ns": 148959,
+        "ns": 1244966750,
+        "request_ns": [
+          1243774709,
+          1244575292,
+          1244610416,
+          1244966750
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 287500,
+        "ns": 3035895416,
+        "request_ns": [
+          643959750,
+          2246249708,
+          3035629750,
+          1386036166
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 570875,
+        "ns": 1172131250,
+        "request_ns": [
+          1171717042,
+          1171544291,
+          1171819792,
+          1172042416
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 272583,
+        "ns": 3066539208,
+        "request_ns": [
+          1538723875,
+          2301170333,
+          764260167,
+          3066539208
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 1,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 224709,
+        "ns": 1159898125,
+        "request_ns": [
+          1159673416,
+          1158644541,
+          1157153500,
+          1157981959
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 135542,
+        "ns": 3095910625,
+        "request_ns": [
+          1599144750,
+          3095838833,
+          796578750,
+          2346568292
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 11,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 981417,
+        "ns": 1144295667,
+        "request_ns": [
+          1143594667,
+          1143239500,
+          1143475750,
+          1144136542
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 337167,
+        "ns": 3096031167,
+        "request_ns": [
+          1556296667,
+          2317446833,
+          3095694000,
+          779251500
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": 8,
+      "first": "single",
+      "queued": {
+        "arrival_spread_ns": 247667,
+        "ns": 1138744084,
+        "request_ns": [
+          1138494667,
+          1138057750,
+          1138549584,
+          1138685834
+        ],
+        "requests_per_dispatch": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "round": 1,
+      "single": {
+        "arrival_spread_ns": 320875,
+        "ns": 3346350833,
+        "request_ns": [
+          859221917,
+          2551836166,
+          3346188708,
+          1758935208
+        ],
+        "requests_per_dispatch": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "queued": {
+    "bursts": 24,
+    "merged_requests": 96,
+    "ms_per_burst": 1208.485276125,
+    "ms_per_request": 1207.7664661875,
+    "p95_request_ms": 1264.194833,
+    "requests": 96,
+    "requests_per_second": 3.3099286181011434,
+    "total_ns": 29003646627
+  },
+  "reference": {
+    "accepted": true,
+    "checked": 0,
+    "emitted_tokens": 2304,
+    "failed_items": [],
+    "passed": 0,
+    "prompts": 48,
+    "score": null
+  },
+  "relative_time": 0.37925711441075605,
+  "release": "000951829c6740ccab799656a5184500",
+  "rounds": 2,
+  "seed": 443,
+  "single": {
+    "bursts": 24,
+    "merged_requests": 0,
+    "ms_per_burst": 3186.4538072083333,
+    "ms_per_request": 1998.28721046875,
+    "p95_request_ms": 3273.783916,
+    "requests": 96,
+    "requests_per_second": 1.255313976606621,
+    "total_ns": 76474891373
+  },
+  "warmup": {
+    "queued": {
+      "arrival_spread_ns": 176042,
+      "ns": 1348612125,
+      "request_ns": [
+        1347408458,
+        1348121083,
+        1348519333,
+        1348194083
+      ],
+      "requests_per_dispatch": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "single": {
+      "arrival_spread_ns": 334750,
+      "ns": 3081641500,
+      "request_ns": [
+        1515027625,
+        2301885292,
+        3081306750,
+        640654750
+      ],
+      "requests_per_dispatch": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "window_ms": 5.0,
+  "workload": "5855caa363f22d175bd78a8081a1c78a1104541065da4ea21ccbe07fe8c2fa7a"
+}
