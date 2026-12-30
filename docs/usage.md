@@ -8,7 +8,7 @@ All three apply the same rule. Each task has a fixed set of questions and one bi
 
 ## Checkpoint explorer
 
-Open [§docs/explorer.html§](explorer.html) from your local clone in a browser. The file includes all of its data. It makes no network requests and needs no server. From the repository root on macOS you can run §open docs/explorer.html§.
+Open [`docs/explorer.html`](explorer.html) from your local clone in a browser. The file includes all of its data. It makes no network requests and needs no server. From the repository root on macOS you can run `open docs/explorer.html`.
 
 ![Offline checkpoint explorer with the stopping bound and question counts by task](../figures/explorer.png)
 
@@ -17,7 +17,7 @@ Open [§docs/explorer.html§](explorer.html) from your local clone in a browser.
 3. Switch **Test order** to **Smallest first**. The same candidate fails on BoolQ after a total of 7,615 questions across four tasks.
 4. Change the allowed drop or move through the other checkpoints. The last approved baseline can change with the threshold.
 
-The slider only covers observed batches of the last task. The summary above it always shows the final decision. Use §python3 -m scripts.explorer§ to rebuild the self-contained file from the packaged data.
+The slider only covers observed batches of the last task. The summary above it always shows the final decision. Use `python3 -m scripts.explorer` to rebuild the self-contained file from the packaged data.
 
 ## Python callback
 

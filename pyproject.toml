@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kernellab-eval"
 version = "0.1.0"
-description = "Test model and prompt changes against per-task accuracy requirements."
+description = "Gate model and prompt releases by stopping evaluation when a required accuracy threshold becomes unreachable."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

@@ -64,7 +64,7 @@ KL_MODEL=qwen NTHREADS=2 /bin/sh local.sh -B prompt_ci/verify.py \
 cmp "$RUN/saved.json" prompt_ci/numbers.json
 ```
 
-The same commands also work with §replication/raw§ as the input directory and §replication/numbers.json§ as the reference. Choose new names for the two generated files.
+The same commands also work with `replication/raw` as the input directory and `replication/numbers.json` as the reference. Choose new names for the two generated files.
 
 The [independent scorer](../studies/prompts/harness/reference.py) decodes the saved token IDs and applies the original pinned filter methods. This checks every scored item without regenerating its text.
 

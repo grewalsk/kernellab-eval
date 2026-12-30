@@ -2,7 +2,7 @@
 
 # KernelLab Eval
 
-### Stop a model or prompt evaluation when a required test can’t pass.
+### Make the same LLM release decision with fewer evaluation calls.
 
 [![Python 3.11+](figures/badges/python.svg)](pyproject.toml)
 [![Standard library runtime](figures/badges/runtime.svg)](kernellab_eval/core.py)
@@ -10,14 +10,28 @@
 
 [**Quickstart**](#quickstart) · [**Explorer**](docs/usage.md#checkpoint-explorer) · [**Live evaluation**](#live-evaluation) · [**Saved scores**](#saved-scores) · [**Experiments**](#experiments) · [**Reproduce**](docs/reproduction.md)
 
-<br/>
+</div>
+
+**KernelLab Eval is a Python release gate for teams testing prompt changes and model checkpoints in CI.** It wraps your existing scorer and requests one batch at a time. It stops as soon as even a perfect finish would miss a required accuracy threshold. Passing versions still complete every test.
+
+In the example below, the candidate needs **1,968** correct answers on BoolQ. After 2,800 questions it can reach at most **1,963**. That one calculation lets the runner skip **15,327 of 18,127** questions across the suite and explain the rejection.
 
 <picture>
   <source media="(max-width: 640px)" srcset="figures/checkpoint-replay-mobile.png"/>
   <img src="figures/checkpoint-replay.png" alt="On BoolQ, the best reachable score drops from 1,973 to 1,963 against a minimum of 1,968. Across 1,008 runs, ordering by prior scores skips 43.5% of questions with all checkpoints and 4.9% with just the final pair." width="100%"/>
 </picture>
 
-</div>
+## What the framework adds
+
+| Stage | What you get |
+|---|---|
+| Before a run | [Replay past scores](#saved-scores) to see which test order would have avoided the most work. |
+| During a run | [Request batches from your scorer](#live-evaluation) and stop inside a failing task. In a [60-decision replay](docs/experiments.md#stopping-inside-a-task), batch checks saved another 11,567 questions compared with waiting for each task to finish. |
+| After a run | Inspect the failing task, required score and best possible finish. Only a full approval can supply the next baseline. |
+
+**History changes the order. It never decides the outcome.** With fixed binary results and a minimum accuracy for every task, the pass/fail decision matches a full run. A rejected candidate gets one conclusive reason. Run the whole suite if you need every regression.
+
+In a [replay of 18,576 checkpoint decisions](docs/experiments.md#training-checkpoints), ordering by prior scores skipped **43.53%** of questions. A simple BoolQ-first order skipped **43.44%**. On the final pair of checkpoints alone, the history-based saving fell to **4.92%**. Replay your own history to see whether early exits are worth adding to CI.
 
 ## Quickstart
 
@@ -29,20 +43,20 @@ cd kernellab-eval
 python3 -m kernellab_eval demo
 ```
 
-The previous checkpoint got 2,033 of 3,270 BoolQ questions right. Allowing a drop of two percentage points means the next one needs **1,968** correct.
+The demo compares two checkpoints on five required tasks. The earlier checkpoint answered 2,033 of 3,270 BoolQ questions correctly. A two-percentage-point tolerance sets the minimum at 1,968.
 
 | Questions scored | Correct so far | Still to score | Best possible | Decision |
 |---:|---:|---:|---:|:---|
 | 2,784 | 1,487 | 486 | 1,973 | Continue |
 | 2,800 | 1,493 | 470 | 1,963 | Reject |
 
-Even a perfect finish would leave the candidate five answers short. The evaluator can stop here and skip the remaining 470 questions plus four other tasks. **Every approval still runs the full suite.**
+The first batch shown still leaves a path to passing. The candidate then misses 10 of the next 16 questions, putting the minimum out of reach. The remaining 470 BoolQ questions and four other tasks can be skipped.
 
-To step through the batches yourself, open [§docs/explorer.html§](docs/explorer.html) in a browser after cloning. Move back one batch or change the test order. The [explorer](docs/usage.md#checkpoint-explorer) runs offline.
+To step through the batches yourself, open [`docs/explorer.html`](docs/explorer.html) in a browser after cloning. Move back one batch or change the test order. The [explorer](docs/usage.md#checkpoint-explorer) runs offline.
 
 ## Live evaluation
 
-Use this when every task has to pass and one reason is enough to reject a change. Your callback runs inference on the requested slice and returns the number correct.
+Put the gate **before** your model calls. Your callback runs inference only on the requested slice and returns the number correct. Here the callback uses a list so you can try it offline.
 
 ```python
 from kernellab_eval import evaluate_release
