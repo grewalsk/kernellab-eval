@@ -917,9 +917,10 @@ def render():
             require(data["study"]["excluded"] and not data["study"]["replays"], directory)
             continue
         if folder == "metal-queue":
-            from scripts.queue_evidence import verify_labels
+            from scripts.queue_evidence import verify_labels, verify_load_change
 
             verify_labels(directory)
+            verify_load_change(directory, data)
             require(data["study"]["clients"] and data["service"]["audit"], directory)
         else:
             require(data["study"]["replays"], directory)

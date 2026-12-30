@@ -4,7 +4,7 @@
 
 The same command profiles a workload, compares several inference plans and activates one local release. The model files stay in place. One state directory represents one deployment.
 
-[Installation](#installation) · [Workloads](#workloads) · [Selection](#selection) · [Generation](#generation) · [HTTP](#local-server) · [Updates](#updates-and-rollback) · [Independent checks](#independent-checks) · [Compare deployments](#compare-two-deployments)
+[Installation](#installation) · [Guided launcher](#guided-launcher) · [Workloads](#workloads) · [Selection](#selection) · [Generation](#generation) · [HTTP](#local-server) · [Updates](#updates-and-rollback) · [Independent checks](#independent-checks) · [Compare deployments](#compare-two-deployments)
 
 ## Installation
 
@@ -26,6 +26,26 @@ Install one backend. With a working CUDA build of PyTorch already installed in y
 | NVIDIA Linux | `python -m pip install -e '.[cuda]'` | `--gpu cuda:0 --precision fp16` |
 
 The distributed package is called `kernellab-eval`. It provides `kernellab-start` for the dashboard, `kernellab` for inference and [`kernellab-eval`](../evaluation.md) for the original evaluation tools. You can also run `python -m kernellab` from the checkout.
+
+### Guided launcher
+
+After installing a backend, run this from the repository root.
+
+```sh
+python -m examples.inference.interactive
+```
+
+The [launcher](../../examples/inference/interactive.py) detects the GPU. Add `--gpu cuda:1` to use a specific NVIDIA device. A local copy of Qwen in `assets/Qwen2.5-0.5B-Instruct` is offered as a default. The launcher reads existing files and never downloads a model.
+
+1. Paste the path to a trusted model folder, or drag it into the terminal. Keep a model symlink in the path if you want to switch checkpoints while serving.
+2. Choose a representative JSONL workload. The default contains four calls with four questions each. A [paired directory](#automatic-routing-on-apple-silicon) is also supported on Apple silicon.
+3. Choose the precision. On Apple silicon the Qwen example defaults to Q4. Other folders default to the checkpoint format. On NVIDIA the default is FP16.
+4. On Apple silicon, use `file` to preserve the calls as recorded. For [independent requests](#selecting-for-a-client-load), enter a client count. The choice applies to this search and the saved deployment.
+5. For fully labeled data, set the minimum percentage correct per split. The two bundled question files suggest 75%. Other files default to 100%. With partial labels, every supplied rule must pass. With no labels, the launcher reports that only model agreement can be checked.
+
+Press Return to use a displayed default. The command prints the state directory and opens the dashboard after validation. Add `--shadow` to check each optimized response against stock, or `--no-open` to print the URL without opening a browser. Press Ctrl-C to stop.
+
+Run the launcher with the same paths and mode to reuse the release. Changing the contents at those paths, precision, device, quality floor or target client count triggers a new search. Different paths or modes have separate directories under `local/launches/`. Use `--root PATH` to put them elsewhere. The full `kernellab-start` command also accepts custom timing and memory constraints.
 
 ### Models and precision
 

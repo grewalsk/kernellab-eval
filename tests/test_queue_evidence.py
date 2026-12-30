@@ -162,3 +162,42 @@ class ClientRecordTests(unittest.TestCase):
         self.assertRaises(
             ValueError, compare, rows, actual, [{**expected, "positive": [False, True]}]
         )
+
+    def test_reconfiguration_on_the_same_workload(self):
+        area = ROOT / "one"
+        single = load(area / "selection.json")
+        self.assertEqual(evidence.verify_load_change(ROOT, self.selected), single["name"])
+        for modify in (
+            lambda d: d.update(previous="missing"),
+            lambda d: d["service"]["policy"].update(clients=8),
+            lambda d: d["identity"].update(workload="wrong"),
+            lambda d: d["audit_check"]["score_replays"][0].update(values=0),
+        ):
+            alternate = deepcopy(single)
+            modify(alternate)
+            with (
+                patch.object(
+                    evidence,
+                    "_record",
+                    side_effect=lambda path: alternate
+                    if path == area / "selection.json"
+                    else load(path),
+                ),
+                self.assertRaises(ValueError),
+            ):
+                evidence.verify_load_change(ROOT, self.selected)
+
+    def test_recompute_gate_decisions_and_worker_assignments(self):
+        trace = load(ROOT / "queue.json")
+        first = trace["verification"][0]
+        for mutate in (
+            lambda x: x.update(rejected=["gain_below_floor"]),
+            lambda x: x["passes"]["candidate"][0].reverse(),
+            lambda x: x["passes"]["serial"][0][0].update(first_token_ns=0),
+            lambda x: x["passes"]["candidate"][0][0].update(queued_ns=-1),
+        ):
+            data = deepcopy(first)
+            mutate(data)
+            view = {k: v for k, v in data.items() if k != "passes"}
+            with self.assertRaises(ValueError):
+                evidence._verify_queue(data, view, width=4, clients=8)

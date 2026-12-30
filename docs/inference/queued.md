@@ -25,6 +25,14 @@ Each client sent one review at a time to a local server, waited for the entire J
 
 At eight clients, the selected plan formed 192 groups of 4 in the timed passes. Both controls processed one request at a time. Individual pass times in seconds for the main comparison were 16.924 / 16.875 / 17.250 for serial, 18.678 / 18.255 / 18.453 for the array plan and 13.970 / 13.823 / 13.785 for the client plan. We rotated the order of the three configurations each pass. These runs share a process and repeat the same labels. They cannot establish variability across machines, model revisions or production traffic.
 
+### Changing the client count
+
+The one-client row keeps the **eight-client release** fixed. To check what the tuner would deploy for a different load, a [separate integration test](../../results/inference/metal-queue/one/) started with a copy of that release and changed only `--clients 8` to `--clients 1`. The model, device, request file, window, thresholds and answer rules were unchanged. This follow-up used the same machine with other work running. The timings below explain the decision. They are separate from the controlled HTTP comparison.
+
+Four of five candidates missed the 3% minimum improvement during verification. A compiled batch-one plan took 4.0% less time on the initial calls, then **5.0% more time** when tested in the queue. Its p95 rose from 88.3 to 105.2 ms. KernelLab rejected the plan and activated **serial MLX-LM** after the final checks. This release has a batch size of one, so the queue never waits to form a batch.
+
+Reopening with unchanged settings reused the same release ID. An independent load matched all 512 IDs and 201 correct labels on the same 256 reviews. This is a check of deployment behavior. It adds no new test examples. To try it, repeat the [launch command](#repeat-the-deployment-on-apple-silicon) using `--clients 1` after stopping the eight-client server. A running server does not infer new target loads on its own.
+
 ### Sensitivity to the deadline
 
 The primary comparison uses total elapsed time and p95. A deadline changes how many correct replies count as on time. Here are the counts out of 768 requests at eight clients. The 450 and 600 ms thresholds are additional sensitivity checks.

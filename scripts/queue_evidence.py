@@ -1,7 +1,9 @@
 """Bind the review service experiment to its two deployments and exact queue records."""
 
-from pathlib import Path
 from hashlib import sha256
+from pathlib import Path
+import random
+
 from kernellab.spec import Plan, parse_json
 from kernellab_traffic import _shortlist, _totals, policy
 from scripts.client_results import check
@@ -16,7 +18,7 @@ def _record(path):
     return parse_json(Path(path).read_bytes())
 
 
-def _verify_queue(row, summary, *, vocab):
+def _verify_queue(row, summary, *, width, clients, vocab=151936):
     check(
         {k: v for k, v in row.items() if k not in ("passes", "reason")} == summary,
         "Different queue summaries",
@@ -26,14 +28,27 @@ def _verify_queue(row, summary, *, vocab):
         return
     for role, trials in row["passes"].items():
         check(role in ("serial", "candidate") and len(trials) == 2, "Missing timed passes")
+        order = list(range(32))
+        rng = random.Random(41)
         for rows in trials:
-            check(sorted(r["case"] for r in rows) == list(range(32)), "Incomplete client pass")
+            rng.shuffle(order)
+            per_worker = [order[i::clients] for i in range(clients)]
+            check(
+                [r["case"] for r in rows] == [i for work in per_worker for i in work],
+                "Incorrect client schedule",
+            )
+            for i in range(clients):
+                block = rows[i * (32 // clients) : (i + 1) * (32 // clients)]
+                check(
+                    all(a["start"] + a["ns"] <= b["start"] for a, b in zip(block, block[1:])),
+                    "Client issued another request before receiving a reply",
+                )
             check(
                 min(r["start"] for r in rows) == 0
                 and all(
-                    r["ns"] > r["queued_ns"] >= 0
+                    r["ns"] >= r["first_token_ns"] > r["queued_ns"] >= 0
                     and 0 < r["peak_bytes"] <= 1024 * 2**20
-                    and 1 <= r["width"] <= (1 if role == "serial" else 4)
+                    and 1 <= r["width"] <= (1 if role == "serial" else min(width, clients))
                     for r in rows
                 ),
                 "Bad queue measurements",
@@ -41,14 +56,21 @@ def _verify_queue(row, summary, *, vocab):
         check(_totals(trials) == row[role], "Incorrect speed or p95")
     a, b = row["candidate"], row["serial"]
     if row["name"] == Plan().name:
-        check(a == b and set(row["passes"]) == {"serial"}, "Invalid fallback")
+        check(
+            not row["rejected"] and a == b and set(row["passes"]) == {"serial"},
+            "Invalid fallback",
+        )
         return
     check(set(row["passes"]) == {"serial", "candidate"}, "Missing control")
-    if not row["rejected"]:
-        check(
-            a["p95_ms"] <= b["p95_ms"] and a["total_ns"] <= 0.97 * b["total_ns"],
-            "Timing gate missed",
-        )
+    rejected = []
+    if a["p95_ms"] > b["p95_ms"]:
+        rejected.append("p95_regression")
+    if a["total_ns"] > 0.97 * b["total_ns"]:
+        rejected.append("gain_below_floor")
+    if width > 1 and set(a["requests_by_width"]) == {"1"}:
+        rejected.append("no_batch")
+    check(row["rejected"] == rejected, "Queue decision disagrees with measured results")
+    if not rejected:
         scores = row["confirmation"]
         check(
             scores["values"] == scores["frames"] * vocab
@@ -58,10 +80,10 @@ def _verify_queue(row, summary, *, vocab):
         )
 
 
-def verify_choice(folder, selected):
+def verify_choice(folder, selected, *, clients=8):
     service = selected["service"]
     raw = _record(folder / "queue.json")
-    check(service["policy"] == raw["policy"] == policy(8, 5), "Wrong tuning policy")
+    check(service["policy"] == raw["policy"] == policy(clients, 5), "Wrong tuning policy")
     check(service["selected"] == raw["selected"] == selected["name"], "Wrong client plan")
     check(service["release"] == selected["id"], "Invalid deployment")
     check(selected["identity"]["workload"] == SELECTION, "Wrong workload")
@@ -73,6 +95,8 @@ def verify_choice(folder, selected):
         and conf["max_batch"] == 4
         and conf["max_peak_mib"] == 1024
         and conf["rounds"] == 2
+        and conf["max_p95_ms"] is None
+        and conf.get("max_first_token_ms") is None
         and conf["max_p95_ratio"] == 1
         and conf["seed"] == 41
         and conf["min_gain"] == 0.03
@@ -88,27 +112,37 @@ def verify_choice(folder, selected):
             and quality["score"] == quality["passed"] / 32 >= 0.75,
             "Check accuracy separately on each split",
         )
-    before = [r["name"] for r in _shortlist(selected, 8)]
+    before = {r["name"]: Plan.read(r["plan"]).batch for r in _shortlist(selected, clients)}
     after = [r["name"] for r in raw["verification"] if r["name"] != Plan().name]
-    check(before == after and after, "Queue trial list changed")
+    check(list(before) == after, "Queue trial list changed")
     for single, compact in zip(raw["verification"], service["verification"], strict=True):
-        _verify_queue(single, compact, vocab=151936)
+        _verify_queue(single, compact, width=before.get(single["name"], 1), clients=clients)
     passing = [r for r in raw["verification"] if not r["rejected"]]
+    kept_stock = raw["selected"] == Plan().name
+    check(
+        passing
+        and len(raw["verification"]) == len(before) + int(kept_stock)
+        and (not kept_stock or len(passing) == 1),
+        "Fallback must be the only option",
+    )
     winner = min(passing, key=lambda r: r["candidate"]["total_ns"])
     check(winner["name"] == raw["selected"], "Client selection failed")
-    _verify_queue(raw["audit"], service["audit"], vocab=151936)
+    _verify_queue(
+        raw["audit"], service["audit"], width=selected["plan"]["batch"], clients=clients
+    )
     check(
         raw["audit"]["name"] == winner["name"] and not raw["audit"]["rejected"],
         "Sealed queue audit failed",
     )
-    for name in ("first", "reuse", "reopen"):
+    launches = ("first", "reuse", "reopen") if clients == 8 else ("first", "reuse")
+    for name in launches:
         launch = _record(folder / (name + ".json"))
         health = launch["health"]
         check(
             health["status"] == "ready"
             and health["plan"] == selected["name"]
             and health["release"] == selected["id"]
-            and health["clients"] == 8
+            and health["clients"] == clients
             and health["window_ms"] == 5
             and not health["quarantined"]
             and health["shadow"],
@@ -235,3 +269,116 @@ def verify_labels(folder):
                     and conf[other] + conf["other"] == len(outcomes) - sum(outcomes),
                     "Incorrect confusion counts",
                 )
+
+
+def _verify_single_trials(one):
+    """Recalculate the five grouped verification decisions from paired timings."""
+    trials = one["verification"]
+    check(
+        [r["name"] for r in trials] == one["shortlist"] and len(trials) == 5,
+        "Missing one-client candidates",
+    )
+    order = list(range(33, 65))
+    rng = random.Random(41 + 219)
+    rng.shuffle(order)
+    first = {case: j % 2 for j, case in enumerate(order)}
+    expected_schedule = []
+    for n in range(2):
+        rng.shuffle(order)
+        for case in order:
+            role = "candidate" if (first[case] + n) % 2 else "stock"
+            expected_schedule.append((n, case, role))
+    for trial in trials:
+        plan = Plan.read(trial["plan"])
+        pairs = trial["pairs"]
+        check(
+            plan.name == trial["name"] and plan.batch == 1 and len(pairs) == 64,
+            "Wrong candidate",
+        )
+        check(
+            [(p["round"], p["case"], p["first"]) for p in pairs] == expected_schedule,
+            "Wrong paired order",
+        )
+        for role in ("candidate", "stock"):
+            totals = trial[role]
+            ns = sorted(pair[role]["ns"] for pair in pairs)
+            check(
+                0 < ns[0]
+                and sum(ns) == totals["total_ns"]
+                and ns[60] / 1e6 == totals["p95_ms"]
+                and max(pair[role]["peak_bytes"] for pair in pairs)
+                == totals["peak_mib"] * 2**20
+                and totals["peak_mib"] * 2**20 <= 1024 * 2**20,
+                "Invalid one-client timing summary",
+            )
+        a, b = trial["candidate"], trial["stock"]
+        check(trial["relative_time"] == a["total_ns"] / b["total_ns"], "Incorrect time ratio")
+        expected = []
+        if a["p95_ms"] > b["p95_ms"]:
+            expected.append("p95_regression")
+        if a["total_ns"] > 0.97 * b["total_ns"]:
+            expected.append("gain_below_floor")
+        check(trial["rejected"] == expected, "Wrong one-client decision")
+
+
+def verify_load_change(folder, previous):
+    """One integration check changed only the declared client count from eight to one."""
+    area = folder / "one"
+    one = _record(area / "selection.json")
+    plan = Plan.read(one["plan"])
+    check(
+        previous["id"] == one["previous"] != one["id"]
+        and one["name"] == plan.name
+        and plan.batch == 1
+        and previous["service"]["policy"] == policy(8, 5),
+        "Wrong client transition",
+    )
+    for key in ("identity", "policy", "device", "engine", "fingerprint", "model"):
+        check(previous[key] == one[key], "The client change must keep the same inputs")
+    for key in ("tune", "verify"):
+        for stat in ("prompts", "passed", "checked"):
+            check(previous[key][stat] == one[key][stat], "Changed selection labels")
+    _verify_single_trials(one)
+    verify_choice(area, one, clients=1)
+    check(
+        one["audit"]["confirmation"] == one["audit_check"]
+        and one["audit"]["plan"] == one["plan"]
+        and not one["audit"]["rejected"]
+        and (one["control"] is None) == (plan == Plan()),
+        "Wrong plan in one-client audit",
+    )
+    for stage, n, passed in (("evidence", 64, 54), ("audit_check", 32, 25)):
+        check_result = one[stage]
+        check(
+            check_result["calls"] == check_result["prompts"] == check_result["checks_run"] == n
+            and check_result["checks_passed"] == passed
+            and len(check_result["score_replays"]) == n
+            and sum(t["frames"] for t in check_result["score_replays"])
+            == check_result["tokens"]
+            and all(
+                t["frames"] > 0
+                and not t["different_frames"]
+                and t["values"] == t["frames"] * 151936
+                for t in check_result["score_replays"]
+            ),
+            "One-client score or task checks failed",
+        )
+    for kernel in plan.kernels:
+        source = area / "kernels" / (kernel.op + ".metal")
+        check(
+            sha256(source.read_bytes()).hexdigest() == kernel.source_hash
+            and any(
+                not v.get("rejected") and v["kernel"]["source_hash"] == kernel.source_hash
+                for op in one["probes"]
+                for v in op["variants"]
+                if v.get("kernel")
+            ),
+            "Missing or changed kernel",
+        )
+    independent = _record(area / "independent.json")
+    check(
+        independent["release"] == one["id"]
+        and independent == {**_record(folder / "selected.json"), "release": one["id"]},
+        "Failed one-client independent load",
+    )
+    return one["name"]

@@ -1,0 +1,15 @@
+{
+  "health": {
+    "clients": 1,
+    "plan": "stock-b1",
+    "quarantined": false,
+    "release": "b859c5d5edbb4c5484eb164d73386411",
+    "shadow": true,
+    "status": "ready",
+    "window_ms": 5.0
+  },
+  "matched": null,
+  "peak": 1230606528,
+  "ready_ns": 276359848959,
+  "tokens": 2
+}

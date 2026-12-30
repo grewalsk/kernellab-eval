@@ -29,14 +29,15 @@ source .venv/bin/activate
 python examples/inference/fetch.py qwen
 ```
 
-Choose your GPU below. `kernellab-start` tunes the model, saves the selected configuration under `.kernellab/` and opens a local dashboard where you can send prompts.
+Choose your GPU below. `kernellab-start` tunes the model, saves the selected configuration under `.kernellab/` and opens a local dashboard where you can send prompts. These examples require 75% of the keyword checks to pass in each split and exact agreement with the reference model.
 
 **Apple silicon** · MLX, four-bit weights, four prompts per call
 
 ```sh
 python -m pip install -e '.[metal]'
 kernellab-start --model assets/Qwen2.5-0.5B-Instruct \
-  --gpu metal --precision q4 --workload examples/inference/questions.jsonl
+  --gpu metal --precision q4 --workload examples/inference/questions.jsonl \
+  --min-quality 0.75
 ```
 
 **NVIDIA** · PyTorch, FP16 weights, one prompt per call
@@ -49,6 +50,8 @@ kernellab-start --model assets/Qwen2.5-0.5B-Instruct \
 ```
 
 Keep the terminal open while you generate. Stop with Ctrl-C and run `kernellab-start` to reopen the saved deployment. Add `--batch-window-ms 5` to group compatible arrivals or `--shadow` to compare live answers with the reference.
+
+To enter your own paths interactively, run `python -m examples.inference.interactive` from the checkout after installing a backend. The [guided launcher](docs/inference/guide.md#guided-launcher) saves each setup separately under `local/launches/`.
 
 Apple silicon has two additional options for workloads that vary in how requests arrive.
 
@@ -110,7 +113,7 @@ The T4 plan used 63.5% less time than `torch.compile(backend="cudagraphs")`. Ind
 
 On [128 labeled reviews](docs/inference/reviews.md), both plans classified 103 correctly. With four reviews per call, time per correct label fell from 78.3 to 61.0 ms. The same plan ran [slower with separate HTTP clients](docs/inference/clients.md).
 
-For [eight independent clients](docs/inference/queued.md), the plan selected through the serving queue used **18.6% less wall time** than serial inference on 256 additional reviews. Request p95 went from 612.5 to 448.4 ms. Both classified 127/128 negative and 74/128 positive reviews correctly. With one client, the selected plan used 19.3% more time than serial.
+For [eight independent clients](docs/inference/queued.md), the plan selected through the serving queue used **18.6% less wall time** than serial inference on 256 additional reviews. Request p95 went from 612.5 to 448.4 ms. Both classified 127/128 negative and 74/128 positive reviews correctly. With one client, this plan used 19.3% more time. A [separate search for one client](docs/inference/queued.md#changing-the-client-count) kept serial inference.
 
 <!-- measured:end -->
 
