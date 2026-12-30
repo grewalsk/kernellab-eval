@@ -2,7 +2,67 @@
 
 # Individual clients on a shared server
 
-This is an exploratory follow-up to the [review experiment](reviews.md). The independently loaded reference and selected model have already matched all 128 answers, with **103 correct labels**. Keep the same checkpoint, prompts, labels, release and output limits. This test does not contribute any new independent labels or affect plan selection.
+This is an exploratory follow-up to the [review experiment](reviews.md). The independently loaded reference and selected model have already matched all 128 answers, with **103 correct labels**. Each comparison holds the checkpoint, prompts, labels, release and output limits fixed. This test does not contribute any new independent labels or affect plan selection.
+
+With eight clients, the plan selected on four-review arrays delivered **0.63 correct replies per second within 500 ms**, down from 2.66 for serial inference. The queue kept all the requests separate. Total wall time rose 8.7% and p95 rose 32.3 ms. The kernel-free control finished more correct replies in time than the selected plan, but its p95 was worse.
+
+A second deployment could combine independent requests. It served 96 full groups of four. Against its own serial control, **14.55 correct replies per second** met the deadline, up from 1.63. Wall time fell 16.3% and p95 fell 92.3 ms. Most of the improvement was already present with generated kernels disabled. Enabling them reduced wall time a further 4.3% and p95 by 18.9 ms.
+
+**One client favored serial execution in both tests.** The selected plans finished 8.0% and 14.8% fewer correct replies per second, respectively. All correct replies reached the single client within 500 ms.
+
+Deadline counts change sharply near the center of the response time distribution. Use the Client load panel in the [offline explorer](explorer.html) to recompute results for a different deadline. Each deployment ran in one process. The three passes reuse the same reviews. Compare each plan against its own controls, and avoid attributing the difference between the experiments to a single setting.
+
+## Measurements
+
+Each row covers **384 requests** from the same 128 reviews, repeated three times. Every configuration returned the same answers. Of the 384 replies per row, 309 passed the label check and 75 were wrong. The number of passing answers delivered in time can be lower. Wall time includes late and incorrect requests. A client deadline applies to that individual HTTP response, even if the server combined its work with other requests.
+
+The [protocol update](https://github.com/grewalsk/kernellab-eval/blob/ec931a9f6b40421bfcd44726cc7b12a7f85fa139/docs/inference/clients.md) was recorded after preflight and before either measured run. The [review results](reviews.md#observed-results) show the accuracy by label. The 75% overall floor was met. Positive labels alone reached 62.5%.
+
+### Review plan
+
+One request at a time · [Raw HTTP requests and process samples](../../results/inference/metal-reviews/clients/) · [Selected plan](../../results/inference/metal-reviews/selection.json)
+
+| Clients | Configuration | Replies/s | p95 | Correct within 500 ms | Correct in time/s | Wall ms per correct reply in time |
+|---:|---|---:|---:|---:|---:|---:|
+| 8 | Serial MLX-LM | 15.48 | 564.3 ms | 66 / 384 | 2.66 | 375.9 |
+| 8 | Generated kernels disabled | 14.62 | 763.8 ms | 22 / 384 | 0.84 | 1,194.2 |
+| 8 | Selected | 14.23 | 596.5 ms | 17 / 384 | 0.63 | 1,586.8 |
+| 1 | Serial MLX-LM | 15.45 | 68.1 ms | 309 / 384 | 12.43 | 80.4 |
+| 1 | Generated kernels disabled | 15.24 | 70.0 ms | 309 / 384 | 12.26 | 81.6 |
+| 1 | Selected | 14.22 | 73.6 ms | 309 / 384 | 11.44 | 87.4 |
+
+Correct replies in time per second on each eight-client pass
+
+| Configuration | First | Second | Third |
+|---|---:|---:|---:|
+| Serial MLX-LM | 3.14 | 1.79 | 3.07 |
+| Generated kernels disabled | 0.52 | 0.96 | 1.08 |
+| Selected | 0.67 | 0.44 | 0.79 |
+
+The selected plan kept all eight clients’ requests separate. The two compiled configurations passed score checks on all 256 combinations of plan and ordered group across the one- and eight-client tests, including warmups. The sampled process peak was 1,187.9 MiB.
+
+### General batch plan
+
+Independent batching allowed · [Raw HTTP requests and process samples](../../results/inference/metal-cache/clients/) · [Selected plan](../../results/inference/metal-cache/selection.json)
+
+| Clients | Configuration | Replies/s | p95 | Correct within 500 ms | Correct in time/s | Wall ms per correct reply in time |
+|---:|---|---:|---:|---:|---:|---:|
+| 8 | Serial MLX-LM | 15.28 | 554.4 ms | 41 / 384 | 1.63 | 613.0 |
+| 8 | Generated kernels disabled | 17.48 | 481.0 ms | 304 / 384 | 13.84 | 72.3 |
+| 8 | Selected | 18.26 | 462.1 ms | 306 / 384 | 14.55 | 68.7 |
+| 1 | Serial MLX-LM | 14.97 | 83.8 ms | 309 / 384 | 12.05 | 83.0 |
+| 1 | Generated kernels disabled | 13.76 | 81.8 ms | 309 / 384 | 11.07 | 90.3 |
+| 1 | Selected | 12.75 | 84.6 ms | 309 / 384 | 10.26 | 97.5 |
+
+Correct replies in time per second on each eight-client pass
+
+| Configuration | First | Second | Third |
+|---|---:|---:|---:|
+| Serial MLX-LM | 2.30 | 1.77 | 0.84 |
+| Generated kernels disabled | 14.23 | 14.18 | 13.13 |
+| Selected | 14.67 | 14.87 | 14.13 |
+
+The selected plan grouped 384 of 384 timed requests from eight clients. The two compiled configurations passed score checks on all 452 combinations of plan and ordered group across the one- and eight-client tests, including warmups. The sampled process peak was 1,184.6 MiB.
 
 ## Test design
 
@@ -19,7 +79,7 @@ The first launch stopped during preflight, before any client sent a prompt. The 
 
 The primary replay still uses the review plan and the same settings. A separate follow-up applies the same protocol and quality floor to the [existing four-way plan](../../results/inference/metal-cache/), which uses fresh caches. This deployment was already selected on longer questions. It may combine requests. The two plans also differ in their generated kernels. Each experiment compares a deployment with its own controls. They are recorded in different processes and do not isolate the effect of changing the cache policy.
 
-Both experiments use the same reviews with no additional search or changes to label rules. The extra deployment must first reproduce the 128 answers using its own independent framework check. The [original protocol](https://github.com/grewalsk/kernellab-eval/blob/9e825a5/docs/inference/clients.md) predates this preflight finding.
+Both experiments use the same reviews with no additional search or changes to label rules. The extra deployment must first reproduce the 128 answers using its own independent framework check. The [original protocol](https://github.com/grewalsk/kernellab-eval/blob/9e825a5a758a0002a605d7df20c6cb6be3acdef5/docs/inference/clients.md) predates this preflight finding.
 
 ## Reproduction
 

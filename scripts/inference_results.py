@@ -24,9 +24,12 @@ CONTROLS = {
     "batch": "Native batch generation",
 }
 LABELS = {
-    "metal": "Qwen · M1 Pro · 4 prompts",
+    "metal-cache": "Qwen · M1 Pro · 4 prompts",
     "cuda": "Qwen · T4 · 1 prompt",
-    "metal-single": "Qwen · M1 Pro · 1 prompt",
+    "metal-cache-single": "Qwen · M1 Pro · 1 prompt",
+    "metal-reviews": "Qwen · M1 Pro · review labels",
+    "metal": "Qwen · M1 Pro · previous batch plan",
+    "metal-single": "Qwen · M1 Pro · previous single plan",
     "cuda-long": "Qwen · T4 · 96 token limit",
     "cuda-smol": "SmolLM2 · T4 · 1 prompt",
     "metal-replay": "Qwen · M1 Pro · earlier build",
@@ -249,6 +252,12 @@ def collect_replays(data, paths, selection_digest, other=None):
             raise ValueError(f"Reference failed the answer requirements in {path}")
         require(doc["comparison"]["plan"] == data["plan"], path)
         verify_control(doc, plan, path, other)
+        cache_limit = data.get("profile", {}).get("model", {}).get("default_cache_limit_bytes")
+        if doc["accepted"] and cache_limit:
+            for role in ("candidate", "stock"):
+                verify_buffers(
+                    [pair[role] for pair in doc["comparison"]["pairs"]], cache_limit, path
+                )
         if doc["against"] == "release":
             compared_release = True
         if doc["accepted"]:
@@ -305,6 +314,254 @@ def collect_replays(data, paths, selection_digest, other=None):
     return study
 
 
+def verify_buffers(rows, limit, path):
+    """Every recorded allocator observation must fit the MLX recycle policy."""
+    require(rows and limit == 96 * 2**20, path)
+    for row in rows:
+        require(0 < row["active_bytes"] <= row["peak_bytes"], path)
+        require(0 <= row["cache_bytes"] <= row["cache_limit_bytes"] <= limit, path)
+
+
+def verify_memory_replay(doc, selected, independent, path):
+    """Check the long-passage replay in both orders, including the task labels."""
+    require(doc["release"] == selected["id"] == independent["release"], path)
+    require(doc["fingerprint"] == selected["fingerprint"], path)
+    require(doc["workload"] == independent["workload"] and independent["matched"], path)
+    require(doc["passes"] == 2 and independent["calls"] == 24, path)
+    require(independent["reference_passed"] == independent["candidate_passed"], path)
+    require(independent["checks"] == independent["prompts"] == 96, path)
+    calls = list(range(1, independent["calls"] + 1))
+    limit = selected["profile"]["model"]["default_cache_limit_bytes"]
+    peak = selected["policy"]["max_peak_mib"] * 2**20
+    rows = doc["records"]
+    verify_buffers(rows, limit, path)
+    require(len(rows) == 2 * len(calls), path)
+    first = {}
+    for repeat, order in enumerate((calls, calls[::-1])):
+        part = [r for r in rows if r["pass"] == repeat]
+        require([r["case"] for r in part] == order, path)
+        for key in ("prompts", "tokens", "checks", "passed"):
+            name = "reference_passed" if key == "passed" else key
+            require(sum(r[key] for r in part) == independent[name], path)
+        for row in part:
+            require(row["matched"] is True and row["prompts"] == row["checks"] == 4, path)
+            require(
+                0 <= row["candidate_cache_bytes"] <= row["cache_limit_bytes"] == limit
+                and row["peak_bytes"] <= peak,
+                path,
+            )
+            require(0 <= row["passed"] <= 4 and 4 <= row["tokens"] <= 4 * 24, path)
+            key = row["case"]
+            obs = (row["tokens"], row["passed"])
+            require(first.setdefault(key, obs) == obs, path)
+    cached = [max(r["cache_bytes"], r["candidate_cache_bytes"]) for r in rows]
+    return dict(
+        calls=len(rows),
+        prompts=independent["prompts"],
+        active_peak_mib=max(r["peak_bytes"] for r in rows) / 2**20,
+        first_active_mib=rows[0]["active_bytes"] / 2**20,
+        last_active_mib=rows[-1]["active_bytes"] / 2**20,
+        cache_limit_mib=limit / 2**20,
+        max_cached_mib=max(cached) / 2**20,
+    )
+
+
+def verify_footprint(doc, evidence):
+    """Check successful exit and agreement with the allocator trace from this run."""
+    require(doc["record"] == sha256(evidence.read_bytes()).hexdigest(), evidence)
+    require(doc["stop"] == "exit" and doc["code"] == 0, evidence)
+    require(0 < doc["peak_observed"] <= doc["threshold"] == 2400 * 2**20, evidence)
+    pairs = doc["samples"]
+    require(len(pairs) >= 2, evidence)
+    prior = -1
+    for time, size in pairs:
+        require(prior < time <= doc["elapsed_s"], evidence)
+        require(0 <= size <= doc["peak_observed"], evidence)
+        prior = time
+    return doc["peak_observed"] / 2**20
+
+
+def check_labeled_calls(directory, selected):
+    """Apply the frozen batch plan to a different task with a label on every prompt."""
+    from scripts.deadline import samples
+
+    folder = directory / "labeled"
+    direct_path = directory / "runtime" / "facts.json"
+    direct = load(direct_path)
+    serial = [folder / f"serial-{seed}.json" for seed in (73, 110, 147)]
+    controls = [folder / f"no-kernels-{seed}.json" for seed in (73, 110, 147)]
+    batch = folder / "batch-73.json"
+    paths = [*serial, *controls, batch]
+    require(set(folder.glob("*.json")) == set(paths), folder)
+    for record in paths:
+        obj = load(record)
+        require(obj["rounds"] == 2, record)
+        require(record.name == f"{obj['against']}-{obj['seed']}.json", record)
+        require(obj["equivalence"] == "scores", record)
+        require(obj["reference"]["quality"]["checked"] == 48, record)
+    require(direct["checks"] == 48 and direct["reference_passed"] >= 36, direct_path)
+    extra = collect_replays(selected, [*paths, direct_path], selected["identity"]["workload"])
+    for group in extra["replays"]:
+        required = 1 if group["control"] == "batch" else 3
+        require(group["processes"] == required, folder)
+        require(
+            group["score_values"]
+            == direct["tokens"] * selected["profile"]["model"]["projections"]["head"][-1],
+            folder,
+        )
+    raw = (ROOT / "examples" / "inference" / "facts.jsonl").read_bytes()
+    timing = samples(raw, [load(p) for p in serial], direct)
+    return dict(timing, title="Additional replay · keyword checks")
+
+
+def published_clients(directory, data):
+    """Bind the closed-loop measurements to the independent answer and label records."""
+    from scripts.client_results import summarize as summarize_clients
+
+    path = directory / "clients" / "requests.json"
+    doc = load(path)
+    independent = (
+        path.with_name("independent.json")
+        if directory.name == "metal-cache"
+        else directory / "independent.json"
+    )
+    direct = load(independent)
+    verify_direct(direct, data, independent)
+    control = load(RESULTS / "metal-reviews" / "serial-73.json")
+    require(doc["workload"] == control["workload"] != data["identity"]["workload"], path)
+    require(
+        doc["workload"] == "14664936574dc01ee4d9f1a8e4b76f27fa37dea4aef7deeda1465a753ef5d54d",
+        path,
+    )
+    require(direct["tokens"] == control["reference"]["quality"]["emitted_tokens"], path)
+    require(doc["tokens"] == [2] * 128, path)
+    require(
+        doc["plan"]["cache"]
+        == {"metal-cache": "fresh", "metal-reviews": "aligned"}[directory.name],
+        path,
+    )
+    require(doc["seed"] == 443 and doc["clients"] == [1, 8], path)
+    require(doc["deadline_ms"] == 500 and doc["window_ms"] == 5, path)
+    require(doc["fingerprint"] == data["fingerprint"] and doc["plan"] == data["plan"], path)
+    require(doc["min_quality"] == 0.75 and data["policy"]["min_quality"] in (None, 0.75), path)
+    require(doc["peak_limit"] == data["policy"]["max_peak_mib"] * 2**20, path)
+    require(doc["caps"] == [6] * 128 and doc["sizes"] == [4] * 32, path)
+    misses = control["reference"]["quality"]["failed_items"]
+    failed = {(key - 1) * 4 + i for key, i in misses}
+    require(doc["passed"] == [i not in failed for i in range(128)], path)
+    vocab = data["profile"]["model"]["projections"]["head"][-1]
+    verified = summarize_clients(doc, direct, vocab=vocab)
+    peak = verify_footprint(load(path.with_name("process.json")), path)
+    for workers, arms in verified["results"].items():
+        for role, arm in arms.items():
+            correct = [
+                r["ns"]
+                for trial in doc["trials"]
+                if trial["clients"] == int(workers)
+                and trial["role"] == role
+                and trial["pass"] >= 0
+                for r in trial["rows"]
+                if doc["passed"][r["id"]]
+            ]
+            require(len(correct) == arm["correct"] == direct["candidate_passed"] * 3, path)
+            require(arm["requests"] == direct["prompts"] * 3, path)
+            arm["correct_ns"] = sorted(correct)
+    return dict(
+        verified, process_peak_mib=peak, window_ms=doc["window_ms"], cache=doc["plan"]["cache"]
+    )
+
+
+def review_deadline(directory, data):
+    """Check the locked review split, all three acceptance stages and fresh labels."""
+    from scripts.deadline import from_sizes
+
+    selection = "0c25ca1b7432e16d548cf8b302e15e1db4a57e745a01443c78324fd02715d836"
+    replay = "14664936574dc01ee4d9f1a8e4b76f27fa37dea4aef7deeda1465a753ef5d54d"
+    require(data["identity"]["workload"] == selection, directory)
+    expected = {
+        "seed": 41,
+        "precision": "q4",
+        "min_quality": 0.75,
+        "max_p95_ratio": 1,
+        "max_peak_mib": 1024,
+        "rounds": 2,
+        "verify_all": True,
+        "min_gain": 0.03,
+        "equivalence": "scores",
+    }
+    require(all(data["policy"][k] == v for k, v in expected.items()), directory)
+    for splits, confirmation in [
+        ([data["tune"], data["verify"]], data["evidence"]),
+        ([data["audit_control"]["quality"]], data["audit_check"]),
+    ]:
+        for result in splits:
+            require(
+                result["accepted"] and result["checked"] == result["prompts"] == 32, directory
+            )
+            require(
+                24 <= result["passed"] <= 32 and result["score"] == result["passed"] / 32,
+                directory,
+            )
+            require(len(result["failed_items"]) == 32 - result["passed"], directory)
+        require(
+            confirmation["checks_passed"] == sum(row["passed"] for row in splits), directory
+        )
+        require(
+            confirmation["checks_run"] == confirmation["prompts"] == 32 * len(splits), directory
+        )
+        require(confirmation["calls"] == 8 * len(splits), directory)
+    winner = next(row for row in data["verification"] if row["name"] == data["name"])
+    for check in (winner, data["audit"]):
+        plan, control = check["candidate"], check["stock"]
+        require(not check["rejected"] and check["plan"] == data["plan"], directory)
+        require(
+            plan["total_ns"] / control["total_ns"] == check["relative_time"] <= 0.97, directory
+        )
+        require(plan["p95_ms"] <= control["p95_ms"] and plan["peak_mib"] <= 1024, directory)
+    direct = load(directory / "independent.json")
+    controls = {"serial": (73, 110, 147)}
+    if data["plan"]["kernels"]:
+        controls["no-kernels"] = controls["serial"]
+    if Plan.read(data["plan"]) != Plan(batch=4):
+        controls["batch"] = (73,)
+    files = {"selection.json", "independent.json"}
+    serial = []
+    for key, seeds in controls.items():
+        for seed in seeds:
+            path = directory / f"{key}-{seed}.json"
+            files.add(path.name)
+            doc = load(path)
+            require(doc["seed"] == seed and doc["rounds"] == 2, path)
+            require(doc["against"] == key and doc["equivalence"] == "scores", path)
+            require(doc["workload"] == replay and doc["release"] == data["id"], path)
+            if key == "serial":
+                serial.append(doc)
+    require({p.name for p in directory.glob("*.json")} == files, directory)
+    counts = from_sizes({i: 4 for i in range(1, 33)}, replay, serial, direct)
+    require(counts["passed"] >= 96 and counts["repeats"] == 6, directory)
+    require(
+        counts["scores"]
+        == counts["tokens"] * data["profile"]["model"]["projections"]["head"][-1],
+        directory,
+    )
+    from scripts.deadline import label_counts
+
+    bits = load(directory / "labels" / "yelp.json")
+    require(len(bits) == 128 and all(type(i) is int and i in (0, 1) for i in bits), directory)
+    require(
+        sha256(bytes(bits)).hexdigest()
+        == "42679d5f8929914a141ae3809974fc6960baa3233eaafe299ba211a61a5e8c71",
+        directory,
+    )
+    failed = serial[0]["reference"]["quality"]["failed_items"]
+    expected = {
+        j + 1: [("negative", "positive")[v] for v in bits[4 * j : 4 * j + 4]] for j in range(32)
+    }
+    labels = label_counts(expected, failed)
+    require(sum(row["correct"] for row in labels) == counts["passed"], directory)
+    return dict(counts, title="Yelp · review sentiment", labels=labels)
+
+
 def checked_report(directory):
     data = load(directory / "selection.json")
     plan = Plan.read(data["plan"])
@@ -325,6 +582,7 @@ def checked_report(directory):
         "cuda-replay": "single",
         "cuda-smol": "single",
         "metal-single": "checked",
+        "metal-cache-single": "checked",
     }.get(directory.name)
     if trace_name:
         trace = ROOT / "examples" / "inference" / (trace_name + ".jsonl")
@@ -376,6 +634,17 @@ def checked_report(directory):
             )
     if plan.kernels:
         require(data["metrics"]["kernel_dispatches"] > 0, directory)
+    if directory.name == "metal-reviews":
+        deadline = review_deadline(directory, data)
+    if directory.name in ("metal-cache", "metal-cache-single", "metal-reviews"):
+        limit = data["profile"]["model"]["default_cache_limit_bytes"]
+        for key in ("tuning_control", "verification_control"):
+            verify_buffers(data[key], limit, directory)
+        verify_buffers(data["audit_control"]["rows"], limit, directory)
+        for row in [*data["verification"], data["audit"]]:
+            if not row["rejected"]:
+                for arm in ("candidate", "stock"):
+                    verify_buffers([pair[arm] for pair in row["pairs"]], limit, directory)
     for stage in ("screen", "verification"):
         for row in data[stage]:
             if "relative_time" in row:
@@ -475,6 +744,21 @@ def checked_report(directory):
                 not result["accepted"] and result["failure"] == "reference_quality", routing
             )
         study[kind] = dict(direct=independent, stats=stats, quality=quality)
+    if directory.name == "metal-cache":
+        for key, folder in (("memory", "extractive"), ("repeat_memory", "extractive/repeat")):
+            evidence = directory / folder / "allocator.json"
+            study[key] = verify_memory_replay(
+                load(evidence), data, study["extractive"]["direct"], evidence
+            )
+            study[key]["process_peak_mib"] = verify_footprint(
+                load(evidence.with_name("process-samples.json")), evidence
+            )
+    if directory.name == "metal-cache" and (directory / "labeled").exists():
+        study["deadline"] = check_labeled_calls(directory, data)
+    if directory.name == "metal-reviews":
+        study["deadline"] = deadline
+    if (directory / "clients" / "requests.json").is_file():
+        study["clients"] = published_clients(directory, data)
     data["study"] = study
     return data
 
@@ -595,6 +879,9 @@ def mixed_http(folder, single, group):
     require(all(plans[k] == v for k, v in doc["releases"].items()), folder)
     require(live["chat_matched"] and live["concurrent_match"], folder)
     require(live["concurrent_widths"] == [4] * 4, folder)
+    if "start_to_health_ns" in live:
+        require(0 < live["start_to_health_ns"], folder)
+        stats["start_to_health_ns"] = live["start_to_health_ns"]
     for probe, n in zip(live["checked_requests"], (1, 2, 3, 4, 5, 1), strict=True):
         require(probe["count"] == n and probe["route"] == (1 if n < 4 else 4), folder)
         require(probe["matched"] and 0 < probe["peak_bytes"] <= limit, folder)
@@ -615,19 +902,23 @@ def render():
         require(data["study"]["replays"], directory)
         reports.append(data)
     require(reports, RESULTS)
+    lookup = {row["study"]["key"]: row for row in reports}
     paired = RESULTS / "metal-cross"
     if paired.is_dir():
-        lookup = {row["study"]["key"]: row for row in reports}
         single, group = lookup["metal-single"], lookup["metal"]
         comparison = compare_workloads(paired, single, group)
         for row in (single, group):
             row["study"]["comparison"] = comparison
-    mixed = RESULTS / "metal-mixed"
-    if mixed.is_dir():
-        require(paired.is_dir(), mixed)
-        stats = mixed_http(mixed, single, group)
-        for row in (single, group):
-            row["study"]["mixed"] = stats
+    for label in ("metal", "metal-cache"):
+        mixed = RESULTS / (label + "-mixed")
+        if mixed.is_dir():
+            single, group = lookup[label + "-single"], lookup[label]
+            for key in ("model", "device", "runtime"):
+                require(single["identity"][key] == group["identity"][key], mixed)
+            require(single["policy"]["precision"] == group["policy"]["precision"], mixed)
+            stats = mixed_http(mixed, single, group)
+            for row in (single, group):
+                row["study"]["mixed"] = stats
     return render_library(reports)
 
 

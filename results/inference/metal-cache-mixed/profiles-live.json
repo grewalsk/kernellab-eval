@@ -1,0 +1,62 @@
+{
+  "chat_matched": true,
+  "checked_requests": [
+    {
+      "count": 1,
+      "matched": true,
+      "peak_bytes": 925030668,
+      "route": 1
+    },
+    {
+      "count": 2,
+      "matched": true,
+      "peak_bytes": 925058892,
+      "route": 1
+    },
+    {
+      "count": 3,
+      "matched": true,
+      "peak_bytes": 925078988,
+      "route": 1
+    },
+    {
+      "count": 4,
+      "matched": true,
+      "peak_bytes": 931365708,
+      "route": 4
+    },
+    {
+      "count": 5,
+      "matched": true,
+      "peak_bytes": 946888246,
+      "route": 4
+    },
+    {
+      "count": 1,
+      "matched": true,
+      "peak_bytes": 925073374,
+      "route": 1
+    }
+  ],
+  "concurrent_match": true,
+  "concurrent_widths": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "health": {
+    "plan": "compiled-b4-indexed-kv128-gpu5-d704db",
+    "profiles": {
+      "batch": 4,
+      "burst": "e5ba2f2911da410c802e78a0eff21b11",
+      "canary_peak_bytes": 948162738,
+      "single": "fcd1c442aa3f46edbd48602099ab1f06"
+    },
+    "quarantined": false,
+    "release": "e5ba2f2911da410c802e78a0eff21b11",
+    "shadow": true,
+    "status": "ready"
+  },
+  "start_to_health_ns": 17056482750
+}

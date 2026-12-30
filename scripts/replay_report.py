@@ -11,10 +11,13 @@ from pathlib import Path
 from kernellab import LabError
 from kernellab.registry import Registry
 from kernellab.report import public_summary
-from scripts.inference_results import collect_replays, render_library
+from scripts.inference_results import collect_replays, load, render_library
 
 
-def build_report(state, paths, control_state=None):
+def build_report(state, paths, control_state=None, *, workload=None, by_label=False):
+    if by_label and workload is None:
+        raise LabError("--by-label needs --workload and exact checks")
+    paths = tuple(paths)
     registry = Registry(state)
     release = registry.active()
     summary = public_summary(registry)
@@ -39,6 +42,21 @@ def build_report(state, paths, control_state=None):
     if not study["replays"]:
         reasons = ", ".join(study["excluded"])
         raise LabError("No eligible serial comparison. " + reasons)
+    if workload is not None:
+        from scripts.deadline import samples
+
+        logs = [load(path) for path in paths]
+        serial = [d for d in logs if d.get("against") == "serial" and d.get("accepted")]
+        source = [d for d in logs if "different" in d]
+        if len(source) != 1:
+            raise LabError("Add the matching independent generation record for task deadlines")
+        task = samples(workload.read_bytes(), serial, source[0], by_label=by_label)
+        if (
+            source[0]["release"] != release["id"]
+            or source[0]["workload"] != study["replays"][0]["workload"]
+        ):
+            raise LabError("The labeled replay changed during report export")
+        study["deadline"] = dict(task, title="Supplied answer checks")
     study.update(key="local", label=summary["model"])
     summary["study"] = study
     html = render_library([summary])
@@ -56,10 +74,26 @@ def main(argv=None):
     cli.add_argument(
         "--control-state", type=Path, help="Second deployment for compare_releases logs"
     )
+    cli.add_argument(
+        "--workload",
+        type=Path,
+        help="Add a deadline calculator using a fully labeled replay and its independent check",
+    )
+    cli.add_argument(
+        "--by-label",
+        action="store_true",
+        help="Include expected exact label names and counts in the report",
+    )
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args(argv)
     try:
-        page = build_report(args.state, args.records, args.control_state)
+        page = build_report(
+            args.state,
+            args.records,
+            args.control_state,
+            workload=args.workload,
+            by_label=args.by_label,
+        )
         with args.output.open("x", encoding="utf-8") as f:
             f.write(page)
     except FileExistsError:

@@ -134,11 +134,23 @@ def run(state, workload):
         torch.cuda.empty_cache()
         name = "transformers.generate"
     else:
-        reference = mlx_reference(*args)
         import mlx.core as mx
 
-        gc.collect()
-        mx.clear_cache()
+        # Use the framework's own limit during the independent load as well.
+        # Long passages at many lengths can otherwise retain gigabytes of free
+        # buffers before the comparison even reaches the deployed model.
+        budget = 96 * 2**20
+        previous = mx.set_cache_limit(budget)
+        try:
+            if previous < budget:
+                mx.set_cache_limit(previous)
+            reference = mlx_reference(*args)
+        finally:
+            try:
+                gc.collect()
+                mx.clear_cache()
+            finally:
+                mx.set_cache_limit(previous)
         name = "mlx_lm.stream_generate"
     result = dict(
         release=release["id"],

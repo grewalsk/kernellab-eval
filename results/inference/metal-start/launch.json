@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "matched": true,
+      "prompts": 1,
+      "route": "single",
+      "tokens": 16
+    },
+    {
+      "matched": true,
+      "prompts": 4,
+      "route": "burst",
+      "tokens": 64
+    },
+    {
+      "matched": true,
+      "prompts": 2,
+      "route": "single",
+      "tokens": 32
+    },
+    {
+      "matched": true,
+      "prompts": 1,
+      "route": "single",
+      "tokens": 16
+    }
+  ],
+  "engine": "b93b6dc1bff15a365bbbe84f921a979b52372d8ae5695c80f3961ccd6dcd5140",
+  "health": {
+    "plan": "compiled-b4-indexed-kv128-gpu5-083efc",
+    "profiles": {
+      "batch": 4,
+      "burst": "028bb5b36251443e904c699f4853321f",
+      "canary_peak_bytes": 938192540,
+      "single": "f9bccedcad514e39a908a87353a7edb8"
+    },
+    "quarantined": false,
+    "release": "028bb5b36251443e904c699f4853321f",
+    "shadow": true,
+    "status": "ready"
+  },
+  "releases": {
+    "burst": {
+      "confirmed": {
+        "calls": 4,
+        "checks_passed": 16,
+        "checks_run": 16,
+        "prompts": 16,
+        "score_replays": [
+          {
+            "different_frames": 0,
+            "frames": 65,
+            "metric": "raw_logits",
+            "values": 9875840
+          },
+          {
+            "different_frames": 0,
+            "frames": 42,
+            "metric": "raw_logits",
+            "values": 6381312
+          },
+          {
+            "different_frames": 0,
+            "frames": 37,
+            "metric": "raw_logits",
+            "values": 5621632
+          },
+          {
+            "different_frames": 0,
+            "frames": 84,
+            "metric": "raw_logits",
+            "values": 12762624
+          }
+        ],
+        "tokens": 228
+      },
+      "input": "020fd13baf085179650f4fbe0204783dbe3ae29829a128a9f44f2a26f81a7402",
+      "plan": "compiled-b4-indexed-kv128-gpu5-083efc",
+      "release": "028bb5b36251443e904c699f4853321f",
+      "timing_ratio": 0.8041930349324758,
+      "tuning_ns": 82322389708
+    },
+    "single": {
+      "confirmed": {
+        "calls": 6,
+        "checks_passed": 0,
+        "checks_run": 0,
+        "prompts": 6,
+        "score_replays": [
+          {
+            "different_frames": 0,
+            "frames": 64,
+            "metric": "raw_logits",
+            "values": 9723904
+          },
+          {
+            "different_frames": 0,
+            "frames": 64,
+            "metric": "raw_logits",
+            "values": 9723904
+          },
+          {
+            "different_frames": 0,
+            "frames": 64,
+            "metric": "raw_logits",
+            "values": 9723904
+          },
+          {
+            "different_frames": 0,
+            "frames": 64,
+            "metric": "raw_logits",
+            "values": 9723904
+          },
+          {
+            "different_frames": 0,
+            "frames": 43,
+            "metric": "raw_logits",
+            "values": 6533248
+          },
+          {
+            "different_frames": 0,
+            "frames": 64,
+            "metric": "raw_logits",
+            "values": 9723904
+          }
+        ],
+        "tokens": 363
+      },
+      "input": "c61f6dd71610b146fc367ba0d537d8bf14be41c8c4952651118b24b97ec08fdb",
+      "plan": "compiled-b1-masked-kv256-gpu6-504064",
+      "release": "f9bccedcad514e39a908a87353a7edb8",
+      "timing_ratio": 0.928229406174481,
+      "tuning_ns": 47188973959
+    }
+  },
+  "reopen_to_health_ns": 11349121167,
+  "reuse_to_health_ns": 13742427875,
+  "same_releases": true,
+  "start_to_health_ns": 148889532291
+}

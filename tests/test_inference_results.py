@@ -31,6 +31,40 @@ class EvidenceTests(unittest.TestCase):
         self.assertAlmostEqual(stats["time_reduction_pct"], expected)
         self.assertEqual(stats, summarize(docs, resamples=200))
 
+    def test_passing_answer_time_includes_failures_and_every_process(self):
+        docs = [read("serial-" + str(seed)) for seed in (73, 110)]
+        for doc in docs:
+            q = doc["reference"]["quality"]
+            failed = [[row["case"], 0] for row in doc["reference"]["rows"]]
+            self.assertEqual(len(failed), 12)
+            q.update(checked=48, passed=36, score=0.75, failed_items=failed)
+            doc["candidate_confirmation"].update(checks_run=48, checks_passed=36)
+        result = summarize(docs, resamples=100)
+        for arm in ("stock", "candidate"):
+            total = sum(p[arm]["ns"] for d in docs for p in d["comparison"]["pairs"])
+            self.assertAlmostEqual(result[arm]["ms_per_passing_answer"], total / (4 * 36) / 1e6)
+        for doc in docs:
+            q = doc["reference"]["quality"]
+            q.update(checked=47, passed=35, score=35 / 47)
+            doc["candidate_confirmation"].update(checks_run=47, checks_passed=35)
+        self.assertNotIn("ms_per_passing_answer", summarize(docs, resamples=100)["stock"])
+
+    def test_reject_inconsistent_accuracy(self):
+        base = read("serial-73")
+        self.assertNotIn("ms_per_passing_answer", summarize([base], resamples=100)["stock"])
+        for fields in (
+            {"score": 0.9},
+            {"checked": 49},
+            {"passed": 1},
+            {"checked": 48, "passed": 48, "score": 0},
+            {"checked": 1, "passed": 0, "score": 0, "failed_items": [[1000, 0]]},
+            {"checked": 2, "passed": 0, "score": 0, "failed_items": [[1, 0], [1, 0]]},
+        ):
+            doc = read("serial-73")
+            doc["reference"]["quality"].update(**fields)
+            with self.assertRaises(ValueError):
+                summarize([doc], resamples=100)
+
     def test_require_consistent_eligible_documents(self):
         first, other = read("serial-73"), read("serial-110")
         for case in (
@@ -82,6 +116,28 @@ class ReleaseRecordTests(unittest.TestCase):
             file.write_text(json.dumps(doc))
             with self.assertRaises(ValueError):
                 checked_report(run)
+
+    def test_review_counts_must_match_the_locked_labels_and_each_split(self):
+        def swap(labels):
+            i, j = labels.index(0), labels.index(1)
+            labels[i], labels[j] = labels[j], labels[i]
+
+        self.mutate("labels/yelp.json", swap, device="metal-reviews")
+        self.mutate(
+            "selection.json",
+            lambda d: d["audit_control"]["quality"].update(passed=23, score=23 / 32),
+            device="metal-reviews",
+        )
+        self.mutate(
+            "selection.json",
+            lambda d: d["audit_check"].update(checks_passed=32),
+            device="metal-reviews",
+        )
+        self.mutate(
+            "serial-110.json",
+            lambda d: d.update(seed=111),
+            device="metal-reviews",
+        )
 
     def test_actual_control_must_agree_with_label(self):
         self.mutate("no-kernels-73.json", lambda d: d["control_plan"].update(batch=2))
@@ -148,3 +204,103 @@ class PairedDeploymentRecords(unittest.TestCase):
             file.write_text(json.dumps(doc))
             with self.assertRaises(ValueError):
                 compare_workloads(folder, *runs)
+
+
+class PublishedMeasurements(unittest.TestCase):
+    def test_readme_rows_from_raw_pairs(self):
+        """Keep the headline figures independently reproducible without importing a backend."""
+        import re
+        from scripts.inference_results import ROOT, RESULTS, load
+
+        text = (ROOT / "README.md").read_text()
+        block = text.split("<!-- measured:start -->")[1].split("<!-- measured:end -->")[0]
+        rows = re.findall(
+            r"^\| \[.+?\]\(results/inference/([\w-]+)/\) · (\d+) prompts? \| (.*)\|$",
+            block,
+            re.M,
+        )
+        self.assertEqual(
+            [key for key, _, _ in rows], ["metal-cache-single", "metal-cache", "cuda"]
+        )
+        tokens = 0
+        for key, width, metrics in rows:
+            folder = RESULTS / key
+            direct = load(folder / "independent.json")
+            release = load(folder / "selection.json")
+            self.assertTrue(direct["matched"])
+            self.assertEqual(direct["release"], release["id"])
+            self.assertEqual(direct["calls"], 12)
+            self.assertEqual(direct["prompts"], 12 * int(width))
+            self.assertEqual(release["plan"]["batch"], int(width))
+            tokens += direct["tokens"]
+            values = []
+            for control in ("serial", "no-kernels"):
+                pairs = []
+                for seed in (73, 110, 147):
+                    doc = load(folder / f"{control}-{seed}.json")
+                    self.assertTrue(doc["accepted"])
+                    self.assertEqual(doc["against"], control)
+                    self.assertEqual(doc["release"], direct["release"])
+                    self.assertEqual(doc["workload"], direct["workload"])
+                    self.assertEqual(doc["candidate_confirmation"]["tokens"], direct["tokens"])
+                    pairs.extend(doc["comparison"]["pairs"])
+                self.assertEqual(len(pairs), 72)
+                stock = sum(p["stock"]["ns"] for p in pairs)
+                plan = sum(p["candidate"]["ns"] for p in pairs)
+                if control == "serial":
+                    values.extend(f"{t / len(pairs) / 1e6:,.1f} ms" for t in (stock, plan))
+                values.append(f"{1 - plan / stock:.1%}")
+            self.assertEqual([v.strip() for v in metrics.split("|")], values)
+        self.assertIn(f"{tokens:,} generated token IDs", block)
+
+
+class ClientEvidenceTests(unittest.TestCase):
+    def test_workload_binding_and_measurement_integrity(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+
+        from scripts import inference_results as evidence
+
+        for name in ("metal-cache", "metal-reviews"):
+            root = RECORDS.parent / name
+            source = root / "clients" / "requests.json"
+            selected = evidence.load(root / "selection.json")
+            original = evidence.load(source)
+            base = evidence.published_clients(root, selected)
+            for n in ("1", "8"):
+                for data in base["results"][n].values():
+                    self.assertEqual(len(data["correct_ns"]), 309)
+                    self.assertEqual(
+                        sum(ns <= 500_000_000 for ns in data["correct_ns"]), data["on_time"]
+                    )
+            read_file = evidence.load
+
+            def mix_up(data):
+                correct = data["passed"].index(True)
+                wrong = data["passed"].index(False)
+                data["passed"][correct], data["passed"][wrong] = False, True
+
+            for mutate in (
+                mix_up,
+                lambda d: d.update(fingerprint="unrelated"),
+                lambda d: d.update(deadline_ms=1000),
+                lambda d: d.update(window_ms=6),
+                lambda d: d["caps"].__setitem__(0, 9),
+                lambda d: d["plan"].update(batch=2),
+            ):
+                doc = deepcopy(original)
+                mutate(doc)
+                with (
+                    patch.object(
+                        evidence,
+                        "load",
+                        side_effect=lambda p: doc if p == source else read_file(p),
+                    ),
+                    self.assertRaises(ValueError),
+                ):
+                    evidence.published_clients(root, selected)
+
+            bad = evidence.load(source.with_name("process.json"))
+            bad["record"] = "unrelated"
+            with self.assertRaises(ValueError):
+                evidence.verify_footprint(bad, source)

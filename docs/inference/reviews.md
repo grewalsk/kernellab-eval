@@ -4,6 +4,30 @@ Run the M1 Pro implementation on a separate local release. Use Qwen2.5-0.5B-Inst
 
 This is an exploratory task chosen after observing the support routing and extraction failures. It tests the full optimizer on an application with an objective label on every request. The small model is frozen. The examples and replay may overlap its pretraining data.
 
+## Observed results
+
+The [test design](https://github.com/grewalsk/kernellab-eval/blob/f1bf0a10335fcb9c4a52611c788a2779dfd967d2/docs/inference/reviews.md) was committed before this measurement. One [search](../../results/inference/metal-reviews/selection.json) tested 16 plans, verified 11 and chose aligned prompt processing, indexed cache writes and [five generated projection kernels](../../results/inference/metal-reviews/kernels/). The reference and selected model each passed 27/32 tuning labels, 27/32 verification labels and 25/32 audit labels.
+
+Both systems classified **103 of 128** held-out reviews correctly (80.5%). All [256 generated IDs and reply fields](../../results/inference/metal-reviews/independent.json) matched a separate MLX-LM load. The score checks matched all **38,895,616** vocabulary values across the distinct inputs.
+
+| Expected label | Reference | Selected | Accuracy |
+|---|---:|---:|---:|
+| Negative | 63 / 64 | 63 / 64 | 98.4% |
+| Positive | 40 / 64 | 40 / 64 | 62.5% |
+
+Positive reviews account for 24 of the 25 misses. The experiment used the overall 75% requirement on each split. A separate, retrospective 75% requirement **per label** fails. The [class file](../../results/inference/metal-reviews/labels/yelp.json) stores the source labels in replay order as 0 for negative and 1 for positive, without review text.
+
+| Control | Mean per call | p95 per call | Time per correct label | Time saved | 95% interval | Faster pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Serial MLX-LM | 252.1 → 196.3 ms | 275.4 → 212.3 ms | 78.3 → 61.0 ms | 22.1% | 21.2–23.0% | 191 / 192 |
+| Generated kernels disabled | 206.6 → 199.7 ms | 229.8 → 221.8 ms | 64.2 → 62.0 ms | 3.3% | 0.9–5.3% | 175 / 192 |
+
+The [paired runs](../../results/inference/metal-reviews/) timed complete groups of four, including wrong answers. Each row compares its own control with the same saved plan. The interval resamples 32 distinct groups with all six repetitions together. The serial comparison met the timing criteria. First-ID p95 per call rose from 60.7 to 187.4 ms. Processing short labels leaves little time for decoding after the first ID.
+
+Native batch generation · The control changed an answer on line 1. Its timing is excluded from the table.
+
+Tuning and loading took 194.3 seconds. At the measured mean savings it would take about 3,481 four-review calls to recover that time against an already warm serial model, excluding HTTP, server startup, validation replays and retuning. The [client experiment](clients.md) measures separate single-request HTTP clients on this same model.
+
 ## Inputs
 
 The [builder](../../examples/inference/reviews.py) fixes the text and two original demonstrations. It deduplicates reviews by case and whitespace, selects equal numbers of positive and negative labels in hash order and independently shuffles each split using a second hash. Compare lower-case `positive` and `negative` after stripping outer whitespace. Reject explanations, additional punctuation or different capitalization. Stop at the end-of-sequence ID or six generated IDs.
@@ -57,3 +81,16 @@ kernellab check --state "$state" --workload "$trace" --min-quality 0.75 \
 ```
 
 The last command may exit with status 2 if native batching changes an output. Its JSON contains the decision.
+
+### Inspect individual classes
+
+Use the serial JSON files from the three processes above. The first command is expected to exit with status 2 for the saved predictions. It prints the per-class result before exiting. The second command produces an offline interactive report for the original overall comparison.
+
+```sh
+python -m scripts.deadline --workload "$trace" --independent local/reviews/independent.json \
+  --deadline-ms 500 --by-label --min-per-label 0.75 local/reviews/serial-*.json
+python -m scripts.replay_report --state "$state" --workload "$trace" --by-label \
+  --output local/reviews/answers.html local/reviews/serial-*.json local/reviews/independent.json
+```
+
+Unlike the [default private report](guide.md#check-accuracy-by-label), this export includes the expected class names.

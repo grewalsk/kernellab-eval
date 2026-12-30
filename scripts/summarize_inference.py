@@ -30,6 +30,27 @@ def summarize(docs, *, seed=20261230, resamples=10000):
     base = docs[0]
     ref = base["reference"]["quality"]
     _require(ref["accepted"], "Reference failed its quality floor")
+    passed, labeled, prompts = ref["passed"], ref["checked"], ref["prompts"]
+    _require(
+        all(type(n) is int for n in (passed, labeled, prompts))
+        and 0 <= passed <= labeled <= prompts
+        and prompts > 0,
+        "Invalid label counts",
+    )
+    _require(ref["score"] == (passed / labeled if labeled else None), "Incorrect task score")
+    misses = ref["failed_items"]
+    _require(
+        len(misses) == labeled - passed
+        and all(
+            isinstance(m, list)
+            and len(m) == 2
+            and all(type(n) is int for n in m)
+            and 0 <= m[1] < min(prompts, 32)
+            for m in misses
+        )
+        and len(set(map(tuple, misses))) == len(misses),
+        "Inconsistent failed labels",
+    )
     by_case = defaultdict(list)
     rows = []
     seeds = set()
@@ -92,6 +113,7 @@ def summarize(docs, *, seed=20261230, resamples=10000):
         )
         _require(previous_cases is None or cases == previous_cases, "Inconsistent call IDs")
         previous_cases = cases
+        _require(all(row[0] in cases for row in misses), "Unknown case in failed labels")
         expected = {(i, c) for i in range(rounds) for c in cases}
         order = defaultdict(list)
         for pair in trial["pairs"]:
@@ -198,6 +220,10 @@ def summarize(docs, *, seed=20261230, resamples=10000):
             "tokens_per_s": 1e9 * ref["emitted_tokens"] * repeats / sum(ns),
             "prompts_per_s": 1e9 * ref["prompts"] * repeats / sum(ns),
         }
+        # All completed work enters the numerator, including every wrong answer.
+        # Partial labels cannot account for the full workload.
+        if labeled == prompts and passed > 0:
+            result[role]["ms_per_passing_answer"] = sum(ns) / (passed * repeats) / 1e6
     return result
 
 

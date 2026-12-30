@@ -1,0 +1,13 @@
+{
+  "calls": 24,
+  "candidate_passed": 42,
+  "checks": 96,
+  "different": [],
+  "matched": true,
+  "prompts": 96,
+  "reference": "mlx_lm.stream_generate",
+  "reference_passed": 42,
+  "release": "e5ba2f2911da410c802e78a0eff21b11",
+  "tokens": 877,
+  "workload": "1c9908e5bebef69667aeadd184a8147b229e2d30abdd7c3821715f9c95da8a88"
+}

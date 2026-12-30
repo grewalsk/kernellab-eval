@@ -35,6 +35,13 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(dashboard.main([*options, "--no-open"]), 0)
             show.assert_not_called()
 
+    def test_queue_note_describes_real_grouping_capability(self):
+        f = dashboard._queue_note
+        self.assertIsNone(f({"batch": 4, "cache": "fresh"}))
+        self.assertIn("idle", f({"batch": 1, "cache": "fresh"}))
+        for mode in ("prefix", "aligned", "block"):
+            self.assertIn("stay separate", f({"batch": 4, "cache": mode}))
+
     def test_validation_failure_keeps_browser_closed(self):
         with (
             patch.object(dashboard, "serve", side_effect=LabError("stale")),
@@ -151,3 +158,206 @@ class DashboardTests(unittest.TestCase):
             browser.assert_called_once_with("http://127.0.0.1:3333/#try")
             serve.assert_not_called()
             run.assert_not_called()
+
+
+class WorkloadDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.workload = Path(temporary.name) / "mixed requests"
+        self.workload.mkdir()
+        self.root = Path(temporary.name) / "my state"
+        self.single = self.workload / "single.jsonl"
+        self.burst = self.workload / "burst.jsonl"
+        self.single.write_text('{"prompt":"A"}\n{"prompt":"B"}\n')
+        self.burst.write_text('{"prompts":["C","D"]}\n{"prompts":["E","F"]}\n')
+        self.args = [
+            "--state",
+            str(self.root),
+            "--model",
+            "example model",
+            "--gpu",
+            "metal",
+            "--workload",
+            str(self.workload),
+            "--precision",
+            "q4",
+            "--rounds",
+            "4",
+            "--max-p95-ratio",
+            "1",
+            "--max-peak-mib",
+            "1024",
+            "--verify-all",
+            "--batch-window-ms",
+            "5",
+            "--shadow",
+            "--no-open",
+        ]
+
+    def test_prepare_both_before_serving_and_keep_limits(self):
+        from kernellab.cli import parser
+
+        events = []
+
+        def tune(args, check):
+            self.assertFalse(check)
+            opts = parser().parse_args(args[3:])
+            self.assertEqual(opts.model, "example model")
+            self.assertEqual(opts.precision, "q4")
+            self.assertEqual(opts.rounds, 4)
+            self.assertTrue(opts.verify_all)
+            self.assertEqual((opts.max_p95_ratio, opts.max_peak_mib), (1, 1024))
+            path = Path(opts.workload)
+            self.assertEqual(self.workload, path.parent)
+            self.assertEqual(Path(opts.state), self.root / path.stem)
+            events.append(path.stem)
+            return dashboard.subprocess.CompletedProcess(args, 0)
+
+        def launch(primary, single, **kwargs):
+            self.assertEqual(primary, self.root / "burst")
+            self.assertEqual(single, self.root / "single")
+            self.assertTrue(kwargs["shadow"])
+            self.assertEqual(kwargs["batch_window_ms"], 5)
+            events.append("serve")
+
+        with (
+            patch.object(dashboard.subprocess, "run", side_effect=tune),
+            patch("kernellab_profiles.serve_profiles", side_effect=launch),
+            patch.object(dashboard, "serve") as simple,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(dashboard.main(self.args), 0)
+            self.assertEqual(events, ["single", "burst", "serve"])
+            simple.assert_not_called()
+
+    def test_failure_of_either_search_never_opens_a_server(self):
+        with (
+            patch("kernellab_profiles.serve_profiles") as pair,
+            patch.object(dashboard, "serve") as simple,
+            patch.object(dashboard.subprocess, "run") as optimize,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            for codes in ([2], [0, 2]):
+                optimize.reset_mock()
+                optimize.side_effect = [
+                    dashboard.subprocess.CompletedProcess([], n) for n in codes
+                ]
+                self.assertEqual(dashboard.main(self.args), 2)
+                self.assertEqual(optimize.call_count, len(codes))
+            simple.assert_not_called()
+            pair.assert_not_called()
+
+    def test_only_eligible_folders_start_a_search(self):
+        with (
+            patch.object(dashboard.subprocess, "run") as optimize,
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            with self.assertRaises(SystemExit):
+                dashboard.main([*self.args, "--single-state", str(self.root)])
+            for bad in (
+                ["--gpu", "cuda:0"],
+                ["--max-batch", "1"],
+                ["--equivalence", "tokens"],
+                ["--include-compile"],
+                ["--min-quality", "0.75"],
+            ):
+                with self.subTest(flags=bad):
+                    self.assertEqual(dashboard.main(self.args + bad), 1)
+            self.root.mkdir()
+            (self.root / "active.json").write_text("{}")
+            self.assertEqual(dashboard.main(self.args), 1)
+            (self.root / "active.json").unlink()
+            single = self.single.read_text()
+            self.single.write_bytes(self.burst.read_bytes())
+            self.assertEqual(dashboard.main(self.args), 1)
+            self.single.write_text(single)
+            for wrong in (
+                '{"prompt":"C"}\n{"prompt":"D"}\n',
+                '{"prompts":["C","D"]}\n{"prompts":["E","F","G"]}\n',
+                '{"prompts":["B","D"]}\n{"prompts":["E","F"]}\n',
+                '{"bad data":4}\n',
+            ):
+                self.burst.write_text(wrong)
+                self.assertEqual(dashboard.main(self.args), 1)
+            self.burst.unlink()
+            self.assertEqual(dashboard.main(self.args), 1)
+            optimize.assert_not_called()
+
+    def test_same_prompt_can_appear_at_both_widths_in_one_split(self):
+        self.burst.write_text('{"prompts":["A","C"]}\n{"prompts":["B","F"]}\n')
+        jobs = dashboard._folder_jobs(
+            self.root, self.workload, ["--gpu", "metal", "--model", "example"]
+        )
+        self.assertEqual(len(jobs), 2)
+
+    def test_reopen_saved_directory_and_prioritize_explicit_state(self):
+        for role in ("single", "burst"):
+            dest = self.root / role
+            dest.mkdir(parents=True)
+            (dest / "active.json").write_text("{}")
+        with (
+            patch.object(dashboard.subprocess, "run") as optimize,
+            patch("kernellab_profiles.serve_profiles") as pair,
+            patch.object(dashboard, "serve") as basic,
+        ):
+            args = ["--state", str(self.root), "--no-open"]
+            self.assertEqual(dashboard.main(args), 0)
+            self.assertEqual(pair.call_args.args, (self.root / "burst", self.root / "single"))
+            basic.assert_not_called()
+            pair.reset_mock()
+            (self.root / "active.json").write_text("{}")
+            self.assertEqual(dashboard.main(args), 0)
+            self.assertEqual(basic.call_args.args, (self.root,))
+            pair.assert_not_called()
+            optimize.assert_not_called()
+
+
+class WorkloadDirectoryRecord(unittest.TestCase):
+    def test_recorded_launch_bound_to_example_traces_and_release_ids(self):
+        from hashlib import sha256
+
+        from kernellab.spec import Workload
+        from scripts.inference_results import ROOT, RESULTS, load
+
+        record = load(RESULTS / "metal-start" / "launch.json")
+        batch = load(RESULTS / "metal-cache" / "selection.json")
+        self.assertEqual(record["engine"], batch["engine"])
+        health = record["health"]
+        pair = health["profiles"]
+        self.assertEqual(health["status"], "ready")
+        self.assertTrue(health["shadow"] and not health["quarantined"])
+        self.assertEqual(pair["batch"], 4)
+        self.assertLessEqual(pair["canary_peak_bytes"], 1024 * 2**20)
+        self.assertEqual(pair["burst"], health["release"])
+        self.assertEqual(health["plan"], record["releases"]["burst"]["plan"])
+        self.assertTrue(record["same_releases"])
+        self.assertNotEqual(pair["single"], pair["burst"])
+        for route, name in [("single", "single"), ("burst", "questions")]:
+            saved = record["releases"][route]
+            self.assertEqual(saved["release"], pair[route])
+            self.assertTrue(0 < saved["timing_ratio"] <= 0.97)
+            data = (ROOT / "examples" / "inference" / (name + ".jsonl")).read_bytes()
+            self.assertEqual(saved["input"], sha256(data).hexdigest())
+            calls = Workload.parse(data).calls
+            proof = saved["confirmed"]
+            self.assertEqual(proof["calls"], len(calls))
+            self.assertEqual(proof["prompts"], sum(len(c.prompts) for c in calls))
+            self.assertEqual(proof["checks_run"], sum(len(c.checks) for c in calls))
+            self.assertEqual(proof["checks_passed"], proof["checks_run"])
+            self.assertEqual(sum(s["frames"] for s in proof["score_replays"]), proof["tokens"])
+            for replay in proof["score_replays"]:
+                self.assertEqual(replay["different_frames"], 0)
+                self.assertEqual(replay["values"], replay["frames"] * 151936)
+        self.assertEqual([r["prompts"] for r in record["checks"]], [1, 4, 2, 1])
+        for row in record["checks"]:
+            self.assertTrue(row["matched"])
+            self.assertEqual(row["route"], "burst" if row["prompts"] >= 4 else "single")
+        self.assertGreater(
+            record["start_to_health_ns"],
+            sum(x["tuning_ns"] for x in record["releases"].values()),
+        )
+        for tag in ("reuse", "reopen"):
+            self.assertTrue(0 < record[tag + "_to_health_ns"] < record["start_to_health_ns"])

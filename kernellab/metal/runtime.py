@@ -11,6 +11,7 @@ import mlx_lm
 from mlx_lm.generate import BatchGenerator, generation_stream, wired_limit
 
 from ..spec import Answer, LabError, Plan, Result
+from .allocator import CACHE_LIMIT_BYTES, bounded_cache
 from .decode import Graph
 from .prefill import Prefill, shared
 from .probe import screen
@@ -98,6 +99,16 @@ class Runner:
             raise LabError("Unknown MLX generation engine")
 
     def run(self, call, inspect=None):
+        with bounded_cache(mx) as limit:
+            result = self._generate(call, inspect)
+        result.stats.update(
+            active_bytes=mx.get_active_memory(),
+            cache_bytes=mx.get_cache_memory(),
+            cache_limit_bytes=limit,
+        )
+        return result
+
+    def _generate(self, call, inspect):
         model, tok, plan = self.backend.model, self.backend.tok, self.plan
         prefill = Prefill(model, plan)
         stats = {"steps": 0, "first_token_ns": 0, "batches": 0, "batched_prompts": 0}
@@ -167,6 +178,7 @@ class Runner:
 
 
 class Metal:
+    @bounded_cache(mx)
     def __init__(self, settings):
         if not mx.metal.is_available() or mx.default_device() != mx.gpu:
             raise LabError("Metal GPU is unavailable")
@@ -224,6 +236,7 @@ class Metal:
             "context": self.context,
             "layers": len(self.model.layers),
             "active_bytes": mx.get_active_memory(),
+            "default_cache_limit_bytes": CACHE_LIMIT_BYTES,
             "projections": {
                 name: list(geometry(layers))
                 for name, layers in {
@@ -241,14 +254,17 @@ class Metal:
             )
         return ids
 
+    @bounded_cache(mx)
     def build(self, plan=Plan()):
         return Runner(self, plan)
 
+    @bounded_cache(mx)
     def audit(self, runner, call, reference):
         from .audit import audit
 
         return audit(self, runner, call, reference)
 
+    @bounded_cache(mx)
     def probe(self, call, emit, tile=1):
         return screen(self.model, self.inputs(call)[0], emit, self.settings.seed, tile)
 
@@ -270,6 +286,7 @@ class Metal:
         gc.collect()
         mx.clear_cache()
 
+    @bounded_cache(mx)
     def profile(self, calls):
         """Diagnostic synchronized stage times. Never mixed with candidate wall times."""
         encoded = [self.inputs(c) for c in calls]

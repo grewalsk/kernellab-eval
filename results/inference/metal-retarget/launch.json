@@ -1,0 +1,264 @@
+{
+  "blocked_rollback": "missing_source_paths",
+  "checks": {
+    "audit_check": {
+      "calls": 8,
+      "checks_passed": 7,
+      "checks_run": 8,
+      "prompts": 8,
+      "score_replays": [
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 8,
+          "metric": "log_probabilities",
+          "values": 1215488
+        },
+        {
+          "different_frames": 0,
+          "frames": 17,
+          "metric": "log_probabilities",
+          "values": 2582912
+        },
+        {
+          "different_frames": 0,
+          "frames": 20,
+          "metric": "log_probabilities",
+          "values": 3038720
+        },
+        {
+          "different_frames": 0,
+          "frames": 10,
+          "metric": "log_probabilities",
+          "values": 1519360
+        },
+        {
+          "different_frames": 0,
+          "frames": 8,
+          "metric": "log_probabilities",
+          "values": 1215488
+        },
+        {
+          "different_frames": 0,
+          "frames": 22,
+          "metric": "log_probabilities",
+          "values": 3342592
+        },
+        {
+          "different_frames": 0,
+          "frames": 24,
+          "metric": "log_probabilities",
+          "values": 3646464
+        }
+      ],
+      "tokens": 120
+    },
+    "evidence": {
+      "calls": 16,
+      "checks_passed": 15,
+      "checks_run": 16,
+      "prompts": 16,
+      "score_replays": [
+        {
+          "different_frames": 0,
+          "frames": 13,
+          "metric": "log_probabilities",
+          "values": 1975168
+        },
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 9,
+          "metric": "log_probabilities",
+          "values": 1367424
+        },
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 8,
+          "metric": "log_probabilities",
+          "values": 1215488
+        },
+        {
+          "different_frames": 0,
+          "frames": 10,
+          "metric": "log_probabilities",
+          "values": 1519360
+        },
+        {
+          "different_frames": 0,
+          "frames": 15,
+          "metric": "log_probabilities",
+          "values": 2279040
+        },
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 8,
+          "metric": "log_probabilities",
+          "values": 1215488
+        },
+        {
+          "different_frames": 0,
+          "frames": 7,
+          "metric": "log_probabilities",
+          "values": 1063552
+        },
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 11,
+          "metric": "log_probabilities",
+          "values": 1671296
+        },
+        {
+          "different_frames": 0,
+          "frames": 8,
+          "metric": "log_probabilities",
+          "values": 1215488
+        },
+        {
+          "different_frames": 0,
+          "frames": 32,
+          "metric": "log_probabilities",
+          "values": 4861952
+        },
+        {
+          "different_frames": 0,
+          "frames": 12,
+          "metric": "log_probabilities",
+          "values": 1823232
+        },
+        {
+          "different_frames": 0,
+          "frames": 32,
+          "metric": "log_probabilities",
+          "values": 4861952
+        }
+      ],
+      "tokens": 209
+    },
+    "tune": {
+      "accepted": true,
+      "checked": 8,
+      "emitted_tokens": 88,
+      "failed_items": [],
+      "passed": 8,
+      "prompts": 8,
+      "score": 1.0
+    },
+    "verify": {
+      "accepted": true,
+      "checked": 8,
+      "emitted_tokens": 121,
+      "failed_items": [
+        [
+          12,
+          0
+        ]
+      ],
+      "passed": 7,
+      "prompts": 8,
+      "score": 0.875
+    }
+  },
+  "engine": "stock",
+  "first_launch": {
+    "health": {
+      "plan": "stock-b1",
+      "quarantined": false,
+      "release": "8a417f3be8a244aea35d4a9bc6cacd09",
+      "shadow": true,
+      "status": "ready"
+    },
+    "limit": 2831155200,
+    "observed_peak": 1794298112,
+    "passed": true,
+    "shadow_matched": null,
+    "start_to_health_ns": 60019790291,
+    "tokens": 7
+  },
+  "from_release": "7f0f3674d81f43e4a52a16a281626d88",
+  "plan": "stock-b1",
+  "retained_previous": true,
+  "second_launch": {
+    "health": {
+      "plan": "stock-b1",
+      "quarantined": false,
+      "release": "8a417f3be8a244aea35d4a9bc6cacd09",
+      "shadow": true,
+      "status": "ready"
+    },
+    "limit": 2831155200,
+    "observed_peak": 1205850112,
+    "passed": true,
+    "shadow_matched": null,
+    "start_to_health_ns": 3897967500,
+    "tokens": 7
+  },
+  "source_fingerprint": "3c8ba64d6ce34a6cb7d5d853d783e4b723f4b082d733875b83c57d045b6094b9",
+  "target_fingerprint": "02d58f9a1ef1b82c275ff86a3116f01b55b839ae9d58092908d2ed09c4cc43a4",
+  "target_identity": {
+    "device": {
+      "architecture": "applegpu_g13s",
+      "backend": "metal",
+      "memory_bytes": 17179869184,
+      "name": "Apple M1 Pro",
+      "os": "macOS-15.4.1-arm64-arm-64bit",
+      "python": "3.12.8",
+      "versions": {
+        "mlx": "0.33.0",
+        "mlx-lm": "0.32.2",
+        "mlx-metal": "0.33.0",
+        "tokenizers": "0.23.3",
+        "transformers": "5.27.1"
+      },
+      "working_set_bytes": 11453251584
+    },
+    "model": "5403738a37271a4342bd209576c81bfca072072a66365e3c83a21ad31273e292",
+    "policy": {
+      "equivalence": "scores",
+      "gpu": "auto",
+      "max_batch": 8,
+      "max_p95_ms": null,
+      "max_p95_ratio": 1.05,
+      "max_peak_mib": 1600.0,
+      "min_gain": 0.03,
+      "min_quality": 0.75,
+      "precision": "fp16",
+      "rounds": 2,
+      "seed": 41,
+      "verify_all": true
+    },
+    "runtime": "b93b6dc1bff15a365bbbe84f921a979b52372d8ae5695c80f3961ccd6dcd5140",
+    "workload": "8fd683b3f6b576026db6f037b7d3c1ca89d89ecc6168cffcf398b66c9d0bc81f"
+  },
+  "target_release": "8a417f3be8a244aea35d4a9bc6cacd09",
+  "tuning_ns": 50447459708,
+  "unchanged": true
+}

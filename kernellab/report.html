@@ -74,6 +74,20 @@ section{margin:0 0 34px}
 .cost-grid .right{margin:16px 0 10px}
 .cost-grid input{width:132px}
 .cost-grid .detail{margin:3px 0 8px}
+#clients .right{margin-top:16px}
+#clients #clients-context{color:var(--pine);margin-bottom:5px}
+#clients-switch{display:inline-block;margin-top:10px;color:var(--pine)}
+#clients input{width:118px}
+#clients-note,#clients-proof{margin-top:7px}
+#clients .split{gap:22px 38px;align-items:start;margin-top:20px}
+#clients .micro{margin-bottom:12px}
+#clients-bars{display:grid;gap:12px}
+#clients-stats{margin:2px 0}
+#clients-rate{color:var(--dark);font-size:15px}
+#deadline .detail{gap:9px 15px}
+#deadline .detail>span:nth-child(even){font-variant-numeric:tabular-nums}
+#deadline .micro{margin-bottom:8px}
+#label-accuracy{margin:15px 0}#label-stats{overflow-wrap:anywhere}#deadline-result{color:var(--dark);font-size:15px}
 #net{font-size:18px;color:var(--dark);font-weight:550;letter-spacing:-.02em}
 #matched-plans{gap:18px 38px;margin-top:20px}
 #matched-plans .line{gap:3px 12px;margin-bottom:8px}
@@ -87,6 +101,9 @@ section{margin:0 0 34px}
 #mixed #mix-note{margin-top:10px}
 #mix-time strong{color:var(--pine);font-weight:600}
 #mix-first{color:#865019}
+#retention .detail{margin:0;align-self:center}
+#retention h3{margin:8px 0 4px}
+#retention .split{gap:22px 38px}
 #net.loss,#first.loss{color:#8d5119}
 #planline{padding:15px 3px 0;font-size:13px;gap:7px 18px}
 #planline code{color:var(--dark);font-size:12px}
@@ -196,7 +213,7 @@ td,th{padding:12px}
 <a class="brand" href="#top" aria-label="KernelLab home">
 <svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>
 KernelLab</a>
-<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a hidden id="mix-link" href="#mixed">HTTP routing</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
+<nav aria-label="Sections"><a hidden id="study-link" href="#study">Replays</a><a hidden id="mix-link" href="#mixed">HTTP routing</a><a hidden id="clients-link" href="#clients">Client load</a><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
 <span class="tag dot" id="badge">Offline report</span></div></header>
 <main class="wrap">
 <div id="top"><div class="line">
@@ -264,6 +281,57 @@ KernelLab</a>
 <p id="mix-first" class="note"></p>
 </div>
 <p id="mix-proof" class="hint"></p>
+</section>
+<section id="clients" class="panel" hidden>
+<div class="line">
+<div><div class="micro" id="clients-context"></div><h3>Review labels over HTTP</h3></div>
+<div class="tabs" role="group" aria-label="Concurrent clients">
+<button type="button" id="solo" aria-pressed="false">1 client</button>
+<button type="button" id="busy" aria-pressed="true">8 clients</button>
+</div>
+</div>
+<p class="hint" id="clients-note"></p>
+<div class="right">
+<label for="request-ms">Client deadline (ms)</label>
+<input type="number" id="request-ms" min="0.001" max="86400000" step="any" value="500">
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="split">
+<div><div class="micro">Correct replies in time per second</div>
+<div id="clients-bars"></div></div>
+<div><div class="micro">Time to receive a full reply</div>
+<div id="clients-stats" class="detail"></div></div>
+</div>
+<p class="border" id="clients-rate"></p>
+</div>
+<p class="hint" id="clients-proof"></p>
+<a class="hint" id="clients-switch" hidden></a>
+</section>
+<section id="deadline" class="panel cost-grid" hidden>
+<div>
+<div class="micro" id="deadline-case"></div>
+<h3>Answers that finished in time</h3>
+<p id="deadline-context"></p>
+<div id="label-accuracy" hidden>
+<div class="micro">Correct by expected label · both plans</div>
+<div class="detail" id="label-stats"></div>
+</div>
+<div class="right"><label for="deadline-ms">Deadline (ms)</label><input id="deadline-ms" type="number" min="0.001" max="86400000" step="any" value="500"></div>
+<p class="hint">Try a different deadline. Each prompt needs a passing answer and its entire call must finish by the deadline.</p>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div id="deadline-stats" class="detail"></div>
+<p id="deadline-result" class="border"></p>
+<p class="hint" id="deadline-proof"></p>
+</div>
+</section>
+<section id="retention" class="panel" hidden>
+<div class="split"><div>
+<div class="micro">MLX memory · longer passages</div>
+<h3 id="memory-title"></h3>
+<p class="hint" id="memory-note"></p>
+</div>
+<div class="detail" id="memory-detail"></div></div>
 </section>
 <section id="routing" class="panel" hidden>
 <div class="line"><h3>Answer quality</h3><span class="tag grey">Exact match · 75% minimum</span></div>
@@ -368,13 +436,15 @@ if(library.reports){
   pick.onchange=()=>{
     const url=new URL(location.href);
     url.searchParams.set("run",pick.value);
+    url.searchParams.delete("clients");
+    url.searchParams.delete("deadline");
     url.hash="";
     location.href=url.href;
   };
   put("badge","Offline explorer");
   if(replay){
     put("measure","Independent replay · wall time");
-    put("scope","Fresh prompts · fixed plan");
+    put("scope","Held-out prompts · fixed plan");
   }
 }
 const ref=D.device.backend==="cuda"?"Transformers":"MLX-LM";
@@ -449,6 +519,13 @@ if(D.study){
   const study=D.study;
   const refReplay=study.replays[0];
   put("fresh",fmt(refReplay.distinct_calls)+" distinct calls · "+fmt(refReplay.prompts)+" prompts · "+fmt(refReplay.processes)+" process"+(refReplay.processes===1?"":"es")+". Each pair uses the same input and output limit.");
+  if(refReplay.stock.ms_per_passing_answer!=null){
+    const q=refReplay;
+    const line=add(by("study"),"p",null,"border");
+    add(line,"strong","Time per passing answer · "+ms(q.stock.ms_per_passing_answer)+" serial → "+ms(q.candidate.ms_per_passing_answer)+" selected");
+    add(line,"span"," · "+fmt(q.task_passes)+" of "+fmt(q.task_checks)+" distinct answers passed. Total warm time includes all incorrect replies.", "hint");
+    line.id="answer-time";
+  }
   for(const group of study.replays){
     const t=add(by("results"),"tr");
     const c=group.stock,a=group.candidate;
@@ -596,7 +673,124 @@ if(D.study?.mixed){
   };
   for(const [id,key] of modes)by(id).onclick=()=>showMix(key);
   showMix(null);
-  put("mix-proof",fmt(mix.prompts)+" new questions · "+fmt(mix.tokens)+" token IDs and "+fmt(mix.score_values)+" vocabulary values matched per plan. One local client sent one call at a time, with a "+fmt(mix.window_ms)+" ms batch window. Startup, tuning and verification are excluded.");
+  put("mix-proof",fmt(mix.prompts)+" held-out questions · "+fmt(mix.tokens)+" token IDs and "+fmt(mix.score_values)+" vocabulary values matched per plan. One local client sent one call at a time, with a "+fmt(mix.window_ms)+" ms batch window. Startup, tuning and verification are excluded."+(mix.start_to_health_ns?" A separate launch took "+seconds(mix.start_to_health_ns)+" to answer the first health check.":""));
+}
+if(D.study?.clients){
+  const root=D.study.clients;
+  const limit=by("request-ms");
+  const params=new URLSearchParams(location.search);
+  let which=params.get("clients")==="1"?"1":"8";
+  const requested=Number(params.get("deadline"));
+  if(requested>=0.001&&requested<=86400000)limit.value=String(requested);
+  by("clients").hidden=by("clients-link").hidden=false;
+  const fresh=root.cache==="fresh";
+  put("clients-context",fresh?"General batch plan":"Review plan");
+  const other=library.reports?.find(r=>r.study.clients&&r.study.clients.cache!==root.cache);
+  const jump=by("clients-switch");
+  if(other){
+    jump.hidden=false;
+    jump.textContent=(fresh?"View the review plan":"View the general batch plan")+" at this load →";
+  }
+  const groupRule=root.cache==="fresh"?"The server could group arrivals within "+fmt(root.window_ms)+" ms.":"The review plan reuses prompt prefixes, so the server kept separate requests apart.";
+  put("clients-proof",groupRule+" Every answer matched the stock model. Separate score checks covered "+fmt(root.groups_audited)+" distinct ordered groups across the compiled configurations. The timer includes loopback HTTP and the queue.");
+  const display=()=>{
+    if(other){
+      const url=new URL(location.href);
+      url.searchParams.set("run",other.study.key);
+      url.searchParams.set("clients",which);
+      url.searchParams.set("deadline",limit.validity.valid&&limit.valueAsNumber>0?limit.value:"500");
+      url.hash="clients";
+      jump.href=url.href;
+    }
+    const arms=root.results[which];
+    const plan=arms.selected;
+    const bars=by("clients-bars");
+    bars.replaceChildren();
+    by("clients-stats").replaceChildren();
+    by("solo").setAttribute("aria-pressed",String(which==="1"));
+    by("busy").setAttribute("aria-pressed",String(which==="8"));
+    put("clients-note","Each client sends one review at a time. "+fmt(plan.requests)+" requests per setting across three passes. "+fmt(plan.correct)+" passed the label check before counting late replies.");
+    if(!limit.validity.valid||!Number.isFinite(limit.valueAsNumber)||limit.valueAsNumber<=0){
+      put("clients-rate","Enter a positive deadline up to 86,400,000 ms.");
+      return;
+    }
+    const ns=Math.floor(limit.valueAsNumber*1e6);
+    const entries=[["Serial",arms.serial],["Kernels off",arms["no-kernels"]],["Selected",plan]].map(([label,a])=>{
+      const hits=a.correct_ns.filter(t=>t<=ns).length;
+      return {label,a,hits,rate:hits*1e9/a.wall_ns};
+    });
+    const top=Math.max(...entries.map(d=>d.rate));
+    for(const {label,a,hits,rate} of entries){
+      const b=add(bars,"div",null,"bar");
+      const line=add(b,"div",null,"line");
+      add(line,"span",label);
+      add(line,"span",fmt(rate,2)+" / s","num");
+      const fill=add(add(b,"div",null,"track"),"div",null,"fill");
+      fill.style.width=(top?100*rate/top:0)+"%";
+      if(a!==plan)fill.style.background="#8ca39a";
+      detail("clients-stats",label+" · p95",ms(a.p95_ms));
+      detail("clients-stats","Correct in time",fmt(hits)+" / "+fmt(a.requests));
+    }
+    put("clients-rate","Each correct reply counts only when its own client received it by the deadline. Rates include time spent on wrong and late answers.");
+  };
+  by("solo").onclick=()=>{which="1";display()};
+  by("busy").onclick=()=>{which="8";display()};
+  limit.addEventListener("input",display);
+  display();
+}
+if(D.study?.deadline){
+  const t=D.study.deadline, field=by("deadline-ms"), total=t.distinct*t.repeats;
+  by("deadline").hidden=false;
+  put("deadline-case",t.title);
+  put("deadline-context",fmt(t.passed)+" of "+fmt(t.distinct)+" distinct prompts passed on both plans. Each ran "+fmt(t.repeats)+" times.");
+  put("deadline-proof","All "+fmt(t.tokens)+" token IDs and "+fmt(t.scores)+" vocabulary values matched. Times include wrong and late answers. They exclude tuning, queueing and transport.");
+  if(t.labels){
+    by("label-accuracy").hidden=false;
+    for(const row of t.labels){
+      detail("label-stats",row.label,fmt(row.correct)+" / "+fmt(row.count)+" · "+nf(100*row.correct/row.count)+"%");
+    }
+  }
+  const showDeadline=()=>{
+    by("deadline-stats").replaceChildren();
+    const limit=field.valueAsNumber;
+    if(!field.validity.valid||!Number.isFinite(limit)||limit<=0){
+      put("deadline-result","Enter a positive deadline up to 86,400,000 ms.");
+      return;
+    }
+    const ns=Math.floor(limit*1e6);
+    const rows=[0,1].map(i=>{
+      let pass=0, time=0;
+      for(const pair of t.rows){
+        time+=pair[i];
+        if(pair[i]<=ns)pass+=pair[2];
+      }
+      return {pass,per:pass?time/1e6/pass:null};
+    });
+    for(const [i,role] of [[0,"Serial"],[1,"Selected"]]){
+      const row=rows[i];
+      detail("deadline-stats",role+" · passed in time",fmt(row.pass)+" / "+fmt(total));
+      detail("deadline-stats",role+" · time per pass",row.pass?ms(row.per):"No passes");
+    }
+    put("deadline-result","Time per pass divides all warm generation time by the number of answers that passed in time.");
+  };
+  field.addEventListener("input",showDeadline);
+  showDeadline();
+}
+if(D.study?.memory){
+  const a=D.study.memory;
+  by("retention").hidden=false;
+  put("memory-title",fmt(a.calls)+" calls within the cache limit");
+  put("memory-note","The model read "+fmt(a.prompts)+" passages, then repeated them in reverse group order. Each reply matched a live reference. The reuse limit applies to unused MLX buffers. The separate process monitor also covers loading and validation.");
+  if(D.study.repeat_memory){
+    const again=D.study.repeat_memory;
+    by("memory-note").append(" A second process repeated all "+fmt(again.calls)+" calls. The observed process peak was "+nf(again.process_peak_mib)+" MiB.");
+  }
+  detail("memory-detail","Active after first call",nf(a.first_active_mib)+" MiB");
+  detail("memory-detail","Active after final call",nf(a.last_active_mib)+" MiB");
+  detail("memory-detail","Peak active during calls",nf(a.active_peak_mib)+" MiB");
+  detail("memory-detail","Most cached at return",nf(a.max_cached_mib)+" MiB");
+  detail("memory-detail","Cache limit",fmt(a.cache_limit_mib)+" MiB");
+  detail("memory-detail","Sampled process peak",nf(a.process_peak_mib)+" MiB");
 }
 if (D.audit&&D.audit_check) {
   by("audit").hidden=false;
@@ -633,6 +827,7 @@ detail("path","Attention",p.attention);
 detail("path","KV allocation",["compiled","graph"].includes(p.engine)?p.page+" token blocks":"Native");
 if(p.pack&&p.pack!=="none")detail("path","Weight packing",p.pack==="qkv"?"QKV":"QKV and MLP");
 detail("path","Generated kernels",p.kernels.length);
+if(model.default_cache_limit_bytes)detail("path","MLX free-buffer limit",fmt(model.default_cache_limit_bytes/2**20)+" MiB");
 detail("path","First token p95",ms(m.first_token_p95_ms));
 if(c?.first_token_p95_ms)detail("path","Serial first token p95",ms(c.first_token_p95_ms));
 if(m.reused_tokens)detail("path","Prompt tokens reused",fmt(m.reused_tokens));
@@ -674,6 +869,7 @@ for(const mode of ["screen","verify"])by(mode).onclick=()=>displayPhase(mode==="
 displayPhase(D.verification.length>0);
 const policy=D.policy;
 const constraints=["Minimum time reduction "+nf(policy.min_gain*100)+"%","p95 at most "+fmt(policy.max_p95_ratio,2)+"× serial"];
+if(policy.min_quality!=null)constraints.push("answer accuracy ≥ "+nf(100*policy.min_quality)+"% per split");
 if(policy.max_p95_ms)constraints.push("p95 ≤ "+ms(policy.max_p95_ms));
 if(policy.max_peak_mib)constraints.push("peak ≤ "+fmt(policy.max_peak_mib)+" MiB");
 if(policy.max_first_token_ms)constraints.push("first token p95 ≤ "+ms(policy.max_first_token_ms));
@@ -721,6 +917,9 @@ if(D.live){
   by("try").hidden=by("try-link").hidden=false;
   put("badge",D.shadow?"Local · shadow":"Serving locally");
   put("route",D.shadow?"The server checks each reply against the serial reference. Both paths add to request time.":"Prompts are sent only to the local KernelLab server.");
+  if(p.cache!=="fresh"){
+    by("route").append(" This plan shares prompt prefixes inside one request. Separate requests stay separate.");
+  }
   if(profiles){
     const n=profiles.burst.plan.batch;
     put("badge",D.shadow?"Auto · shadow":"Auto · local");
@@ -748,6 +947,10 @@ if(D.live){
       }
       const used=profiles&&!data.metrics.fallback?(data.metrics.route_width===1?"Single-request plan":"Batch-"+data.metrics.route_width+" plan")+" · ":"";
       add(box,"small",used+ms(data.metrics.ns/1e6)+" generation · "+data.plan+" · "+data.release.slice(0,10)+(data.metrics.matched?" · matched reference":""));
+      if(data.metrics.cache_limit_bytes!=null){
+        const m=data.metrics;
+        add(box,"small",nf(m.peak_bytes/2**20)+" MiB peak active · "+nf(m.cache_bytes/2**20)+" MiB cached after generation · "+nf(m.cache_limit_bytes/2**20)+" MiB cache limit");
+      }
     }catch(error){box.textContent=error.message}
     finally{send.disabled=false}
   };

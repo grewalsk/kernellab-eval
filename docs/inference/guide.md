@@ -113,6 +113,24 @@ The fastest eligible verification plan by total elapsed time is rebuilt and chec
 
 GPU kernel selection is bounded by the supported operator families. Read the [implementation notes](architecture.md) for the details and measurement boundaries.
 
+### Reading memory measurements
+
+On Metal, `peak_bytes` measures the peak in active MLX allocations. The server also reports `active_bytes`, `cache_bytes` and `cache_limit_bytes` for the generation path. Cached bytes count unused buffers held for reuse. KernelLab limits this cache to 96 MiB, or less if the host has a stricter setting. The measured active peak and cache limit are separate. Neither bounds the entire process. For example, the first load may temporarily hold higher-precision weights during quantization.
+
+To check a trace with varied input lengths, use the [memory replay](../../scripts/allocator_replay.py) in a checkout. It compares all calls to a live reference and checks retained memory on each return. The second pass reverses the arrival order. No timing claim is made from this check. Apply `kernellab check` separately to enforce the intended quality floor.
+
+```sh
+python -m scripts.allocator_replay --state .kernellab \
+  --workload local/held-out.jsonl --passes 2 --output memory.json
+```
+
+To measure the whole process on macOS, the [footprint monitor](../../scripts/sample_footprint.py) runs that same check in a child process. It samples `ri_phys_footprint` through `proc_pid_rusage` about every 18 ms, records the maximum across polls and retains a time series at roughly quarter-second intervals. The optional stop threshold is in MiB. Peaks between samples can be missed. The monitor can stop a replay after an overrun and cannot prevent an allocation.
+
+```sh
+python -m scripts.sample_footprint --workload local/held-out.jsonl --passes 2 \
+  --limit-mib 2400 --output memory-monitored.json --samples footprint.json
+```
+
 ## Generation
 
 ```sh
@@ -183,13 +201,36 @@ The scheduler follows these rules.
 - It returns each caller only its own answer
 - It retries requests separately if a joined inference fails.
 
+When you specify a window, `kernellab-start` reports if the loaded plan has batch size one or reuses prefixes. Both settings keep HTTP requests separate. A multi-prompt call and separate clients can perform very differently. Use the [closed-loop replay](clients.md) to check a deployment.
+
 Queued `/generate` calls include `metrics.requests`, `queued_ns` and `elapsed_ns`. Generation time is shared by the batch. Do not add it across clients as if each used a separate GPU.
 
 ### Automatic routing on Apple silicon
 
 For a mix of single requests and bursts, keep two validated plans for the same model. The server loads the model once. After grouping compatible arrivals, it runs full groups on the burst plan and smaller groups on the single-request plan. Larger arrays use the burst plan in chunks. A partial group on the single-request plan runs in caller order. The threshold is fixed at the burst plan’s batch size.
 
-After running the [two Apple searches](benchmarks.md#reproduce), check that one selected plan has batch size one and the other a larger size.
+**Start from a workload directory.** Put individual calls in `single.jsonl` and one consistent group size in `burst.jsonl`. Each file needs its own tuning and verification calls. Add an audit split for a final check. Keep the same prompt in the same split if it occurs in both files. Use a separate state directory for the pair.
+
+```sh
+mkdir -p local/traffic
+cp -n examples/inference/single.jsonl local/traffic/single.jsonl
+cp -n examples/inference/questions.jsonl local/traffic/burst.jsonl
+kernellab-start --model assets/Qwen2.5-0.5B-Instruct --gpu metal --precision q4 \
+  --workload local/traffic --state local/plans --verify-all --max-peak-mib 1024 \
+  --batch-window-ms 5 --shadow
+```
+
+The example uses six single calls and four arrays of four questions. These are small functional tests. Use your own traffic for measurements. The launcher validates both files before starting either search. It passes the same tuning limits to two processes in sequence. With an explicit `--min-quality`, label every prompt in both files. The example uses the default rule that all provided checks must pass.
+
+The two state directories are `local/plans/single` and `local/plans/burst`. Each has its own activation and rollback history. Serving starts only if both searches and the shared startup checks pass. One search can succeed while the other fails. In that case inspect each deployment separately with `kernellab status --state PATH`. No paired endpoint opens. If a width keeps the reference or chooses an incompatible configuration, the valid plan can still serve by itself.
+
+Reopen the pair and choose server options without repeating the model paths. Changes to either input file will trigger the corresponding search. A change to the shared model or GPU can require both searches.
+
+```sh
+kernellab-start --state local/plans --batch-window-ms 5
+```
+
+**Use existing deployments.** For different tuning policies on each route, run the [two Apple searches](benchmarks.md#reproduce) separately. Check that one selected plan has batch size one and the other has a larger size.
 
 ```sh
 kernellab status --state .kernellab
@@ -224,7 +265,22 @@ Rollback verifies the previous release, the current input fingerprint and a cana
 
 The state store contains absolute input paths, model and workload digests, generated kernel files, timing records, software versions and check outcomes. It does not copy weights or record prompt or completion text. Keep it private. An exported report omits paths and prompts but includes the model folder name, shape statistics and device details.
 
+### Moving a deployment to a new machine
+
+Bring a trusted copy of a **single** deployment directory and the model and workload files. If saved paths no longer exist, point to the new local copies. Install the target backend first.
+
+```sh
+kernellab-start --retarget --state local/copied-release --gpu auto \
+  --model assets/Qwen2.5-0.5B-Instruct --workload examples/inference/checked.jsonl
+```
+
+This command inherits precision, search settings and validation thresholds from the active release. `--gpu` defaults to `auto`. If a path is omitted it uses the recorded path. On Apple silicon it reports and skips the CUDA-only `torch.compile` candidate. A Metal Q4 release needs a separate search with supported precision on NVIDIA. To change any other policy, use the ordinary search command.
+
+KernelLab recomputes the fingerprints and selects a new plan when the hardware, software, files or settings changed. A repeat invocation reuses an unchanged release. Retargeting runs a new reference on the destination. Compare quality separately on each backend because the same checkpoint can produce different answers on different devices.
+
 ## Independent checks
+
+The replay compares a fixed deployment against a named control. If every request has a label and at least one answer passes, the summary and HTML report include **time per passing answer**. The numerator is the total warm time for all calls, including wrong answers. The denominator counts passing prompts across all timed repetitions. A four-prompt call contributes one elapsed time and up to four passes. This measures how much warm execution time it took to obtain a passing answer on average. It excludes startup, tuning and idle capacity. Accuracy counts distinct prompts once. Choose labels that reflect the task.
 
 ```sh
 python examples/inference/public_workload.py --batch 4 --out local/public
@@ -239,6 +295,40 @@ python -m scripts.replay_report --output comparison.html held-out.json direct.js
 Use `--batch 1` for a single-request deployment. `check` never retunes or promotes. It rejects overlap with the active selection or final audit prompts. It compares against `serial`, `batch`, `no-kernels`, `no-packing` or `compile`, where supported by the release. A fresh check has its own optional `--min-quality`. Explicit `--scores` strengthens an earlier token-only release. A successful comparison can still be slower. Inspect `relative_time` and p95.
 
 Exit code `0` means the check passed, `2` indicates a failed comparison, and `1` indicates a runtime or input failure. An invalid CLI option can also return `2` from the command-line parser. Compare timings only when the JSON records the required equivalence. The [benchmark protocol](benchmarks.md) explains the included runs, including where a control changed answers.
+
+### Measure passing answers under a deadline
+
+Use an independent, **fully labeled** trace. Time each complete call, including text assembly and device synchronization. The example assumes an existing deployment and a new workload at `local/labeled.jsonl`.
+
+```sh
+trace=local/labeled.jsonl
+python -m scripts.verify_generation --workload "$trace" --output local/direct.json
+kernellab check --workload "$trace" --against serial --min-quality 0.75 \
+  --rounds 2 --seed 73 --output local/serial-73.json
+python -m scripts.deadline --workload "$trace" --independent local/direct.json \
+  --deadline-ms 500 local/serial-73.json
+python -m scripts.replay_report --workload "$trace" --output local/answers.html \
+  local/serial-73.json local/direct.json
+```
+
+The [calculator](../../scripts/deadline.py) charges all elapsed time. It counts a prompt only if its answer passes and the **whole group** finishes by the deadline, inclusive. For example, a four-request call finishing in 480 ms with one incorrect reply contributes 480 ms and three passing answers at a 500 ms deadline. A 510 ms call contributes 510 ms and zero passes. If nothing qualifies, the JSON reports `null` for the time per pass.
+
+Use the HTML input to try other limits. For more repetitions, add matching serial records from processes with distinct seeds. The calculator verifies the input digest, labels, timing pairs, score coverage and independent generation totals. The report includes timing and pass counts without the input or output text.
+
+This measures warm calls on the host. Queueing, network time, GPU sharing, startup and tuning are outside the measurements. The example deadline is illustrative and does not affect plan selection. Set `--max-p95-ms` during optimization for an actual p95 requirement.
+
+### Check accuracy by label
+
+An overall threshold can hide mistakes concentrated in one class. For classification tasks, provide an `exact` check on every prompt in the replay. The optional `--by-label` switch prints each expected class and its correct count. It also works with `scripts.replay_report --workload`. Leave it off if expected answers are sensitive.
+
+```sh
+python -m scripts.deadline --workload "$trace" --independent local/direct.json \
+  --deadline-ms 500 --by-label --min-per-label 0.75 local/serial-73.json
+```
+
+`--min-per-label` runs an additional check after timing. It exits with status 2 if accuracy on any expected label falls below the requested floor. It uses distinct prompts, including late answers. This check does not change the active release or the overall `--min-quality` selection rule. Omit `--by-label` to receive the minimum measured accuracy and the pass decision without revealing class names. The [Yelp review workload](reviews.md) demonstrates an overall pass with one weak class.
+
+The [client replay](clients.md) measures a separate quantity. It times single requests over HTTP, including queueing and reading the response, while varying how many clients are active.
 
 ### Compare two deployments
 

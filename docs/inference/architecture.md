@@ -36,6 +36,14 @@ The time ratio divides summed candidate wall time by summed control wall time. p
 
 The packed layouts consume additional memory. A memory cap may rule out the fastest unbounded plan. Prefix reuse, batching and generated kernels must actually execute in a measured comparison or their plans fail the corresponding checks.
 
+### Reusable memory on Metal
+
+MLX can keep unused buffers for future allocations. A variety of passage lengths can leave substantial [cached memory](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.get_cache_memory.html) after active tensors have been freed. A low peak reading for a call can coexist with a much larger process footprint.
+
+The [allocator guard](../../kernellab/metal/allocator.py) caps this pool at 96 MiB while loading, building, profiling, probing, running and auditing Metal plans. It preserves a stricter host limit and restores the prior setting after the operation, including on exceptions. MLX reclaims excess cache [on its next allocation](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.set_cache_limit.html). KernelLab checks again on return and clears any excess so it does not sit idle. This cache holds free allocation buffers. It is separate from the keys and values used to generate tokens.
+
+The policy is serialized within the process because the MLX setting is process-wide. Run KernelLab in its own serving process when other applications on the host use MLX. The setting cannot limit live arrays, model size, native libraries, compiler allocations or the footprint of another process. See the [long-passage replay](benchmarks.md#answers-from-supplied-passages).
+
 ## NVIDIA
 
 The CUDA backend loads a local Transformers causal language model with PyTorch scaled dot-product attention. Prompt prefill uses the ordinary model. The [decoder](../../kernellab/cuda/decode.py) captures reusable CUDA graphs, updates preallocated keys and values and retains up to two batch/capacity shapes per runner. Buffers are cleared after a request. A shape that has been evicted needs a new capture.

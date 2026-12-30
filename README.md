@@ -8,7 +8,7 @@
 
 </div>
 
-Give KernelLab a model directory, a GPU and a sample of your requests. It profiles generation, builds and tests GPU kernels, then serves the fastest configuration that passes your checks. It retunes when the model, hardware or workload changes.
+Give KernelLab a model directory, a GPU and a sample of your requests. It profiles generation, builds and tests GPU kernels, then serves the fastest configuration it validates. It retunes when the model, hardware or workload changes.
 
 <picture>
   <source media="(max-width: 640px)" srcset="figures/inference-mobile.png"/>
@@ -50,6 +50,8 @@ kernellab-start --model assets/Qwen2.5-0.5B-Instruct \
 
 Keep the terminal open while you generate. Stop with Ctrl-C and run `kernellab-start` to reopen the saved deployment. Add `--batch-window-ms 5` to group compatible arrivals or `--shadow` to compare live answers with the reference.
 
+On Apple silicon, pass a [workload folder](docs/inference/guide.md#automatic-routing-on-apple-silicon) containing `single.jsonl` and `burst.jsonl` to tune two plans and serve them together.
+
 For a headless workflow, use `kernellab optimize` with the same tuning options. Then run any of these commands.
 
 ```sh
@@ -87,24 +89,25 @@ This is a format example. Use [representative requests](docs/inference/guide.md#
 
 <!-- measured:start -->
 
-The same Qwen2.5-0.5B checkpoint ran with Q4 weights on the M1 Pro and FP16 weights on the T4. Each row compares warm calls at one precision on one device. The 12 calls per device were held out from tuning.
+These are warm generation times for Qwen2.5-0.5B-Instruct. Each row uses 12 distinct calls held out from tuning and 72 timed pairs. The Mac uses Q4 and the T4 uses FP16. Workloads differ across rows.
 
-| Device and call | Serial mean | Selected mean | Time saved | Saved by generated kernels¹ |
+| Device and call | Serial mean | Selected mean | Time saved | Kernel contribution¹ |
 |---|---:|---:|---:|---:|
-| [M1 Pro](results/inference/metal/) · 4 prompts | 2,165.4 ms | 1,087.8 ms | 49.8% | 19.9% |
+| [M1 Pro](results/inference/metal-cache-single/) · 1 prompt | 232.1 ms | 213.8 ms | 7.8% | 6.4% |
+| [M1 Pro](results/inference/metal-cache/) · 4 prompts | 939.0 ms | 541.4 ms | 42.3% | 19.2% |
 | [T4](results/inference/cuda/) · 1 prompt | 1,214.1 ms | 341.5 ms | 71.9% | 13.0% |
 
-¹ This column compares the selected plan against the same engine with generated kernels disabled. The two savings columns have different baselines.
+¹ A separate paired run measures time saved against the same engine with generated kernels disabled. The two percentages have different baselines.
 
-All 2,304 generated IDs on the Mac and 551 on the T4 matched independent framework loads. The Mac’s p95 time to the first token rose from **111.1 ms to 276.6 ms**. The T4 comparison against Inductor failed the strict score check.
+Independent framework loads matched all 3,431 generated token IDs across these traces. First-token p95 on the Mac fell from 42.7 to 37.8 ms for single prompts and rose from 42.7 to 128.9 ms for groups of four.
 
-The separate `torch.compile(backend='cudagraphs')` control passed. The selected T4 plan used 63.5% less time than that backend. On both devices, the reference and optimized versions missed the 75% accuracy floor on a four-class support task, so those requests are excluded from the speed comparisons.
+On a [mixed HTTP replay](docs/inference/benchmarks.md#mixed-http-requests-on-the-m1-pro) of 96 questions, automatic routing averaged **286.5 ms** per call. Keeping the single-request plan fixed took 347.4 ms and keeping the batch plan fixed took 361.0 ms. Both layouts stayed loaded.
+
+The T4 plan used 63.5% less time than `torch.compile(backend="cudagraphs")`. Inductor changed vocabulary scores, so its comparison was excluded. Neither device reached the 75% accuracy floor on a separate [support routing task](docs/inference/benchmarks.md#support-routing).
+
+On [128 labeled reviews](docs/inference/reviews.md), both plans classified 103 correctly. For groups of four, time per correct label fell from 78.3 to 61.0 ms. The model scored 63/64 on negative reviews and 40/64 on positive reviews. [Separate HTTP clients](docs/inference/clients.md) ran slower on that plan. Another plan could batch their requests and cut total time by 16.3% at eight clients. Both lost to serial with one client.
 
 <!-- measured:end -->
-
-On a different [single-request Mac workload](docs/inference/benchmarks.md#single-requests-on-the-m1-pro), the selected configuration used 8.8% less time. First-token p95 fell from 50.5 to 34.5 ms.
-
-On Apple silicon the [local server](docs/inference/guide.md#automatic-routing-on-apple-silicon) can choose a plan based on request size. On a [mixed HTTP replay](docs/inference/benchmarks.md#mixed-http-requests-on-the-m1-pro) with 96 new questions, automatic routing used **17.0% less time** than the fixed single-request plan and **20.0% less time** than the fixed batch-four plan. Both plans stayed loaded.
 
 See [method, controls and failures](docs/inference/benchmarks.md) for the time spent tuning, first-token latency, quality checks and reproduction commands.
 
