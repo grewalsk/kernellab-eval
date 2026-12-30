@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KernelLab · Inference report</title>
+<style>
+:root{color-scheme:light;--ink:#1d312c;--dim:#586a64;--lines:#d8dfd8;--paper:#f6f7f2;--pine:#08694f;--dark:#0a4538;--ice:#e1f2e9;--gold:#aa6623;--mono:"SF Mono",SFMono-Regular,Consolas,"Liberation Mono",monospace;--shadow:0 3px 9px #152d1a04}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+a{color:var(--dark);text-decoration-color:#7eaca0;text-underline-offset:4px}
+a:hover{color:var(--pine)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e69b49;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,.feature{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.09;letter-spacing:-.035em}
+h1{font-size:clamp(34px,4.1vw,53px);margin:11px 0 13px;overflow-wrap:anywhere}
+h2{font-size:31px}
+h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+p,small,.muted{color:var(--dim)}
+small{font-size:13px}
+code,.mono,.micro,th,.tag,.num,.mono-btn{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{font-size:.92em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--lines)}
+header .wrap,nav,.line,.brand,.right{display:flex;align-items:center;gap:18px}
+header .wrap,.line{justify-content:space-between;flex-wrap:wrap}
+header .wrap{min-height:72px;padding-block:15px}
+.brand{gap:9px;font-size:21px;font-weight:650;letter-spacing:-.05em;text-decoration:none;color:var(--ink)}
+.brand svg{width:33px}
+nav{gap:22px}
+nav a{font-size:14px;text-decoration:none;color:var(--dim)}
+nav a:hover{text-decoration:underline}
+.right{gap:9px;flex-wrap:wrap}
+.tag{display:inline-flex;gap:6px;align-items:center;color:var(--dark);background:var(--ice);border-radius:4px;padding:5px 9px;font-size:11px;white-space:nowrap;font-weight:500}
+.dot::before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor}
+.grey{background:#edf0ee;color:#495e56}
+.warn{color:#8d5119;background:#fff1dc}
+.micro,th,.mono-btn{font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:500;line-height:1.45}
+.micro{color:var(--dim)}
+#top{padding:40px 0 27px}
+#top .micro{color:var(--pine)}
+#top .line{align-items:flex-end}
+.sub{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+.sub span+span{padding-left:15px;border-left:1px solid #c5d1c9}
+section{margin:0 0 34px}
+.panel{padding:25px 27px;background:white;border-radius:14px;border:1px solid var(--lines);min-width:0;box-shadow:var(--shadow)}
+.wide,.split{display:grid;gap:17px}
+.wide{grid-template-columns:minmax(0,1.72fr) minmax(335px,1fr)}
+.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature{font-size:clamp(36px,4vw,49px);color:var(--dark)}
+#timing .line{gap:10px;align-items:baseline}
+#timing h2{margin:9px 0 6px}
+#timing .micro{color:var(--pine)}
+#subtiming,.hint{font-size:13px}
+#bars{margin:25px 0 17px;display:grid;gap:12px}
+.track{height:11px;background:#f0f3ef;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--pine);border-radius:3px}
+.bar .line{font-weight:500;margin-bottom:4px;font-size:14px}
+.num{font-size:13px;letter-spacing:-.025em}
+#through{border-top:1px solid var(--lines);padding-top:14px}
+.metric strong{display:block;font-size:21px;font-weight:550;letter-spacing:-.035em;line-height:1.3}
+.metric small{font-size:12px}
+#evidence{background:#123f35;border-color:#123f35;color:white;display:flex;flex-direction:column;justify-content:space-between}
+#evidence .micro,#evidence small,#evidence p{color:#c0dcd1}
+#evidence h2{margin:12px 0 20px;line-height:1.14}
+#evidence .line{padding:8px 0;border-top:1px solid #ffffff26;gap:4px 9px;font-size:14px}
+#evidence .num{color:#f3fdf6}
+#evidence p{margin-top:14px}
+#planline{padding:15px 3px 0;font-size:13px;gap:7px 18px}
+#planline code{color:var(--dark);font-size:12px}
+.head{margin:0 0 18px}
+.head h2{margin-bottom:5px}
+.head p{max-width:78ch;font-size:14px}
+.deck{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:19px 0 11px}
+.detail{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:baseline;font-size:14px;margin-top:14px}
+.detail span:nth-child(odd){color:var(--dim)}
+.detail span:nth-child(even){text-align:right;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px}
+.border{padding-top:15px;margin-top:17px;border-top:1px solid var(--lines)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:8px;background:#e6ebe5;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--dark);background:white;border:1px solid var(--lines);padding:9px 15px;border-radius:7px;font-size:14px}
+button:hover{border-color:#6c9085}
+button:disabled{opacity:.65;cursor:wait}
+button[aria-pressed]{background:transparent;border:none;padding:8px 13px;line-height:1.25;font-size:13px}
+button[aria-pressed=true]{background:white;box-shadow:0 1px 2px #0001}
+button.primary{background:var(--pine);border:1px solid var(--pine);color:white}
+button.primary:hover{background:var(--dark)}
+.table{overflow:auto;border-radius:12px;border:1px solid var(--lines);background:white}
+table{width:100%;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e4e9e3;padding:14px 17px;text-align:right}
+td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}
+th{background:#eef1eb;color:var(--dim);font-size:10.5px;white-space:nowrap}
+td{white-space:nowrap}
+td code{font-size:12px}
+tr:last-child td{border-bottom:none}
+.selected{background:#f0faf5}
+tr:hover{background:#f7f9f6}
+details.panel{padding-block:16px;margin-top:10px}
+summary{cursor:pointer;font-weight:500}
+summary>span{margin-left:6px}
+summary small{float:right}
+details[open] summary{margin-bottom:17px}
+.note{margin-top:12px;font-size:13px}
+footer{padding:20px 0 36px;border-top:1px solid var(--lines);font-size:13px;color:var(--dim)}
+footer code{display:block;margin-top:9px}
+label{display:block;font-size:14px;font-weight:500}
+textarea,input{display:block;margin-top:7px;background:#fbfcf9;border:1px solid #bdcfc5;color:var(--ink);font:inherit;padding:12px;border-radius:6px}
+textarea{width:100%;resize:vertical;font-weight:400;min-height:95px}
+input{width:100px;margin:0;font-family:var(--mono);font-size:14px;padding:9px}
+form .line{margin-top:13px}
+#answers{margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+#answers article{padding:14px 0;border-top:1px solid var(--lines)}
+#answers small{display:block;margin-bottom:5px}
+#warning{margin-bottom:20px;padding:12px 16px;border-radius:8px}
+@media (max-width:950px){
+.wide{grid-template-columns:minmax(0,1.45fr) minmax(275px,1fr)}
+.panel{padding:21px}
+nav{gap:15px}
+#through{gap:9px}
+.metric strong{font-size:20px}
+}
+@media (max-width:760px){
+.wide,.split{grid-template-columns:1fr;gap:12px}
+header .wrap{gap:14px}
+nav{order:3;width:100%;overflow:auto;gap:19px;white-space:nowrap}
+nav a{font-size:13px}
+#top{padding:26px 0 22px}
+.sub{gap:5px 10px;font-size:13px}
+.sub span+span{padding-left:0;border:none}
+h1{font-size:clamp(28px,7.5vw,39px)}
+h2{font-size:27px}
+.head{margin-bottom:14px}
+section{margin-bottom:25px}
+.panel{padding:18px}
+.bar .line,.detail{font-size:13px}
+.metric strong{font-size:18px}
+.metric small{font-size:11px}
+#bars{margin:17px 0 15px}
+#top .line,.head{gap:12px}
+#top button{padding:7px 12px;font-size:12px}
+#evidence h2{margin:10px 0 16px}
+#evidence .line{font-size:13px}
+summary small{display:block;margin:5px 0 0 20px;float:none}
+td,th{padding:12px}
+.table{background:linear-gradient(to left,#00000008,transparent 14px),white}
+.detail span:nth-child(even){font-size:12px}
+}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#top" aria-label="KernelLab home">
+<svg viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#0a5a46"/><path d="M9.5 10v18m17-18-13 9 13 9M17.5 10l-8 5m8 13-8-5" stroke="#e6faf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="26.5" cy="19" r="2.6" fill="#d1ed98"/></svg>
+KernelLab</a>
+<nav aria-label="Sections"><a href="#profile">Profile</a><a href="#search">Configurations</a><a href="#kernels">GPU kernels</a><a hidden id="try-link" href="#try">Generate</a></nav>
+<span class="tag dot" id="badge">Offline report</span></div></header>
+<main class="wrap">
+<div id="top"><div class="line">
+<div><div class="micro" id="stamp">Inference report</div><h1 id="model"></h1><div class="sub" id="sub"></div></div>
+<button type="button" id="download">Save evidence ↓</button></div></div>
+<noscript>This local report needs JavaScript to display the embedded replay data.</noscript>
+<div id="warning" class="warn" role="status" hidden></div>
+<section aria-label="Release overview">
+<div class="wide">
+<div class="panel" id="timing"><div class="micro">Verification calls · wall time</div>
+<h2 id="headline" class="feature"></h2><p id="subtiming"></p>
+<div id="bars"></div><div class="line" id="through"></div></div>
+<div class="panel" id="evidence"><div><div class="micro">Rebuilt configuration</div>
+<h2 id="matches"></h2></div><div id="matches-list"></div><p id="quality" class="hint"></p></div>
+</div>
+<div class="line" id="planline"><code id="plan"></code><span class="muted" id="setup"></span></div>
+</section>
+<section id="audit" class="panel" hidden>
+<div class="line"><h3>Final audit</h3><span class="tag">Passed</span></div>
+<p id="audit-results" class="border"></p>
+</section>
+<section id="try" hidden>
+<div class="head"><h2>Run a request</h2><p id="route"></p></div>
+<div class="panel">
+<form id="run"><label>Prompt <small>· separate simultaneous prompts with a blank line</small><textarea id="prompt" required maxlength="1000000" rows="3" spellcheck="false" placeholder="Explain how a prism separates white light into colors."></textarea></label>
+<div class="line"><div class="right"><label for="limit">Token limit</label><input id="limit" type="number" min="1" max="4096" required value="48"></div>
+<button class="primary" id="send">Generate →</button></div></form>
+<div id="answers" aria-live="polite" hidden></div></div></section>
+<section id="profile">
+<div class="head"><h2>Where time went</h2><p>Stage timings use separate, synchronized runs of the reference model. The comparison above times full calls.</p></div>
+<div class="split"><div class="panel">
+<div class="line"><h3>Reference generation</h3><span class="tag grey" id="samples"></span></div>
+<div class="deck" id="deck"></div><div id="stages" class="detail"></div><p class="hint border" id="stage-note"></p>
+</div>
+<div class="panel"><h3>Selected configuration</h3><div class="detail" id="path"></div>
+<p class="hint border" id="budget-note"></p></div></div>
+</section>
+<section id="search">
+<div class="line head"><div><h2>Configurations</h2><p id="search-note"></p></div>
+<div class="tabs" role="group" aria-label="Search phase"><button aria-pressed="true" id="verify">Verification</button>
+<button aria-pressed="false" id="screen">Screening</button></div></div>
+<div class="table" tabindex="0" role="region" aria-label="Configuration measurements">
+<table><thead><tr><th>Plan</th><th>Time vs serial</th><th>p95 / call</th><th>Peak</th><th>Outcome</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p class="note" id="limits"></p>
+</section>
+<section id="kernels"><div class="head"><h2>GPU kernels</h2><p id="probe-note"></p></div><div id="operators"></div>
+<p class="note">Times are medians from isolated operator tests. A fast operator may still change the model’s scores or slow down a full request.</p></section>
+<footer><div class="line"><span id="meta"></span><a href="#top">Back to top ↑</a></div><code id="fp"></code></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const D=JSON.parse(by("data").textContent);
+const add=(parent,tag,text,cls)=>{
+  const node=document.createElement(tag);
+  if(text!=null)node.textContent=String(text);
+  if(cls)node.className=cls;
+  if(parent)parent.append(node);
+  return node;
+};
+const put=(id,text)=>{by(id).textContent=text};
+const fmt=(v,d=0)=>Number(v).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const seconds=ns=>fmt(ns/1e9,1)+" s";
+const ms=t=>t==null?"—":fmt(t,1)+" ms";
+const us=ns=>ns==null?"—":fmt(ns/1e3,1)+" µs";
+const median=a=>{
+  if(!a?.length)return null;
+  const v=[...a].sort((x,y)=>x-y),k=Math.floor(v.length/2);
+  return v.length%2?v[k]:(v[k-1]+v[k])/2;
+};
+const sum=(xs,k)=>xs.reduce((a,v)=>a+(v[k]||0),0);
+function detail(id,label,value){
+  const parent=by(id);
+  add(parent,"span",label);
+  add(parent,"span",value);
+}
+const p=D.plan,m=D.metrics,c=D.control,e=D.evidence;
+const ref=D.device.backend==="cuda"?"Transformers":"MLX-LM";
+const active=c?"KernelLab":"Reference retained";
+const pct=100*(1-m.total_ns/(c||m).total_ns);
+const nf=v=>fmt(v,1);
+const model=D.profile.model;
+document.title="KernelLab · "+D.model;
+put("model",D.model);
+put("stamp","Inference report   /   "+D.id.slice(0,10));
+for(const value of [D.device.name,model.backend==="cuda"?"CUDA":"Metal",String(model.precision).toUpperCase(),fmt(model.layers)+" layers","Greedy decoding"])add(by("sub"),"span",value);
+put("headline",c?(pct>=0?nf(pct)+"% less time":nf(-pct)+"% more time"):"Reference retained");
+put("subtiming",fmt(m.calls)+" warm calls · "+fmt(m.prompts)+" prompts including repeats · "+fmt(m.emitted_tokens)+" tokens");
+function bar(label,item,max,muted){
+  const b=add(by("bars"),"div",null,"bar");
+  const row=add(b,"div",null,"line");
+  add(row,"span",label);
+  add(row,"span",ms(item.total_ns/item.calls/1e6),"num");
+  const fill=add(add(b,"div",null,"track"),"div",null,"fill");
+  fill.style.width=100*item.total_ns/item.calls/max+"%";
+  if(muted)fill.style.background="#8ca39a";
+}
+const max=Math.max((c||m).total_ns/(c||m).calls,m.total_ns/m.calls);
+if(c)bar(ref+" · serial",c,max,true);
+bar(active+" · mean per call",m,max,false);
+for(const [label,value] of [["p95 per call",ms(m.p95_ms)],["tokens / second",nf(m.tokens_per_second)],["peak allocated",fmt(m.peak_mib)+" MiB"]]){
+  const cell=add(by("through"),"div",null,"metric");
+  add(cell,"strong",value);
+  add(cell,"small",label);
+}
+put("matches",fmt(e.tokens)+" matching tokens");
+const coverage=[
+  ["Prompts replayed",fmt(e.prompts)],
+  ["Vocabulary scores",e.score_replays.length?fmt(sum(e.score_replays,"values")):"Skipped"],
+  ["Task checks",e.checks_run?fmt(e.checks_passed)+" / "+fmt(e.checks_run):"Unlabeled"]
+];
+for(const [label,value] of coverage){
+  const row=add(by("matches-list"),"div",null,"line");
+  add(row,"span",label);add(row,"span",value,"num");
+}
+put("quality","Checks cover the tuning and verification calls. "+(e.checks_run?"Answer checks use the supplied rules.":"Matching outputs alone cannot establish task accuracy."));
+put("plan",D.name);
+put("setup",seconds(D.tune_ns)+" to tune, including "+seconds(D.load_ns)+" to load");
+if (D.audit&&D.audit_check) {
+  by("audit").hidden=false;
+  const a=D.audit_check;
+  const scores=a.score_replays.length?fmt(sum(a.score_replays,"values"))+" score values matched":"Scores were skipped";
+  const checks=a.checks_run?" · "+fmt(a.checks_passed)+" / "+fmt(a.checks_run)+" task checks passed":" · no task labels";
+  put("audit-results","The fixed plan ran on "+fmt(a.prompts)+" additional prompts after selection. "+fmt(a.tokens)+" tokens and "+scores+checks+". "+fmt(D.audit.relative_time,3)+"× serial time · p95 "+ms(D.audit.candidate.p95_ms)+".");
+}
+const samples=D.profile.samples;
+put("samples",samples.length+" sample"+(samples.length===1?"":"s"));
+const stageList=[
+  ["tokenize_ns","Tokenization","#9caaac"],
+  ["prefill_ns","Prompt processing","#c48b4b"],
+  ["decode_ns","Decoding","#0f7158"],
+  ["detokenize_ns","Text assembly","#7283a3"]
+];
+const elapsed=stageList.reduce((t,[key])=>t+sum(samples,key),0);
+for(const [key,label,color] of stageList){
+  const n=sum(samples,key),share=n/Math.max(1,elapsed)*100;
+  const slice=add(by("deck"),"div");
+  slice.style.cssText="background:"+color+";width:"+share+"%";
+  slice.title=label+" · "+nf(share)+"%";
+  const node=add(by("stages"),"span");
+  add(node,"span",null,"key").style.background=color;
+  node.append(label);
+  add(by("stages"),"span",ms(n/1e6/samples.length)+" · "+(share<.1&&share>0?"<0.1":nf(share))+"%");
+}
+const lens=D.profile.prompt_tokens;
+put("stage-note","Mean time per sample. Tuning prompts span "+Math.min(...lens)+"–"+Math.max(...lens)+" tokens. The diagnostic samples use single prompts.");
+const engine=p.engine==="compiled"?"MLX compile":p.engine==="graph"?"CUDA graph":p.engine==="stock"?ref:p.engine;
+detail("path","Decode engine",engine);
+detail("path","Maximum internal batch",fmt(p.batch));
+detail("path","Attention",p.attention);
+detail("path","KV allocation",["compiled","graph"].includes(p.engine)?p.page+" token blocks":"Native");
+if(p.pack&&p.pack!=="none")detail("path","Weight packing",p.pack==="qkv"?"QKV":"QKV and MLP");
+detail("path","Generated kernels",p.kernels.length);
+detail("path","First token p95",ms(m.first_token_p95_ms));
+if(c?.first_token_p95_ms)detail("path","Serial first token p95",ms(c.first_token_p95_ms));
+if(m.reused_tokens)detail("path","Prompt tokens reused",fmt(m.reused_tokens));
+put("budget-note","First token measures the first result in a call when available. Peak allocation can include both runners during a paired replay.");
+const reasons={
+  output_mismatch:"Answer changed",control_mismatch:"Reference differed",score_mismatch:"Scores changed",
+  no_batch:"No batched work",no_cache_hits:"No prefix reused",no_graph_replay:"No graph replay",
+  no_compiled_steps:"No compiled steps",no_kernel_dispatch:"No kernel used",
+  peak_memory:"Memory limit",p95_budget:"p95 limit",p95_regression:"Tail latency",
+  gain_below_floor:"Insufficient gain",confirmation_failed:"Rebuild failed",execution_error:"Run failed",
+  first_token_budget:"First token limit",first_token_unavailable:"First token unavailable",
+  compilation_or_execution_error:"Kernel error"
+};
+const explain=k=>reasons[k]||String(k).replaceAll("_"," ");
+function displayPhase(verify){
+  by("screen").setAttribute("aria-pressed",String(!verify));
+  by("verify").setAttribute("aria-pressed",String(verify));
+  const trials=by("trials");
+  trials.replaceChildren();
+  const items=verify?D.verification:D.screen;
+  const n=verify?D.verify.prompts:D.tune.prompts;
+  put("search-note",fmt(items.length)+" plans · "+fmt(n)+" distinct "+(verify?"verification":"tuning")+" prompts");
+  if(!items.length)add(add(trials,"tr"),"td","No plans advanced to this stage.").colSpan=5;
+  for(const item of items){
+    const row=add(trials,"tr");
+    const winner=verify&&item.name===D.name;
+    if(winner)row.className="selected";
+    add(add(row,"td"),"code",item.name);
+    add(row,"td",item.relative_time==null?"—":fmt(item.relative_time,3)+"×");
+    add(row,"td",ms(item.candidate?.p95_ms));
+    add(row,"td",item.candidate?fmt(item.candidate.peak_mib)+" MiB":"—");
+    const problem=item.rejected?.length;
+    const label=problem?item.rejected.map(explain).join(", "):winner?"Selected":verify?"Timing passed":"Matched sample";
+    const mark=add(add(row,"td"),"span",label,"tag "+(problem?"warn":winner?"":"grey"));
+    if(item.failure)mark.title="Input line "+item.failure.case+" · "+item.failure.fields.join(", ");
+  }
+}
+for(const mode of ["screen","verify"])by(mode).onclick=()=>displayPhase(mode==="verify");
+displayPhase(D.verification.length>0);
+const policy=D.policy;
+const constraints=["Minimum time reduction "+nf(policy.min_gain*100)+"%","p95 at most "+fmt(policy.max_p95_ratio,2)+"× serial"];
+if(policy.max_p95_ms)constraints.push("p95 ≤ "+ms(policy.max_p95_ms));
+if(policy.max_peak_mib)constraints.push("peak ≤ "+fmt(policy.max_peak_mib)+" MiB");
+if(policy.max_first_token_ms)constraints.push("first token p95 ≤ "+ms(policy.max_first_token_ms));
+put("limits",constraints.join(" · ")+". Only the selected plan needs to pass the full rebuild before activation.");
+const all=D.probes.flatMap(g=>g.variants);
+put("probe-note",fmt(all.filter(x=>!x.rejected).length)+" of "+fmt(all.length)+" variants passed operator tests. "+(D.probe_errors?.length?D.probe_errors.length+" probe groups encountered an error. ":"")+"Open an operator to inspect the timings and the selected source.");
+const names={qkv:"Query, key and value",up:"Gate and up projections",down:"Down projection",head:"Vocabulary projection",choose:"Token selection",out:"Attention output",rotary:"Rotary embedding and KV write",swiglu:"Gated activation",rms:"RMS normalization",rms_scale:"RMS scaling"};
+for(const g of D.probes){
+  const node=add(by("operators"),"details",null,"panel");
+  const header=add(node,"summary");
+  add(header,"span",(names[g.op]||g.op)+(g.vectors>1?" · "+g.vectors+" rows":""));
+  const inUse=g.variants.some(v=>p.kernels.some(k=>k.source_hash===v.kernel?.source_hash));
+  add(header,"small",(inUse?"In use · ":"")+(g.shape||[]).join(" × ")+" · "+g.variants.length+" variants");
+  const area=add(node,"div",null,"table");area.tabIndex=0;
+  const table=add(area,"table"),head=add(add(table,"thead"),"tr");
+  for(const key of ["Variant","Median","Values tested","Source SHA-256","Status"])add(head,"th",key);
+  const body=add(table,"tbody");
+  const base=add(body,"tr");
+  for(const cell of ["Native",us(median(g.native_ns)),"—","—","Operator control"])add(base,"td",cell);
+  for(const v of g.variants){
+    const k=v.kernel||{},r=add(body,"tr");
+    const selected=p.kernels.some(item=>item.source_hash===k.source_hash);
+    if(selected)r.className="selected";
+    const variant=k.family==="triton"?"Triton · "+k.vectors+" lanes · "+k.group+" warps":(k.mode||k.family||"Probe")+" · "+(k.group||"—")+" threads"+(k.unroll?" · unrolled":"");
+    add(r,"td",variant);add(r,"td",us(median(v.samples_ns)));add(r,"td",v.checked?fmt(v.checked):"—");
+    const hash=add(add(r,"td"),"code",k.source_hash?.slice(0,12)||"—");
+    hash.title=k.source_hash||"";
+    add(add(r,"td"),"span",v.rejected?explain(v.rejected):selected?"In use":"Matched","tag "+(v.rejected?"warn":selected?"":"grey"));
+  }
+}
+put("meta","KernelLab · "+D.time+" · "+D.device.name);
+put("fp","Fingerprint "+D.fingerprint);
+by("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)+"\n"],{type:"application/json"}));
+  const a=add(document.body,"a");a.href=url;a.download="kernellab-"+D.id.slice(0,10)+".json";
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+function warning(text){
+  by("warning").hidden=false;
+  put("warning",text);
+  put("badge","Check deployment");
+  by("badge").className="tag warn dot";
+}
+if(D.live){
+  by("try").hidden=by("try-link").hidden=false;
+  put("badge",D.shadow?"Local · shadow":"Serving locally");
+  put("route",D.shadow?"The server checks each reply against the serial reference. Both paths add to request time.":"Prompts are sent only to the local KernelLab server.");
+  if(D.quarantined)warning("This process is serving the serial reference after a mismatch. The report below describes the selected release.");
+  by("run").onsubmit=async event=>{
+    event.preventDefault();
+    const box=by("answers"),send=by("send");
+    send.disabled=true;box.hidden=false;box.textContent="Generating…";
+    try{
+      const prompts=by("prompt").value.trim().split(/\n[ \t]*\n+/).map(x=>x.trim());
+      const response=await fetch("/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompts,max_tokens:Number(by("limit").value)})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error?.message||"Request failed.");
+      if(data.release!==D.id)warning("A new release handled this call. Refresh the page to see its measurements.");
+      if(data.metrics.fallback)warning("A mismatch was detected. The server returned the serial answer and will keep using the serial path for this release.");
+      box.replaceChildren();
+      for(const [i,a] of data.answers.entries()){
+        const item=add(box,"article");
+        add(item,"small","Answer "+(i+1)+" · "+a.token_ids.length+" tokens · "+a.finish);
+        add(item,"div",a.text||"(empty response)");
+      }
+      add(box,"small",ms(data.metrics.ns/1e6)+" generation · "+data.plan+" · "+data.release.slice(0,10)+(data.metrics.matched?" · matched reference":""));
+    }catch(error){box.textContent=error.message}
+    finally{send.disabled=false}
+  };
+}
+</script>
+</html>

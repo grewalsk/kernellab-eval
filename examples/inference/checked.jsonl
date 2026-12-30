@@ -1,0 +1,24 @@
+{"split": "tune", "prompt": "Answer in one complete sentence. In which country is the Eiffel Tower?", "max_tokens": 32, "check": {"contains": "France"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. What gas do plants take in for photosynthesis?", "max_tokens": 32, "check": {"contains": "carbon dioxide"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. What is the capital city of Japan?", "max_tokens": 32, "check": {"contains": "Tokyo"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. Which planet is commonly called the Red Planet?", "max_tokens": 32, "check": {"contains": "Mars"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. What is the capital of Italy?", "max_tokens": 32, "check": {"contains": "Rome"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. What do bees produce from flower nectar?", "max_tokens": 32, "check": {"contains": "honey"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. Which ocean lies between the eastern United States and Europe?", "max_tokens": 32, "check": {"contains": "Atlantic"}}
+{"split": "tune", "prompt": "Answer in one complete sentence. Which instrument has black and white keys and pedals?", "max_tokens": 32, "check": {"contains": "piano"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. Which city is the capital of France?", "max_tokens": 32, "check": {"contains": "Paris"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. What is frozen water called?", "max_tokens": 32, "check": {"contains": "ice"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. What is the largest planet in our solar system?", "max_tokens": 32, "check": {"contains": "Jupiter"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. What color is a clear sky during the day?", "max_tokens": 32, "check": {"contains": "blue"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. What city is the capital of Germany?", "max_tokens": 32, "check": {"contains": "Berlin"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. Which gas do humans need to breathe to survive?", "max_tokens": 32, "check": {"contains": "oxygen"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. Which natural satellite orbits the Earth?", "max_tokens": 32, "check": {"contains": "moon"}}
+{"split": "verify", "prompt": "Answer in one complete sentence. What is the fastest land animal?", "max_tokens": 32, "check": {"contains": "cheetah"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. Which ocean is the largest on Earth?", "max_tokens": 24, "check": {"contains": "pacific"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. What is the capital of Canada?", "max_tokens": 24, "check": {"contains": "Ottawa"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. What is the name of the star at the center of the solar system?", "max_tokens": 24, "check": {"contains": "sun"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. Which mountain is the highest above sea level on Earth?", "max_tokens": 24, "check": {"contains": "Everest"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. Which planet is closest to the Sun?", "max_tokens": 24, "check": {"contains": "Mercury"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. What is the capital of Spain?", "max_tokens": 24, "check": {"contains": "Madrid"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. What material do silkworms produce?", "max_tokens": 24, "check": {"contains": "silk"}}
+{"split": "audit", "prompt": "Answer in one complete sentence. What is the largest living land animal?", "max_tokens": 24, "check": {"contains": "elephant"}}

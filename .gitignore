@@ -20,3 +20,6 @@ dist/
 *.log
 .mypy_cache/
 .inductor/
+
+# Inference deployments are local and can contain private paths.
+.kernellab/

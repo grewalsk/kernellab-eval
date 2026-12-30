@@ -4,23 +4,34 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kernellab-eval"
-version = "0.1.0"
-description = "Gate model and prompt releases by stopping evaluation when a required accuracy threshold becomes unreachable."
+version = "0.2.0"
+description = "Profile, tune, validate and serve local LLM inference. Includes KernelLab Eval."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 keywords = ["evaluation", "inference", "regression-testing", "checkpoints"]
 
+[project.optional-dependencies]
+cuda = [
+    "torch>=2.8", "transformers>=5.0,<6", "safetensors>=0.5",
+    "triton>=3.4; platform_system == 'Linux'",
+]
+metal = [
+    "mlx==0.33.0", "mlx-lm==0.32.2", "transformers==5.27.1",
+]
+
 [project.scripts]
+kernellab = "kernellab.cli:main"
 kernellab-eval = "kernellab_eval.cli:main"
 
 [project.urls]
 Repository = "https://github.com/grewalsk/kernellab-eval"
 
 [tool.setuptools]
-packages = ["kernellab_eval"]
+packages = ["kernellab", "kernellab.metal", "kernellab.cuda", "kernellab_eval"]
 
 [tool.setuptools.package-data]
+kernellab = ["notices/*", "metal/kernels/*.metal", "report.html", "py.typed"]
 kernellab_eval = ["data/*.json", "data/*.md", "py.typed"]
 
 [tool.ruff]

@@ -1,0 +1,6 @@
+{"split": "tune", "prompt": "Explain in two sentences how an insulated bottle keeps tea warm.", "max_tokens": 64}
+{"split": "tune", "prompt": "Describe the difference between a database index and a table.", "max_tokens": 64}
+{"split": "tune", "prompt": "Give a reason to take a train instead of a car for a trip.", "max_tokens": 64}
+{"split": "verify", "prompt": "Explain how a prism separates white light into colors.", "max_tokens": 64}
+{"split": "verify", "prompt": "Write a brief reply to someone asking if they can reserve a quiet study room.", "max_tokens": 64}
+{"split": "verify", "prompt": "What causes a lunar eclipse? Give a one paragraph answer.", "max_tokens": 64}
