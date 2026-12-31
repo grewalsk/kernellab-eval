@@ -22,8 +22,8 @@ Open [the offline explorer](docs/inference/explorer.html) from your checkout to 
 Use Python 3.11 or newer. The example downloads a pinned copy of Qwen2.5-0.5B-Instruct. You can also point `--model` at a [supported local checkpoint](docs/inference/guide.md#models-and-precision).
 
 ```sh
-gh repo clone grewalsk/kernellab-eval
-cd kernellab-eval
+gh repo clone grewalsk/kernellab
+cd kernellab
 python3 -m venv .venv
 source .venv/bin/activate
 python examples/inference/fetch.py qwen

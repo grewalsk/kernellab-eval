@@ -6,9 +6,9 @@
 
 The server selected between the two earlier client releases using only requests that had already arrived. It used the single-request plan for all 384 isolated requests and the batch-four plan for 96 groups of four during the busy periods. The fixed batch plan used the same group sizes, including 384 one-prompt calls through the batch engine.
 
-[Setup](guide.md#changing-client-load) · [Raw measurements](../../results/inference/metal-queue/varying/) · [Design before measurement](https://github.com/grewalsk/kernellab-eval/blob/55d2a2e180349ee6627d5e8d6d0c8525b4f612d1/docs/inference/varying.md) · [Reproduce](#reproduce-the-checks)
+[Setup](guide.md#changing-client-load) · [Raw measurements](../../results/inference/metal-queue/varying/) · [Design before measurement](https://github.com/grewalsk/kernellab/blob/55d2a2e180349ee6627d5e8d6d0c8525b4f612d1/docs/inference/varying.md) · [Reproduce](#reproduce-the-checks)
 
-The [measured router](https://github.com/grewalsk/kernellab-eval/tree/00e22304326d5ad14ede10c35dc47613b92b2c85) paired batch sizes one and four. The verifier pins the full original request record. The later option to pair two different batch-one plans has separate functional tests and no speed claim here.
+The [measured router](https://github.com/grewalsk/kernellab/tree/00e22304326d5ad14ede10c35dc47613b92b2c85) paired batch sizes one and four. The verifier pins the full original request record. The later option to pair two different batch-one plans has separate functional tests and no speed claim here.
 
 ## Complete HTTP replies
 

@@ -18,7 +18,7 @@ A [follow-up with automated client selection](queued.md) used **256 additional r
 
 Each row covers **384 requests** from the same 128 reviews, repeated three times. Every configuration returned the same answers. Of the 384 replies per row, 309 passed the label check and 75 were wrong. The number of passing answers delivered in time can be lower. Wall time includes late and incorrect requests. A client deadline applies to that individual HTTP response, even if the server combined its work with other requests.
 
-The [protocol update](https://github.com/grewalsk/kernellab-eval/blob/ec931a9f6b40421bfcd44726cc7b12a7f85fa139/docs/inference/clients.md) was recorded after preflight and before either measured run. The [review results](reviews.md#observed-results) show the accuracy by label. The 75% overall floor was met. Positive labels alone reached 62.5%.
+The [protocol update](https://github.com/grewalsk/kernellab/blob/ec931a9f6b40421bfcd44726cc7b12a7f85fa139/docs/inference/clients.md) was recorded after preflight and before either measured run. The [review results](reviews.md#observed-results) show the accuracy by label. The 75% overall floor was met. Positive labels alone reached 62.5%.
 
 ### Review plan
 
@@ -81,7 +81,7 @@ The first launch stopped during preflight, before any client sent a prompt. The 
 
 The primary replay still uses the review plan and the same settings. A separate follow-up applies the same protocol and quality floor to the [existing four-way plan](../../results/inference/metal-cache/), which uses fresh caches. This deployment was already selected on longer questions. It may combine requests. The two plans also differ in their generated kernels. Each experiment compares a deployment with its own controls. They are recorded in different processes and do not isolate the effect of changing the cache policy.
 
-Both experiments use the same reviews with no additional search or changes to label rules. The extra deployment must first reproduce the 128 answers using its own independent framework check. The [original protocol](https://github.com/grewalsk/kernellab-eval/blob/9e825a5a758a0002a605d7df20c6cb6be3acdef5/docs/inference/clients.md) predates this preflight finding.
+Both experiments use the same reviews with no additional search or changes to label rules. The extra deployment must first reproduce the 128 answers using its own independent framework check. The [original protocol](https://github.com/grewalsk/kernellab/blob/9e825a5a758a0002a605d7df20c6cb6be3acdef5/docs/inference/clients.md) predates this preflight finding.
 
 ## Reproduction
 

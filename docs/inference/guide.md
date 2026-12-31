@@ -11,8 +11,8 @@ The same command profiles a workload, compares several inference plans and activ
 Python 3.11 or newer on macOS with Apple silicon or Linux with an NVIDIA GPU. Use one accelerator per process. The examples use Python 3.12 on macOS and Python 3.13 on Colab.
 
 ```sh
-git clone https://github.com/grewalsk/kernellab-eval.git
-cd kernellab-eval
+git clone https://github.com/grewalsk/kernellab.git
+cd kernellab
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -U pip

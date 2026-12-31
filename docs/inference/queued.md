@@ -8,7 +8,7 @@ The [previous plan](clients.md) was selected on arrays of four reviews. It kept 
 
 The answer labels were identical across all three configurations. The model got **201 of 256** reviews right (78.5%). It classified 127/128 negative reviews (99.2%) and 74/128 positive reviews (57.8%) correctly. The model passed the 75% overall requirement. A separate requirement of 75% on each class would fail. Of its **55 errors**, 54 were positive reviews labeled negative.
 
-[Selection and timing records](../../results/inference/metal-queue/) · [Design recorded before the run](https://github.com/grewalsk/kernellab-eval/blob/e669e649fc2684fff0c6883e925ce71318f4190f/docs/inference/queued.md) · [Run the client tuner](guide.md#selecting-for-a-client-load)
+[Selection and timing records](../../results/inference/metal-queue/) · [Design recorded before the run](https://github.com/grewalsk/kernellab/blob/e669e649fc2684fff0c6883e925ce71318f4190f/docs/inference/queued.md) · [Run the client tuner](guide.md#selecting-for-a-client-load)
 
 ## HTTP measurements
 

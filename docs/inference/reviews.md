@@ -6,7 +6,7 @@ This is an exploratory task chosen after observing the support routing and extra
 
 ## Observed results
 
-The [test design](https://github.com/grewalsk/kernellab-eval/blob/f1bf0a10335fcb9c4a52611c788a2779dfd967d2/docs/inference/reviews.md) was committed before this measurement. One [search](../../results/inference/metal-reviews/selection.json) tested 16 plans, verified 11 and chose aligned prompt processing, indexed cache writes and [five generated projection kernels](../../results/inference/metal-reviews/kernels/). The reference and selected model each passed 27/32 tuning labels, 27/32 verification labels and 25/32 audit labels.
+The [test design](https://github.com/grewalsk/kernellab/blob/f1bf0a10335fcb9c4a52611c788a2779dfd967d2/docs/inference/reviews.md) was committed before this measurement. One [search](../../results/inference/metal-reviews/selection.json) tested 16 plans, verified 11 and chose aligned prompt processing, indexed cache writes and [five generated projection kernels](../../results/inference/metal-reviews/kernels/). The reference and selected model each passed 27/32 tuning labels, 27/32 verification labels and 25/32 audit labels.
 
 Both systems classified **103 of 128** held-out reviews correctly (80.5%). All [256 generated IDs and reply fields](../../results/inference/metal-reviews/independent.json) matched a separate MLX-LM load. The score checks matched all **38,895,616** vocabulary values across the distinct inputs.
 

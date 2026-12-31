@@ -21,7 +21,7 @@ The slider only covers observed batches of the last task. The summary above it a
 
 ## Python callback
 
-The package runs directly from a clone. To import it from another project, install it in that project's environment with `python3 -m pip install /path/to/kernellab-eval`. This also installs the `kernellab-eval` command.
+The package runs directly from a clone. To import it from another project, install it in that project's environment with `python3 -m pip install /path/to/kernellab`. This also installs the `kernellab-eval` command.
 
 ```python
 from kernellab_eval import evaluate_release, historical_order

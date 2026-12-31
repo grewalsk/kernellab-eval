@@ -40,8 +40,8 @@ In a [replay of 18,576 checkpoint decisions](experiments.md#training-checkpoints
 Run the included example with Python 3.11 or newer. It uses saved scores and needs no packages, model weights or network access after cloning.
 
 ```sh
-gh repo clone grewalsk/kernellab-eval
-cd kernellab-eval
+gh repo clone grewalsk/kernellab
+cd kernellab
 python3 -m kernellab_eval demo
 ```
 

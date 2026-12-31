@@ -26,9 +26,9 @@ kernellab-start = "kernellab_start:main"
 kernellab-eval = "kernellab_eval.cli:main"
 
 [project.urls]
-Repository = "https://github.com/grewalsk/kernellab-eval"
-Documentation = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/inference/guide.md"
-Benchmarks = "https://github.com/grewalsk/kernellab-eval/blob/main/docs/inference/benchmarks.md"
+Repository = "https://github.com/grewalsk/kernellab"
+Documentation = "https://github.com/grewalsk/kernellab/blob/main/docs/inference/guide.md"
+Benchmarks = "https://github.com/grewalsk/kernellab/blob/main/docs/inference/benchmarks.md"
 
 [tool.setuptools]
 py-modules = ["kernellab_start", "kernellab_profiles", "kernellab_traffic", "kernellab_varying"]
