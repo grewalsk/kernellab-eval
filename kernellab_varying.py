@@ -4,6 +4,7 @@ One file of individual arrivals is searched twice, with one and N clients.
 A quiet request never waits for a batch. Both runners share the same backend.
 """
 
+from contextvars import ContextVar
 from dataclasses import replace
 from itertools import islice
 import json
@@ -20,8 +21,46 @@ import kernellab_profiles as profiles
 import kernellab_traffic as traffic
 
 
+# None outside inference. A serving call captures queue pressure once so
+# the runner, shadow check and response all refer to the same configuration.
+_busy = ContextVar("kernellab_busy", default=None)
+
+
+class _SerialPlans(profiles._Runners):
+    """The two searches can choose different implementations at batch one."""
+
+    def __init__(self, burst, single):
+        self.burst, self.single = burst, single
+        self.backend = burst.backend
+
+    @property
+    def selected(self):
+        return self.single if _busy.get() is False else self.burst
+
+    @property
+    def plan(self):
+        return self.selected.plan
+
+    def run(self, call):
+        runner = self.selected
+        result = runner.run(call)
+        route = "single" if runner is self.single else "burst"
+        return replace(result, stats={**result.stats, "route_width": 1, "client_route": route})
+
+
 class VaryingDispatch(Dispatch):
     """Join a complete, compatible FIFO group or run the oldest request alone."""
+
+    def _generate(self, group):
+        if self.runtime.active_plan.batch != 1:
+            return super()._generate(group)
+        with self.ready:
+            waiting = any(isinstance(r.item, Call) for r in self.pending)
+        token = _busy.set(waiting or len(group[0].item.prompts) > 1)
+        try:
+            return super()._generate(group)
+        finally:
+            _busy.reset(token)
 
     def _group(self, first):
         item = first.item
@@ -69,8 +108,6 @@ def _compatible(solo, busy):
         )
     ):
         raise LabError("Use a one-client plan and a multi-client plan with fresh caches")
-    if second.batch == 1 and first != second:
-        raise LabError("No batch plan qualified. Open either client deployment separately.")
 
 
 def _probe(inputs, size):
@@ -120,7 +157,8 @@ class VaryingRuntime(traffic.ClientRuntime):
         busy = self._runner
         backend = busy.backend
         single = backend.build(Plan.read(solo["plan"]))
-        self._runner = profiles._Runners(busy, single)
+        pair = _SerialPlans if busy.plan.batch == 1 else profiles._Runners
+        self._runner = pair(busy, single)
         limit = inputs.settings.max_peak_mib
         self._limit = limit * 2**20 if limit else None
         self.canary_peak = 0
@@ -184,13 +222,16 @@ class VaryingRuntime(traffic.ClientRuntime):
 
     def infer(self, call, *, independent=False):
         with self._lock:
-            reply = super().infer(call, independent=independent)
+            token = _busy.set(bool(_busy.get()) or len(call.prompts) > 1)
+            try:
+                reply = super().infer(call, independent=independent)
+            finally:
+                _busy.reset(token)
             self._budget(reply.metrics)
-            if (
-                reply.metrics.get("route_width") == 1
-                and self._runner.plan.batch > 1
-                and not reply.metrics.get("fallback")
-            ):
+            solo = reply.metrics.get("client_route") == "single" or (
+                reply.metrics.get("route_width") == 1 and self._runner.plan.batch > 1
+            )
+            if solo and not reply.metrics.get("fallback"):
                 return replace(
                     reply, release=self.single_release["id"], plan=self._runner.single.plan.name
                 )
@@ -247,5 +288,5 @@ def serve_varying(root, *, batch_window_ms, shadow, log, port=0):
             if size > 1:
                 log(f"Lone requests start immediately · full groups use batch {size}")
             else:
-                log("Both loads selected the same single-request plan")
+                log("One request at a time · use the busy plan when another caller is waiting")
             server.run()

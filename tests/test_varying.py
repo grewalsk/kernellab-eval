@@ -114,6 +114,45 @@ class VariableLoadTests(unittest.TestCase):
             self.assertEqual([r.result().release for r in requests], [busy, busy, single])
             self.assertEqual([r.result().metrics["requests"] for r in requests], [2, 2, 1])
 
+    def test_two_serial_plans_route_by_backlog_and_shadow_the_selected_runner(self):
+        self.fixture.backend.mode = "slow"
+        self.fixture.publish(config=traffic.policy(2, 0), force=True)
+        self.fixture.backend.mode = "ok"
+        single, busy = [reg.active()["id"] for reg in self.regs]
+        with self.r as runtime:
+            self.assertEqual(runtime.active_plan, Plan())
+            quiet = runtime.generate("alone")
+            self.assertTrue(quiet.metrics["matched"])
+            self.assertEqual(quiet.release, single)
+            self.assertEqual(quiet.metrics["client_route"], "single")
+            group = runtime.generate(["a", "b"])
+            self.assertEqual(group.release, busy)
+            self.assertEqual(group.plan, "stock-b1")
+            self.assertNotIn("matched", group.metrics)
+            q = routes.VaryingDispatch(runtime, routes._page, 5)
+            self.addCleanup(q.close)
+            first = q.submit(Call(("first",), 5))
+            last = q.submit(Call(("last",), 5))
+            q.submit("/health")
+            self.assertTrue(q.step(0))
+            self.assertFalse(last.done())
+            self.assertTrue(q.step(0))
+            for future, release, name in ((first, busy, "burst"), (last, single, "single")):
+                reply = future.result()
+                self.assertEqual(reply.release, release)
+                self.assertEqual(reply.metrics["client_route"], name)
+                self.assertEqual(reply.metrics["route_width"], 1)
+                self.assertEqual(reply.metrics["requests"], 1)
+            self.assertTrue(last.result().metrics["matched"])
+            self.fixture.backend.mode = "wrong"
+            failure = runtime.generate("oops")
+            self.assertEqual(failure.metrics["fallback"], "output_mismatch")
+            self.assertEqual(failure.plan, "stock-b1")
+            self.assertTrue(runtime.quarantined)
+            self.assertEqual(
+                runtime.generate(["a", "b"]).metrics["fallback"], "previous_mismatch"
+            )
+
     def test_reloads_and_rechecks_both_paths(self):
         with self.r as runtime:
             prior = [reg.active()["id"] for reg in self.regs]

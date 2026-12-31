@@ -27,6 +27,21 @@ def sources():
     return {p.name: sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
+# The HTTP experiment at 00e2230 used the original batch-four router.
+# Later versions also allow two distinct width-one plans. For the historical
+# replay only, pin every byte including the original measurement source hashes.
+ARCHIVED_SHA256 = "784f356b508c52f1d0f2fef990b09a0e7608c7a77dcf5382db4600ba9d8344d8"
+
+
+def _recorded(doc):
+    if doc["sources"] == sources():
+        return True
+    raw = (
+        json.dumps(doc, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+    ).encode()
+    return sha256(raw).hexdigest() == ARCHIVED_SHA256
+
+
 def schedule():
     """One endpoint per pass and policy. Warm it, then alternate four phases."""
     rng = random.Random(739)
@@ -60,7 +75,7 @@ def schedule():
 
 def summarize(doc, single, burst, *, deadline_ms=500):
     check(
-        doc["sources"] == sources() and doc["matched"] is True,
+        _recorded(doc) and doc["matched"] is True,
         "Replay source or answer mismatch",
     )
     check(

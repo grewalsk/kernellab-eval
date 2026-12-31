@@ -82,6 +82,8 @@ The [local API](docs/inference/guide.md#local-server) keeps the model warm and s
 
 ### Bring your own workload
 
+Open [the offline workload builder](examples/inference/workload.html) from your checkout to paste prompts or two spreadsheet columns with prompts and expected answers. It exports a JSONL file you can pass to `--workload`.
+
 Use one JSON object per line. An array of prompts represents simultaneous requests. Separate tuning and verification calls let you see whether the improvement holds up on new inputs. An optional `audit` split checks the selected configuration once more before activation.
 
 ```jsonl

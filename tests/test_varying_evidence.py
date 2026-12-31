@@ -72,6 +72,16 @@ class EvidenceTests(unittest.TestCase):
         )
         self.assertNotIn("/Users/", json.dumps(self.data))
 
+    def test_old_source_digests_are_bound_to_the_complete_archived_run(self):
+        self.assertNotEqual(self.data["sources"], replay.sources())
+        self.assertTrue(replay._recorded(self.data))
+        changed = deepcopy(self.data)
+        changed["trials"][1]["rows"][0]["ns"] += 1
+        self.assertFalse(replay._recorded(changed))
+        current = dict(self.data, sources=replay.sources())
+        self.assertTrue(replay._recorded(current))
+        replay.summarize(current, self.single, self.burst)
+
     def test_clocks_routes_and_scores_must_agree(self):
         for change in (
             lambda d: d.update(seed=11),
@@ -90,6 +100,7 @@ class EvidenceTests(unittest.TestCase):
         ):
             with self.subTest(line=change.__code__.co_firstlineno):
                 modified = deepcopy(self.data)
+                modified["sources"] = replay.sources()
                 change(modified)
                 with self.assertRaises(ValueError):
                     replay.summarize(modified, self.single, self.burst)

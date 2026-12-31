@@ -451,7 +451,7 @@ if(profiles){
   by("pick-label").hidden=pick.hidden=false;
   put("pick-label","Inspect");
   pick.setAttribute("aria-label","Inspect a configuration");
-  for(const [key,text] of [["single","Single-request plan"],["burst","Batch-"+profiles.burst.plan.batch+" plan"]]){
+  for(const [key,text] of [["single","Single-request plan"],["burst",profiles.burst.plan.batch===1?"Busy queue plan":"Batch-"+profiles.burst.plan.batch+" plan"]]){
     const option=add(pick,"option",text);
     option.value=key;
     option.selected=key===selectedProfile;
@@ -1049,9 +1049,9 @@ if(D.live){
     put("badge",D.shadow?"Auto · shadow":"Auto · local");
     put("route","Calls with "+n+" or more prompts use the batch plan. Smaller calls use the single-request plan. "+(D.shadow?"Shadow checks compare each answer with the reference.":"The server chooses automatically."));
     if(service){
-      put("route",(n===1?"Both searches retained a single-request plan.":"Calls with "+n+" or more prompts use the batch plan. A lone request starts immediately. Separate callers join only in a full group.")+(D.shadow?" Shadow checks compare every answer with the reference.":""));
+      put("route",(n===1?"Both plans process one prompt at a time. An isolated request uses the single-request plan. An array of prompts or a waiting caller selects the busy queue plan.":"Calls with "+n+" or more prompts use the batch plan. A lone request starts immediately. Separate callers join only in a full group.")+(D.shadow?" Shadow checks compare every answer with the reference.":""));
     }
-    put("measure",(selectedProfile==="burst"?"Batch-"+n:"Single-request")+" plan · "+(service?(service.audit?"queue audit":"queue verification"):"verification calls"));
+    put("measure",(selectedProfile==="burst"?(n===1?"Busy queue":"Batch-"+n):"Single-request")+" plan · "+(service?(service.audit?"queue audit":"queue verification"):"verification calls"));
   }
   if(!by("warning").hidden)warning(by("warning").textContent);
   if(D.quarantined)warning("This process is serving the serial reference after a mismatch. The report below describes the selected release.");
@@ -1072,7 +1072,7 @@ if(D.live){
         add(item,"small","Answer "+(i+1)+" · "+a.token_ids.length+" tokens · "+a.finish);
         add(item,"div",a.text||"(empty response)");
       }
-      const used=profiles&&!data.metrics.fallback?(data.metrics.route_width===1?"Single-request plan":"Batch-"+data.metrics.route_width+" plan")+" · ":"";
+      const used=profiles&&!data.metrics.fallback?(data.metrics.client_route==="burst"?"Busy queue plan":data.metrics.route_width===1?"Single-request plan":"Batch-"+data.metrics.route_width+" plan")+" · ":"";
       add(box,"small",used+ms(data.metrics.ns/1e6)+" generation · "+data.plan+" · "+data.release.slice(0,10)+(data.metrics.matched?" · matched reference":""));
       if(data.metrics.cache_limit_bytes!=null){
         const m=data.metrics;
